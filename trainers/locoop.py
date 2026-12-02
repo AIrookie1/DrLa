@@ -40,7 +40,6 @@ def entropy_select_topk(p, top_k, label, num_of_local_feature):
         return torch.tensor([0]).cuda()
     return -torch.mean(torch.sum(selected_p * torch.log(selected_p+1e-5), 1))
 
-
 def load_clip_to_cpu(cfg):
     backbone_name = cfg.MODEL.BACKBONE.NAME
     url = clip._MODELS[backbone_name]
@@ -320,67 +319,41 @@ class LoCoOp(TrainerX):
         logits_clip = logit_scale * image_features @ prompts.t()
         logits_local_clip = logit_scale * local_image_features @ prompts.T
         return logits_clip, logits_local_clip
-    
-    def GMM_Fitting(self,scores):
-        if scores.ndim == 1:
-            scores = scores.reshape(-1, 1)
-        n_components = 10
-        gmm = GaussianMixture(n_components=n_components, random_state=42)
-        gmm.fit(scores)
-        posterior_probas = gmm.predict_proba(scores)
-        means = gmm.means_        # 形状: (2, 1)
-        covariances = gmm.covariances_ # 形状: (2, 1, 1) - 因为是一维数
-        feature_vector = []
-        for i in range(0, means.shape[0]):
-            feature_vector.append([means[i,0], covariances[i,0,0]])
-        kmeans = KMeans(n_clusters=2, random_state=42)
-        cluster_labels = kmeans.fit_predict(feature_vector)
-        mask_id = (cluster_labels == True)
-        mask_ood = (cluster_labels != True)
-        s_diff = np.sum(posterior_probas[:,mask_id],axis=1)#-np.sum(posterior_probas[:,mask_ood],axis=1)
-        sns.set_style("whitegrid")
-        plt.figure(figsize=(10, 6))
-        sns.kdeplot(s_diff, fill=True, color='skyblue', alpha=0.6)
-        plt.title('Density Plot', fontsize=15)
-        plt.xlabel('Value', fontsize=12)
-        plt.ylabel('Density', fontsize=12)
-
-        # 显示图形
-        plt.savefig("3.png")
         
-    @torch.no_grad()        
-    def before_epoch(self):
-        self.patch_ood_score = []
-        for self.batch_idx, batch in tqdm(enumerate(self.train_loader_x)):
-            image, label = self.parse_batch_train(batch)
-            # output, output_local = self.model(image)
-            logit_scale = self.logit_scale.exp()
-            output_clip, output_local = self.compute_logit(image, self.id_prompts, self.clip_model)
-            batch_size, num_of_local_feature = output_local.shape[0], output_local.shape[1]
-            output_local = output_local.view(batch_size * num_of_local_feature, -1)
-            # output_local = output_local / logit_scale
-            # MCM_clip_score = torch.max(output_local, dim=1)[0]
-            output_local = F.softmax(output_local,dim=1)
-            MCM_clip_score = -torch.sum(output_local * torch.log(output_local+1e-5), 1)
-            self.patch_ood_score.append(MCM_clip_score) 
-        self.patch_ood_score = torch.cat(self.patch_ood_score)
-        self.patch_ood_score_min = torch.min(self.patch_ood_score)
-        self.patch_ood_score_max = torch.max(self.patch_ood_score)
-        sns.set_style("whitegrid")
-        plt.figure(figsize=(10, 6))
-        sns.kdeplot(self.patch_ood_score.cpu().detach().numpy(), fill=True, color='skyblue', alpha=0.6)
-        plt.title('Density Plot', fontsize=15)
-        plt.xlabel('Value', fontsize=12)
-        plt.ylabel('Density', fontsize=12)
+    # @torch.no_grad()        
+    # def before_epoch(self):
+    #     self.patch_ood_score = []
+    #     for self.batch_idx, batch in tqdm(enumerate(self.train_loader_x)):
+    #         image, label = self.parse_batch_train(batch)
+    #         output, output_local = self.model(image)
+    #         logit_scale = self.logit_scale.exp()
+    #         #output_clip, output_local = self.compute_logit(image, self.id_prompts, self.clip_model)
+    #         batch_size, num_of_local_feature = output_local.shape[0], output_local.shape[1]
+    #         output_local = output_local.view(batch_size * num_of_local_feature, -1)
 
-        # 显示图形
-        plt.savefig("2.png")
-        # self.GMM_Fitting(self.patch_ood_score.cpu().detach().numpy())
-    
+    #         MCM_clip_score = self.ood_uncertainty(output_local, "MCM", False)
+    #         self.patch_ood_score.append(MCM_clip_score) 
+    #     self.patch_ood_score = torch.cat(self.patch_ood_score)
+    #     self.patch_ood_score_min = torch.min(self.patch_ood_score)
+    #     self.patch_ood_score_max = torch.max(self.patch_ood_score)
+        
+    #     self.draw_score(self.patch_ood_score, "all_patch_entropy.png")
+        
     def nomalization(self, score):
         score = (score-self.patch_ood_score_min) / \
             (self.patch_ood_score_max - self.patch_ood_score_min)
         return score
+    
+    def draw_score(self, score, name):
+        sns.set_style("whitegrid")
+        plt.figure(figsize=(10, 6))
+        sns.kdeplot(score.cpu().detach().numpy(), fill=True, color='skyblue', alpha=0.6)
+        plt.title('Density Plot', fontsize=15)
+        plt.xlabel('Value', fontsize=12)
+        plt.ylabel('Density', fontsize=12)
+
+        # 显示图形
+        plt.savefig(name)
     
     def compute_global_loss(self, output, label):
         label_onehot = F.one_hot(label, num_classes=self.num_classes)
@@ -388,21 +361,31 @@ class LoCoOp(TrainerX):
         loss_global = loss_global.mean()
         return loss_global
         
-    def ood_uncertainty(self, output_local, method = "entropy"):
+    def ood_uncertainty(self, output_local, method = "MCM", nomalization=True):
         
+        ood_score = 0
         if method == "entropy":
             output_local = F.softmax(output_local,dim=1)
             ood_score = -torch.sum(output_local * torch.log(output_local+1e-5),dim=1)
-            ood_score = self.nomalization(ood_score)
+            if nomalization == True:
+                ood_score = self.nomalization(ood_score)
         elif method == "MCM":
-            ood_score = torch.max(output_local/self.logit_scale.exp(), dim=1)[0]
+            # ood_score = torch.max(output_local/self.logit_scale.exp(), dim=1)[0]
+            output_local = F.softmax(output_local,dim=1)
+            ood_score = torch.max(output_local, dim=1)[0]
+            
+            if nomalization == True:
+                ood_score = self.nomalization(ood_score)
             
         return ood_score
     
     def forward_backward(self, batch):
         image, label = self.parse_batch_train(batch)
         
+        # ---- 初始化参数 ---- #
         logit_scale = self.logit_scale.exp()
+
+        # ---- 计算global 损失 ---- #
         output, output_local = self.model(image)
         output_clip, output_local_clip = self.compute_logit(image, self.id_prompts, self.clip_model)
         batch_size, num_of_local_feature = output_local.shape[0], output_local.shape[1]
@@ -410,35 +393,76 @@ class LoCoOp(TrainerX):
         output_local = output_local.view(batch_size * num_of_local_feature, -1)
         
         loss_global = self.compute_global_loss(output, label)
-        
-        
-        # MCM_clip_score = torch.max(output_local, dim=1)[0]
-        MCM_clip_score = self.ood_uncertainty(output_local)
-        
-        # label_onehot = F.one_hot(label, num_classes=self.num_classes)
-        # label_onehot_expanded = label_onehot.repeat_interleave(num_of_local_feature, dim=0)
-    
-        u = MCM_clip_score.unsqueeze(1).repeat(1, self.num_classes)
-        
-        u = u.to(self.device)
+            
+        # ---- 初始化均匀分布和one-hot分布 ---- #
+        label_onehot = F.one_hot(label, num_classes=self.num_classes)
+        label_onehot_expanded = label_onehot.repeat_interleave(num_of_local_feature, dim=0)
         U = torch.ones((batch_size * num_of_local_feature, self.num_classes))*(1/self.num_classes)
-        U = U.to(self.device)
-        u = u-0.2
+        U = U.to(self.device) #torch.Size([6272, 1000])
+        
+        # ---- 计算logit的softmax ---- #
+        output = F.softmax(output,dim=1)
+        output_clip = F.softmax(output_clip,dim=1)
         output_local = F.softmax(output_local,dim=1)
         output_local_clip = F.softmax(output_local_clip,dim=1)
-        label_local = U*(1-u)+u*output_local_clip #label_onehot_expanded output_local_clip
-        loss_local =  -torch.sum(label_local * torch.log(output_local+1e-5), dim=1) #torch.mean((output_local - label_local)**2, dim=1) 
-        loss_local = loss_global+loss_local.mean()
+        
+        # ---- 获取id和ood的mask ---- #
+        label_repeat = label.repeat_interleave(num_of_local_feature)
+        pred_topk_id = torch.topk(output_local, k=200, dim=1)[1]  
+        contains_label_id = pred_topk_id.eq(torch.tensor(label_repeat).unsqueeze(1)).any(dim=1)
 
-        # calculate total loss for LoCoOp
-        loss = loss_global+self.lambda_value*loss_local # + self.lambda_value * loss_en
+        pred_topk_ood = torch.topk(-output_local, k=800, dim=1)[1]  
+        contains_label_ood = pred_topk_ood.eq(torch.tensor(label_repeat).unsqueeze(1)).any(dim=1)
+
+        # ---- 获取id和ood的g和f的output ---- #
+        output_local_id = output_local[contains_label_id,:]
+        output_local_near_ood = output_local[contains_label_ood,:]
+        output_local_clip_id = output_local_clip[contains_label_id,:]
+        output_local_clip_near_ood = output_local_clip[contains_label_ood,:] #torch.Size([2669, 1000])
+        
+        label_onehot_expanded = label_onehot_expanded[contains_label_id]
+        U_ood = U[contains_label_ood]
+        U_nearood = U[contains_label_ood]
+        
+        # ---- 获取ood的g和f和u的kl ---- #
+        #l_u =  -torch.sum(U_nearood * torch.log(U_nearood+1e-6) - U_nearood * torch.log(output_local_near_ood+1e-6), dim=1)
+        l_u = torch.sum(torch.abs(U_nearood-output_local_near_ood), dim=1)
+        #l_fg =  -torch.sum(output_local_clip_near_ood * torch.log(output_local_clip_near_ood+1e-6) - output_local_clip_near_ood * torch.log(output_local_near_ood+1e-6), dim=1)
+        l_fg = torch.sum(torch.abs(output_local_clip_near_ood-output_local_near_ood), dim=1)
+        l_u = l_u #torch.Size([2669])
+        l_fg = l_fg
+        l = torch.cat([l_u.unsqueeze(1), l_fg.unsqueeze(1)],dim=1)
+        u_near_ood = F.softmax(l)[:,0]
+        print("u_ood: ", u_near_ood.mean())
+
+
+        u_near_ood = u_near_ood.unsqueeze(1)  # [2669] -> [2669, 1]
+        label_local_near_ood = U_nearood*(1.0-u_near_ood)+u_near_ood*output_local_clip_near_ood 
+        #loss_local_near_ood =  torch.sum(label_local_near_ood * torch.log(label_local_near_ood+1e-6) - label_local_near_ood * torch.log(output_local_near_ood+1e-6), dim=1).mean()  
+        loss_local_near_ood = -torch.sum(label_local_near_ood * torch.log(output_local_near_ood+1e-6), dim=1).mean() 
+        
+        n = u_near_ood.shape[0]
+        u_near_ood = u_near_ood.squeeze(-1)
+        l_fg = l_fg.squeeze(-1)
+        l_u = l_u.squeeze(-1)
+
+        u_near_ood_mean = u_near_ood.mean()
+        l_fg_mean = l_fg.mean()
+        l_u_mean = l_u.mean()
+        cov1 = ((u_near_ood - u_near_ood_mean) * (l_fg - l_fg_mean)).sum() / (n - 1)
+        cov2 = ((u_near_ood - u_near_ood_mean) * (l_u - l_u_mean)).sum() / (n - 1)
+        loss3 = cov1-cov2+l_fg_mean-0.6
+        print(loss3)
+        loss3 = torch.relu(loss3)
+        loss = loss_global+0.1*loss_local_near_ood+10*loss3# + self.lambda_value * loss_en
 
         self.model_backward_and_update(loss)
 
         loss_summary = {
             "loss": loss.item(),
-            "loss_id": loss_global.item(),
-            "loss_en": loss_local.item(),
+            "loss_1": loss_global.item(),
+            "loss_2": loss_local_near_ood.item(),
+            "loss_3": loss3.item(),
             "acc": compute_accuracy(output, label)[0].item(),
         }
 

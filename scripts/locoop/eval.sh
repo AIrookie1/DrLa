@@ -6,7 +6,7 @@ TRAINER=LoCoOp
 CSC=False
 CTP=end
 
-DATA="/mnt/hdd/pinxuanli/dataset/idlike_datasets"
+DATA="/mnt/nas-public-bing/pinxuanli11"
 DATASET=$2
 CFG=$3
 
@@ -16,14 +16,14 @@ T=$4
 MODEL_dir=$5
 Output_dir=$5
 
-/mnt/hdd/pinxuanli/anaconda3/envs/py38/bin/python eval_ood_detection.py \
+/root/miniconda3/envs/py38/bin/python eval_ood_detection.py \
 --root ${DATA} \
 --trainer ${TRAINER} \
 --dataset-config-file configs/datasets/${DATASET}.yaml \
 --config-file configs/trainers/LoCoOp/${CFG}.yaml \
 --output-dir ${Output_dir} \
 --model-dir ${MODEL_dir} \
---load-epoch 50 \
+--load-epoch 30 \
 --T ${T} \
 TRAINER.LOCOOP.N_CTX ${NCTX} \
 TRAINER.LOCOOP.CSC ${CSC} \

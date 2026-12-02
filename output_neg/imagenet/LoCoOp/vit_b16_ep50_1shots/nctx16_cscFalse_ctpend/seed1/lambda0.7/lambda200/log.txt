@@ -1,0 +1,3721 @@
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/LoCoOp/vit_b16_ep50.yaml
+dataset_config_file: configs/datasets/imagenet.yaml
+eval_only: False
+head: 
+lambda_value: 0.7
+load_epoch: None
+model_dir: 
+no_train: False
+opts: ['TRAINER.LOCOOP.N_CTX', '16', 'TRAINER.LOCOOP.CSC', 'False', 'TRAINER.LOCOOP.CLASS_TOKEN_POSITION', 'end', 'DATASET.NUM_SHOTS', '1']
+output_dir: output/imagenet/LoCoOp/vit_b16_ep50_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.7/lambda200
+resume: 
+root: /mnt/nas-public-bing/pinxuanli11
+seed: 1
+topk: 200
+trainer: LoCoOp
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 256
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: ImageNet
+  NUM_LABELED: -1
+  NUM_SHOTS: 1
+  ROOT: /mnt/nas-public-bing/pinxuanli11
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: all
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: ViT-B/16
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.002
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 50
+  MOMENTUM: 0.9
+  NAME: sgd
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output/imagenet/LoCoOp/vit_b16_ep50_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.7/lambda200
+RESUME: 
+SEED: 1
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: False
+  SPLIT: test
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  LOCOOP:
+    CLASS_TOKEN_POSITION: end
+    CSC: False
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: LoCoOp
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+lambda_value: 0.7
+topk: 200
+Collecting env info ...
+** System info **
+PyTorch version: 2.4.1+cu121
+Is debug build: False
+CUDA used to build PyTorch: 12.1
+ROCM used to build PyTorch: N/A
+
+OS: Ubuntu 22.04.2 LTS (x86_64)
+GCC version: Could not collect
+Clang version: Could not collect
+CMake version: Could not collect
+Libc version: glibc-2.35
+
+Python version: 3.8.0 (default, Nov  6 2019, 21:49:08)  [GCC 7.3.0] (64-bit runtime)
+Python platform: Linux-5.15.0-163-generic-x86_64-with-glibc2.10
+Is CUDA available: True
+CUDA runtime version: Could not collect
+CUDA_MODULE_LOADING set to: LAZY
+GPU models and configuration: 
+GPU 0: NVIDIA GeForce RTX 3090
+GPU 1: NVIDIA GeForce RTX 3090
+GPU 2: NVIDIA GeForce RTX 3090
+GPU 3: NVIDIA GeForce RTX 3090
+
+Nvidia driver version: 535.274.02
+cuDNN version: Could not collect
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  40
+On-line CPU(s) list:                     0-2,4-9,11,13,16,18,20,21,23-26,28-36,38,39
+Off-line CPU(s) list:                    3,10,12,14,15,17,19,22,27,37
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               2
+Stepping:                                7
+CPU max MHz:                             3200.0000
+CPU min MHz:                             1000.0000
+BogoMIPS:                                4800.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni md_clear flush_l1d arch_capabilities ibpb_exit_to_user
+Virtualization:                          VT-x
+L1d cache:                               640 KiB (20 instances)
+L1i cache:                               640 KiB (20 instances)
+L2 cache:                                20 MiB (20 instances)
+L3 cache:                                27.5 MiB (2 instances)
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-9,20-29
+NUMA node1 CPU(s):                       10-19,30-39
+Vulnerability Gather data sampling:      Mitigation; Microcode
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX disabled
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+Versions of relevant libraries:
+[pip3] flake8==3.7.9
+[pip3] numpy==1.24.4
+[pip3] open_clip_torch==2.32.0
+[pip3] torch==2.4.1
+[pip3] torchaudio==2.4.1
+[pip3] torchvision==0.19.1
+[pip3] triton==3.0.0
+[conda] No relevant packages
+        Pillow (10.4.0)
+
+Loading trainer: LoCoOp
+Loading dataset: ImageNet
+Loading preprocessed few-shot data from /mnt/nas-public-bing/pinxuanli11/imagenet/split_fewshot/shot_1-seed_1.pkl
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  --------
+Dataset    ImageNet
+# classes  1,000
+# train_x  1,000
+# val      50,000
+# test     50,000
+---------  --------
+Loading CLIP (backbone: ViT-B/16)
+Building custom CLIP
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Turning off gradients in both the image and the text encoder
+Multiple GPUs detected (n_gpus=2), use all of them!
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=output/imagenet/LoCoOp/vit_b16_ep50_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.7/lambda200/tensorboard)
+u_ood:  0.19560931622982025
+u_id:  0.9680037498474121
+u_ood:  0.17777393758296967
+u_id:  0.9504210352897644
+u_ood:  0.17721915245056152
+u_id:  0.9685612320899963
+u_ood:  0.18815426528453827
+u_id:  0.957727313041687
+u_ood:  0.1810016632080078
+u_id:  0.9473379850387573
+epoch [1/50] batch [5/31] time 1.438 (1.831) data 0.001 (0.179) loss 3.7326 (4.3204) loss_global 3.3926 (3.9852) loss_local_ood 0.4857 (0.4790) acc 37.5000 (29.3750) lr 1.0000e-05 eta 0:47:08
+u_ood:  0.17306619882583618
+u_id:  0.9619801044464111
+u_ood:  0.20013384521007538
+u_id:  0.9492705464363098
+u_ood:  0.18869204819202423
+u_id:  0.9542520046234131
+u_ood:  0.1951734572649002
+u_id:  0.9523526430130005
+u_ood:  0.1870277225971222
+u_id:  0.9532992243766785
+epoch [1/50] batch [10/31] time 1.280 (1.580) data 0.000 (0.090) loss 3.6824 (4.2351) loss_global 3.2891 (3.8828) loss_local_ood 0.5619 (0.5033) acc 50.0000 (33.4375) lr 1.0000e-05 eta 0:40:32
+u_ood:  0.20808836817741394
+u_id:  0.9588546752929688
+u_ood:  0.18414334952831268
+u_id:  0.9694641828536987
+u_ood:  0.20845136046409607
+u_id:  0.9561771154403687
+u_ood:  0.21139059960842133
+u_id:  0.9519302248954773
+u_ood:  0.2331726998090744
+u_id:  0.9605693817138672
+epoch [1/50] batch [15/31] time 1.403 (1.514) data 0.001 (0.060) loss 3.7235 (4.1666) loss_global 3.2754 (3.7867) loss_local_ood 0.6401 (0.5426) acc 50.0000 (34.1667) lr 1.0000e-05 eta 0:38:44
+u_ood:  0.2357398271560669
+u_id:  0.9663581252098083
+u_ood:  0.25598111748695374
+u_id:  0.9497097730636597
+u_ood:  0.2651892602443695
+u_id:  0.9688761234283447
+u_ood:  0.25840747356414795
+u_id:  0.946949303150177
+u_ood:  0.30964013934135437
+u_id:  0.9611291289329529
+epoch [1/50] batch [20/31] time 1.342 (1.481) data 0.000 (0.045) loss 3.7690 (4.0343) loss_global 3.2402 (3.6259) loss_local_ood 0.7553 (0.5834) acc 34.3750 (34.2188) lr 1.0000e-05 eta 0:37:45
+u_ood:  0.3279651701450348
+u_id:  0.9624300599098206
+u_ood:  0.2815335690975189
+u_id:  0.9602063894271851
+u_ood:  0.3394260108470917
+u_id:  0.9631224870681763
+u_ood:  0.28558123111724854
+u_id:  0.9546372890472412
+u_ood:  0.33364900946617126
+u_id:  0.9624121785163879
+epoch [1/50] batch [25/31] time 1.380 (1.460) data 0.001 (0.036) loss 3.5611 (3.9560) loss_global 2.9961 (3.5134) loss_local_ood 0.8071 (0.6323) acc 34.3750 (34.7500) lr 1.0000e-05 eta 0:37:05
+u_ood:  0.3478321135044098
+u_id:  0.9648703336715698
+u_ood:  0.34173810482025146
+u_id:  0.954876720905304
+u_ood:  0.3686729669570923
+u_id:  0.9677121639251709
+u_ood:  0.3731882870197296
+u_id:  0.9535466432571411
+u_ood:  0.372043251991272
+u_id:  0.9671682119369507
+epoch [1/50] batch [30/31] time 1.381 (1.444) data 0.001 (0.030) loss 3.2450 (3.8519) loss_global 2.6816 (3.3869) loss_local_ood 0.8048 (0.6643) acc 46.8750 (36.3542) lr 1.0000e-05 eta 0:36:35
+u_ood:  0.3736976385116577
+u_id:  0.9622692465782166
+u_ood:  0.4205455780029297
+u_id:  0.9711403250694275
+u_ood:  0.700017511844635
+u_id:  0.9714059233665466
+u_ood:  0.6089988946914673
+u_id:  0.9696691632270813
+u_ood:  0.7121060490608215
+u_id:  0.9737010598182678
+u_ood:  0.8003162741661072
+u_id:  0.9703484773635864
+epoch [2/50] batch [5/31] time 1.346 (1.534) data 0.001 (0.176) loss 2.2364 (2.9641) loss_global 1.7217 (2.4217) loss_local_ood 0.7353 (0.7748) acc 56.2500 (45.6250) lr 2.0000e-03 eta 0:38:42
+u_ood:  0.780386209487915
+u_id:  0.9802761077880859
+u_ood:  0.7629472613334656
+u_id:  0.9726859331130981
+u_ood:  0.8159166574478149
+u_id:  0.980246365070343
+u_ood:  0.8046295046806335
+u_id:  0.9808666706085205
+u_ood:  0.7926012873649597
+u_id:  0.9656872153282166
+epoch [2/50] batch [10/31] time 1.280 (1.443) data 0.000 (0.088) loss 2.0624 (2.6638) loss_global 1.6152 (2.1603) loss_local_ood 0.6388 (0.7193) acc 62.5000 (49.6875) lr 2.0000e-03 eta 0:36:17
+u_ood:  0.8164324760437012
+u_id:  0.9793350696563721
+u_ood:  0.7878386974334717
+u_id:  0.9847897887229919
+u_ood:  0.849295437335968
+u_id:  0.969118595123291
+u_ood:  0.8197870850563049
+u_id:  0.9816389083862305
+u_ood:  0.8183213472366333
+u_id:  0.9707640409469604
+epoch [2/50] batch [15/31] time 1.282 (1.415) data 0.000 (0.059) loss 1.5808 (2.3772) loss_global 1.1865 (1.9036) loss_local_ood 0.5633 (0.6766) acc 65.6250 (54.3750) lr 2.0000e-03 eta 0:35:28
+u_ood:  0.8470562100410461
+u_id:  0.9816060662269592
+u_ood:  0.8378117084503174
+u_id:  0.985401451587677
+u_ood:  0.8536019921302795
+u_id:  0.9769544005393982
+u_ood:  0.8548409342765808
+u_id:  0.9811098575592041
+u_ood:  0.8721990585327148
+u_id:  0.9867252111434937
+epoch [2/50] batch [20/31] time 1.310 (1.390) data 0.000 (0.044) loss 2.4825 (2.3599) loss_global 2.1191 (1.9139) loss_local_ood 0.5191 (0.6371) acc 50.0000 (55.1562) lr 2.0000e-03 eta 0:34:42
+u_ood:  0.8706528544425964
+u_id:  0.9805636405944824
+u_ood:  0.867954432964325
+u_id:  0.9752303957939148
+u_ood:  0.8853981494903564
+u_id:  0.9852117300033569
+u_ood:  0.8880026936531067
+u_id:  0.9868022799491882
+u_ood:  0.8900434374809265
+u_id:  0.9804455637931824
+epoch [2/50] batch [25/31] time 1.417 (1.394) data 0.000 (0.036) loss 1.9599 (2.2899) loss_global 1.6191 (1.8649) loss_local_ood 0.4868 (0.6072) acc 53.1250 (56.2500) lr 2.0000e-03 eta 0:34:42
+u_ood:  0.9174093008041382
+u_id:  0.9767428040504456
+u_ood:  0.9130100011825562
+u_id:  0.9727815985679626
+u_ood:  0.8826214075088501
+u_id:  0.9796104431152344
+u_ood:  0.893094003200531
+u_id:  0.9838378429412842
+u_ood:  0.9025494456291199
+u_id:  0.9754888415336609
+epoch [2/50] batch [30/31] time 1.274 (1.379) data 0.000 (0.030) loss 1.6275 (2.2291) loss_global 1.2793 (1.8185) loss_local_ood 0.4975 (0.5866) acc 59.3750 (56.8750) lr 2.0000e-03 eta 0:34:13
+u_ood:  0.8978672623634338
+u_id:  0.9866381883621216
+u_ood:  0.9111875891685486
+u_id:  0.9837461709976196
+u_ood:  0.9207266569137573
+u_id:  0.9818243384361267
+u_ood:  0.9024410247802734
+u_id:  0.9753799438476562
+u_ood:  0.8783422708511353
+u_id:  0.9855123162269592
+u_ood:  0.873948335647583
+u_id:  0.9791083931922913
+epoch [3/50] batch [5/31] time 1.379 (1.520) data 0.000 (0.136) loss 1.9224 (2.1455) loss_global 1.5977 (1.8348) loss_local_ood 0.4639 (0.4439) acc 56.2500 (54.3750) lr 1.9980e-03 eta 0:37:33
+u_ood:  0.8866603970527649
+u_id:  0.9806005358695984
+u_ood:  0.8712494969367981
+u_id:  0.980231761932373
+u_ood:  0.8849546313285828
+u_id:  0.9759864211082458
+u_ood:  0.9004382491111755
+u_id:  0.9836554527282715
+u_ood:  0.8939967751502991
+u_id:  0.9882866740226746
+epoch [3/50] batch [10/31] time 1.387 (1.461) data 0.000 (0.069) loss 2.5161 (2.0637) loss_global 2.2324 (1.7631) loss_local_ood 0.4053 (0.4295) acc 46.8750 (57.5000) lr 1.9980e-03 eta 0:35:59
+u_ood:  0.9003864526748657
+u_id:  0.9840232133865356
+u_ood:  0.8986862301826477
+u_id:  0.9800825715065002
+u_ood:  0.9119749069213867
+u_id:  0.9852194786071777
+u_ood:  0.899222195148468
+u_id:  0.983803927898407
+u_ood:  0.8906794786453247
+u_id:  0.9834764003753662
+epoch [3/50] batch [15/31] time 1.424 (1.434) data 0.001 (0.046) loss 2.1871 (2.0863) loss_global 1.8779 (1.7901) loss_local_ood 0.4416 (0.4231) acc 59.3750 (58.1250) lr 1.9980e-03 eta 0:35:11
+u_ood:  0.9061322212219238
+u_id:  0.9826299548149109
+u_ood:  0.890549898147583
+u_id:  0.9851078391075134
+u_ood:  0.903321385383606
+u_id:  0.9800216555595398
+u_ood:  0.8977516889572144
+u_id:  0.9831576943397522
+u_ood:  0.879542350769043
+u_id:  0.9826829433441162
+epoch [3/50] batch [20/31] time 1.359 (1.428) data 0.000 (0.034) loss 2.2117 (2.0964) loss_global 1.9307 (1.8064) loss_local_ood 0.4015 (0.4143) acc 59.3750 (58.9062) lr 1.9980e-03 eta 0:34:56
+u_ood:  0.8926382660865784
+u_id:  0.9837484359741211
+u_ood:  0.8812375068664551
+u_id:  0.9866604804992676
+u_ood:  0.8715271353721619
+u_id:  0.9788936972618103
+u_ood:  0.8846444487571716
+u_id:  0.9830333590507507
+u_ood:  0.8857188820838928
+u_id:  0.9850469827651978
+epoch [3/50] batch [25/31] time 1.395 (1.422) data 0.000 (0.028) loss 2.2082 (2.1116) loss_global 1.9170 (1.8232) loss_local_ood 0.4161 (0.4120) acc 56.2500 (58.1250) lr 1.9980e-03 eta 0:34:39
+u_ood:  0.8689363598823547
+u_id:  0.9764342308044434
+u_ood:  0.8872706294059753
+u_id:  0.9881319403648376
+u_ood:  0.8768702149391174
+u_id:  0.9842723608016968
+u_ood:  0.880562961101532
+u_id:  0.9720929265022278
+u_ood:  0.8719586133956909
+u_id:  0.9770205020904541
+epoch [3/50] batch [30/31] time 1.449 (1.422) data 0.000 (0.023) loss 1.7826 (2.1099) loss_global 1.5293 (1.8259) loss_local_ood 0.3619 (0.4057) acc 59.3750 (57.0833) lr 1.9980e-03 eta 0:34:33
+u_ood:  0.8550572991371155
+u_id:  0.9787272810935974
+u_ood:  0.8867031335830688
+u_id:  0.9833751320838928
+u_ood:  0.891732394695282
+u_id:  0.9839332103729248
+u_ood:  0.8817337155342102
+u_id:  0.9848279356956482
+u_ood:  0.8922397494316101
+u_id:  0.9827186465263367
+u_ood:  0.894267737865448
+u_id:  0.9778234958648682
+epoch [4/50] batch [5/31] time 1.386 (1.536) data 0.000 (0.151) loss 1.9318 (2.0257) loss_global 1.6875 (1.7750) loss_local_ood 0.3490 (0.3582) acc 59.3750 (51.2500) lr 1.9921e-03 eta 0:37:10
+u_ood:  0.8979626297950745
+u_id:  0.9803095459938049
+u_ood:  0.8995751142501831
+u_id:  0.9839957356452942
+u_ood:  0.8919044733047485
+u_id:  0.9817562103271484
+u_ood:  0.8969554305076599
+u_id:  0.9851810932159424
+u_ood:  0.9220800995826721
+u_id:  0.9867896437644958
+epoch [4/50] batch [10/31] time 1.366 (1.455) data 0.000 (0.076) loss 1.9666 (1.9131) loss_global 1.7275 (1.6626) loss_local_ood 0.3416 (0.3579) acc 56.2500 (55.6250) lr 1.9921e-03 eta 0:35:04
+u_ood:  0.9034389853477478
+u_id:  0.9851579070091248
+u_ood:  0.9072227478027344
+u_id:  0.9836617112159729
+u_ood:  0.9085872173309326
+u_id:  0.9787035584449768
+u_ood:  0.9131215810775757
+u_id:  0.9838539958000183
+u_ood:  0.9048973321914673
+u_id:  0.979484498500824
+epoch [4/50] batch [15/31] time 1.417 (1.438) data 0.000 (0.051) loss 1.7250 (1.9140) loss_global 1.4639 (1.6637) loss_local_ood 0.3730 (0.3575) acc 68.7500 (56.6667) lr 1.9921e-03 eta 0:34:32
+u_ood:  0.9143423438072205
+u_id:  0.9847303032875061
+u_ood:  0.902955174446106
+u_id:  0.9878872632980347
+u_ood:  0.9064007997512817
+u_id:  0.9804147481918335
+u_ood:  0.8958070874214172
+u_id:  0.9837280511856079
+u_ood:  0.897926390171051
+u_id:  0.9780586957931519
+epoch [4/50] batch [20/31] time 1.421 (1.422) data 0.000 (0.038) loss 1.5671 (1.9593) loss_global 1.3320 (1.7117) loss_local_ood 0.3359 (0.3538) acc 65.6250 (56.8750) lr 1.9921e-03 eta 0:34:04
+u_ood:  0.8962411284446716
+u_id:  0.9883622527122498
+u_ood:  0.910339891910553
+u_id:  0.9817485213279724
+u_ood:  0.8737511038780212
+u_id:  0.982219934463501
+u_ood:  0.8938472270965576
+u_id:  0.9867579340934753
+u_ood:  0.8943796753883362
+u_id:  0.9762728810310364
+epoch [4/50] batch [25/31] time 1.391 (1.421) data 0.000 (0.031) loss 1.7994 (1.9738) loss_global 1.5547 (1.7270) loss_local_ood 0.3495 (0.3525) acc 53.1250 (57.0000) lr 1.9921e-03 eta 0:33:54
+u_ood:  0.8859162330627441
+u_id:  0.9851322770118713
+u_ood:  0.8959404230117798
+u_id:  0.9827219843864441
+u_ood:  0.9041053056716919
+u_id:  0.9790782332420349
+u_ood:  0.8890587687492371
+u_id:  0.985692024230957
+u_ood:  0.8732030987739563
+u_id:  0.9827792048454285
+epoch [4/50] batch [30/31] time 1.365 (1.415) data 0.000 (0.026) loss 1.6280 (1.9798) loss_global 1.3896 (1.7332) loss_local_ood 0.3405 (0.3523) acc 68.7500 (57.2917) lr 1.9921e-03 eta 0:33:38
+u_ood:  0.8747563362121582
+u_id:  0.9846836924552917
+u_ood:  0.8872420191764832
+u_id:  0.9855586290359497
+u_ood:  0.905888557434082
+u_id:  0.9822121262550354
+u_ood:  0.8952780961990356
+u_id:  0.9868196845054626
+u_ood:  0.8998107314109802
+u_id:  0.9837257266044617
+u_ood:  0.907697319984436
+u_id:  0.9761024713516235
+epoch [5/50] batch [5/31] time 1.432 (1.551) data 0.001 (0.160) loss 1.9679 (1.8068) loss_global 1.7236 (1.5715) loss_local_ood 0.3490 (0.3362) acc 59.3750 (58.1250) lr 1.9823e-03 eta 0:36:43
+u_ood:  0.9024709463119507
+u_id:  0.9852046966552734
+u_ood:  0.9142971634864807
+u_id:  0.9847592711448669
+u_ood:  0.909213662147522
+u_id:  0.9836689829826355
+u_ood:  0.9157351851463318
+u_id:  0.9798872470855713
+u_ood:  0.9178223609924316
+u_id:  0.9834200143814087
+epoch [5/50] batch [10/31] time 1.361 (1.456) data 0.000 (0.080) loss 2.0383 (1.9217) loss_global 1.8115 (1.6914) loss_local_ood 0.3239 (0.3291) acc 65.6250 (58.7500) lr 1.9823e-03 eta 0:34:21
+u_ood:  0.9070559740066528
+u_id:  0.982218325138092
+u_ood:  0.9073716998100281
+u_id:  0.9820051193237305
+u_ood:  0.9133665561676025
+u_id:  0.9819840788841248
+u_ood:  0.9163389801979065
+u_id:  0.9876068234443665
+u_ood:  0.9105009436607361
+u_id:  0.9857791662216187
+epoch [5/50] batch [15/31] time 1.250 (1.421) data 0.000 (0.054) loss 1.3615 (1.9091) loss_global 1.1250 (1.6785) loss_local_ood 0.3379 (0.3294) acc 71.8750 (58.7500) lr 1.9823e-03 eta 0:33:24
+u_ood:  0.9287779331207275
+u_id:  0.977712869644165
+u_ood:  0.918037474155426
+u_id:  0.9864473342895508
+u_ood:  0.8913665413856506
+u_id:  0.9894852042198181
+u_ood:  0.9155023694038391
+u_id:  0.9881876111030579
+u_ood:  0.8990961909294128
+u_id:  0.9894513487815857
+epoch [5/50] batch [20/31] time 1.479 (1.411) data 0.001 (0.040) loss 2.2452 (2.0242) loss_global 2.0215 (1.7964) loss_local_ood 0.3196 (0.3254) acc 53.1250 (57.5000) lr 1.9823e-03 eta 0:33:04
+u_ood:  0.9055769443511963
+u_id:  0.9862279295921326
+u_ood:  0.8908948302268982
+u_id:  0.983754575252533
+u_ood:  0.8996457457542419
+u_id:  0.9873573780059814
+u_ood:  0.9154518842697144
+u_id:  0.9792014360427856
+u_ood:  0.908565104007721
+u_id:  0.9862931966781616
+epoch [5/50] batch [25/31] time 1.393 (1.397) data 0.000 (0.032) loss 2.7545 (2.0038) loss_global 2.5312 (1.7772) loss_local_ood 0.3189 (0.3237) acc 37.5000 (57.0000) lr 1.9823e-03 eta 0:32:36
+u_ood:  0.8973928689956665
+u_id:  0.9860060214996338
+u_ood:  0.9049090147018433
+u_id:  0.9865304827690125
+u_ood:  0.9035907983779907
+u_id:  0.9836769104003906
+u_ood:  0.8946917057037354
+u_id:  0.9847050905227661
+u_ood:  0.911798357963562
+u_id:  0.9852484464645386
+epoch [5/50] batch [30/31] time 1.356 (1.390) data 0.001 (0.027) loss 2.7255 (2.0282) loss_global 2.5156 (1.8032) loss_local_ood 0.2999 (0.3215) acc 53.1250 (57.0833) lr 1.9823e-03 eta 0:32:19
+u_ood:  0.9070858955383301
+u_id:  0.982258677482605
+u_ood:  0.9152266979217529
+u_id:  0.984816312789917
+u_ood:  0.8975016474723816
+u_id:  0.9841850996017456
+u_ood:  0.899678647518158
+u_id:  0.9797562956809998
+u_ood:  0.9012488722801208
+u_id:  0.9874593019485474
+u_ood:  0.8926718831062317
+u_id:  0.9793835282325745
+epoch [6/50] batch [5/31] time 1.371 (1.539) data 0.001 (0.163) loss 1.3021 (2.1558) loss_global 1.0947 (1.9445) loss_local_ood 0.2962 (0.3018) acc 71.8750 (55.0000) lr 1.9686e-03 eta 0:35:39
+u_ood:  0.9076424837112427
+u_id:  0.9827091693878174
+u_ood:  0.8954439163208008
+u_id:  0.9878579378128052
+u_ood:  0.8960280418395996
+u_id:  0.9880345463752747
+u_ood:  0.896493673324585
+u_id:  0.9785500764846802
+u_ood:  0.8976902961730957
+u_id:  0.9881091713905334
+epoch [6/50] batch [10/31] time 1.283 (1.450) data 0.000 (0.082) loss 2.1143 (2.1272) loss_global 1.8994 (1.9144) loss_local_ood 0.3069 (0.3040) acc 43.7500 (54.6875) lr 1.9686e-03 eta 0:33:28
+u_ood:  0.907850444316864
+u_id:  0.9809974431991577
+u_ood:  0.8991658091545105
+u_id:  0.9813434481620789
+u_ood:  0.9168801307678223
+u_id:  0.9756457209587097
+u_ood:  0.8974378108978271
+u_id:  0.9833714365959167
+u_ood:  0.9073855876922607
+u_id:  0.98478764295578
+epoch [6/50] batch [15/31] time 1.475 (1.426) data 0.001 (0.055) loss 1.8915 (2.0403) loss_global 1.6855 (1.8283) loss_local_ood 0.2942 (0.3028) acc 59.3750 (56.6667) lr 1.9686e-03 eta 0:32:47
+u_ood:  0.9077369570732117
+u_id:  0.9794564843177795
+u_ood:  0.8986296653747559
+u_id:  0.9870637655258179
+u_ood:  0.8983229398727417
+u_id:  0.9846967458724976
+u_ood:  0.8909468054771423
+u_id:  0.9826582074165344
+u_ood:  0.9165533781051636
+u_id:  0.9837877750396729
+epoch [6/50] batch [20/31] time 1.335 (1.403) data 0.000 (0.041) loss 1.5242 (1.9637) loss_global 1.3301 (1.7521) loss_local_ood 0.2773 (0.3022) acc 81.2500 (59.5312) lr 1.9686e-03 eta 0:32:08
+u_ood:  0.9028670191764832
+u_id:  0.9841386675834656
+u_ood:  0.9073483347892761
+u_id:  0.9833052754402161
+u_ood:  0.9002546668052673
+u_id:  0.978478193283081
+u_ood:  0.9078772664070129
+u_id:  0.9915116429328918
+u_ood:  0.9109078049659729
+u_id:  0.9867145419120789
+epoch [6/50] batch [25/31] time 1.276 (1.389) data 0.001 (0.033) loss 2.0049 (1.9982) loss_global 1.8066 (1.7875) loss_local_ood 0.2832 (0.3010) acc 50.0000 (58.6250) lr 1.9686e-03 eta 0:31:42
+u_ood:  0.9155418276786804
+u_id:  0.9816979765892029
+u_ood:  0.9136345982551575
+u_id:  0.9837627410888672
+u_ood:  0.9051010012626648
+u_id:  0.9822288751602173
+u_ood:  0.9055625200271606
+u_id:  0.9806331992149353
+u_ood:  0.9048178791999817
+u_id:  0.9891397356987
+epoch [6/50] batch [30/31] time 1.381 (1.386) data 0.000 (0.028) loss 1.6492 (1.9602) loss_global 1.4346 (1.7498) loss_local_ood 0.3066 (0.3005) acc 65.6250 (58.9583) lr 1.9686e-03 eta 0:31:31
+u_ood:  0.9173310399055481
+u_id:  0.9826774001121521
+u_ood:  0.9158445000648499
+u_id:  0.985093355178833
+u_ood:  0.9194322824478149
+u_id:  0.977788507938385
+u_ood:  0.9151360392570496
+u_id:  0.9840679168701172
+u_ood:  0.8999472260475159
+u_id:  0.9813162088394165
+u_ood:  0.9209301471710205
+u_id:  0.9823020696640015
+epoch [7/50] batch [5/31] time 1.347 (1.494) data 0.000 (0.143) loss 1.6578 (1.6964) loss_global 1.4473 (1.4857) loss_local_ood 0.3008 (0.3010) acc 68.7500 (66.2500) lr 1.9511e-03 eta 0:33:49
+u_ood:  0.9007142782211304
+u_id:  0.9833042621612549
+u_ood:  0.9170870184898376
+u_id:  0.9872447848320007
+u_ood:  0.9196003079414368
+u_id:  0.9787464737892151
+u_ood:  0.9169436693191528
+u_id:  0.9805586934089661
+u_ood:  0.9161936044692993
+u_id:  0.987206757068634
+epoch [7/50] batch [10/31] time 1.392 (1.450) data 0.000 (0.072) loss 2.0966 (1.7818) loss_global 1.8945 (1.5755) loss_local_ood 0.2886 (0.2948) acc 56.2500 (62.8125) lr 1.9511e-03 eta 0:32:43
+u_ood:  0.9317689538002014
+u_id:  0.9794331789016724
+u_ood:  0.9100589156150818
+u_id:  0.9850366711616516
+u_ood:  0.9126651287078857
+u_id:  0.9880345463752747
+u_ood:  0.9128372073173523
+u_id:  0.9838514924049377
+u_ood:  0.9145029187202454
+u_id:  0.9912193417549133
+epoch [7/50] batch [15/31] time 1.300 (1.424) data 0.000 (0.048) loss 2.5039 (1.8446) loss_global 2.3105 (1.6402) loss_local_ood 0.2763 (0.2920) acc 43.7500 (61.8750) lr 1.9511e-03 eta 0:32:00
+u_ood:  0.9192007780075073
+u_id:  0.9797201752662659
+u_ood:  0.9199653267860413
+u_id:  0.9878963232040405
+u_ood:  0.9242894649505615
+u_id:  0.9843303561210632
+u_ood:  0.9045758843421936
+u_id:  0.9851720333099365
+u_ood:  0.9249548316001892
+u_id:  0.9851906895637512
+epoch [7/50] batch [20/31] time 1.267 (1.403) data 0.000 (0.036) loss 1.8811 (1.8563) loss_global 1.6904 (1.6541) loss_local_ood 0.2724 (0.2889) acc 53.1250 (60.9375) lr 1.9511e-03 eta 0:31:25
+u_ood:  0.8972369432449341
+u_id:  0.9868831038475037
+u_ood:  0.909004271030426
+u_id:  0.9771580696105957
+u_ood:  0.933488130569458
+u_id:  0.9815046191215515
+u_ood:  0.9082895517349243
+u_id:  0.9900506138801575
+u_ood:  0.8973221182823181
+u_id:  0.9840518236160278
+epoch [7/50] batch [25/31] time 1.300 (1.390) data 0.000 (0.029) loss 2.4465 (1.8812) loss_global 2.2480 (1.6801) loss_local_ood 0.2835 (0.2874) acc 50.0000 (60.1250) lr 1.9511e-03 eta 0:31:01
+u_ood:  0.9140456318855286
+u_id:  0.9858243465423584
+u_ood:  0.9146199822425842
+u_id:  0.9799147248268127
+u_ood:  0.905270516872406
+u_id:  0.981101393699646
+u_ood:  0.8990383148193359
+u_id:  0.9814155101776123
+u_ood:  0.9141237139701843
+u_id:  0.9866717457771301
+epoch [7/50] batch [30/31] time 1.288 (1.390) data 0.001 (0.024) loss 2.5720 (1.8575) loss_global 2.3750 (1.6566) loss_local_ood 0.2814 (0.2869) acc 40.6250 (60.5208) lr 1.9511e-03 eta 0:30:54
+u_ood:  0.9152902960777283
+u_id:  0.9841827750205994
+u_ood:  0.9011957049369812
+u_id:  0.9832720160484314
+u_ood:  0.9125828146934509
+u_id:  0.9848239421844482
+u_ood:  0.9130862951278687
+u_id:  0.9863459467887878
+u_ood:  0.9025951027870178
+u_id:  0.9863952398300171
+u_ood:  0.908520519733429
+u_id:  0.9910287857055664
+epoch [8/50] batch [5/31] time 1.418 (1.529) data 0.001 (0.139) loss 2.3306 (2.1594) loss_global 2.1406 (1.9686) loss_local_ood 0.2714 (0.2727) acc 59.3750 (55.0000) lr 1.9298e-03 eta 0:33:50
+u_ood:  0.9211304783821106
+u_id:  0.9797875881195068
+u_ood:  0.9129073619842529
+u_id:  0.9802632927894592
+u_ood:  0.9256973266601562
+u_id:  0.9866912364959717
+u_ood:  0.8998319506645203
+u_id:  0.9868017435073853
+u_ood:  0.9078320860862732
+u_id:  0.9809361696243286
+epoch [8/50] batch [10/31] time 1.319 (1.453) data 0.000 (0.070) loss 1.6547 (1.9308) loss_global 1.4678 (1.7428) loss_local_ood 0.2671 (0.2687) acc 50.0000 (55.3125) lr 1.9298e-03 eta 0:32:02
+u_ood:  0.9186011552810669
+u_id:  0.9754956364631653
+u_ood:  0.9082714319229126
+u_id:  0.9809256196022034
+u_ood:  0.9210741519927979
+u_id:  0.9870211482048035
+u_ood:  0.9018411636352539
+u_id:  0.988410472869873
+u_ood:  0.9024573564529419
+u_id:  0.9805520176887512
+epoch [8/50] batch [15/31] time 1.292 (1.425) data 0.001 (0.047) loss 0.9800 (1.7926) loss_global 0.7925 (1.6045) loss_local_ood 0.2679 (0.2687) acc 75.0000 (58.1250) lr 1.9298e-03 eta 0:31:17
+u_ood:  0.9255176782608032
+u_id:  0.9810691475868225
+u_ood:  0.9058046340942383
+u_id:  0.9873866438865662
+u_ood:  0.9087432622909546
+u_id:  0.9823780655860901
+u_ood:  0.9219197034835815
+u_id:  0.982326328754425
+u_ood:  0.8800888061523438
+u_id:  0.9815117716789246
+epoch [8/50] batch [20/31] time 1.331 (1.406) data 0.000 (0.035) loss 1.6197 (1.7706) loss_global 1.4170 (1.5809) loss_local_ood 0.2895 (0.2711) acc 65.6250 (58.7500) lr 1.9298e-03 eta 0:30:46
+u_ood:  0.9139746427536011
+u_id:  0.9852076768875122
+u_ood:  0.9223275780677795
+u_id:  0.9872052669525146
+u_ood:  0.9003651738166809
+u_id:  0.9868162274360657
+u_ood:  0.9006937146186829
+u_id:  0.9851692914962769
+u_ood:  0.9020187258720398
+u_id:  0.9809737801551819
+epoch [8/50] batch [25/31] time 1.402 (1.408) data 0.000 (0.028) loss 1.7488 (1.8471) loss_global 1.5635 (1.6575) loss_local_ood 0.2648 (0.2709) acc 62.5000 (58.2500) lr 1.9298e-03 eta 0:30:41
+u_ood:  0.9142207503318787
+u_id:  0.9842037558555603
+u_ood:  0.9089052081108093
+u_id:  0.9851460456848145
+u_ood:  0.9031674861907959
+u_id:  0.9874561429023743
+u_ood:  0.9000416994094849
+u_id:  0.9784985184669495
+u_ood:  0.8886188268661499
+u_id:  0.9798638820648193
+epoch [8/50] batch [30/31] time 1.406 (1.399) data 0.000 (0.024) loss 1.7494 (1.8549) loss_global 1.5518 (1.6645) loss_local_ood 0.2823 (0.2721) acc 46.8750 (57.6042) lr 1.9298e-03 eta 0:30:22
+u_ood:  0.9034166932106018
+u_id:  0.9797234535217285
+u_ood:  0.8966507315635681
+u_id:  0.9859094023704529
+u_ood:  0.898979902267456
+u_id:  0.9866765737533569
+u_ood:  0.9092096090316772
+u_id:  0.9849350452423096
+u_ood:  0.8875160217285156
+u_id:  0.9841755032539368
+u_ood:  0.8995768427848816
+u_id:  0.989051878452301
+epoch [9/50] batch [5/31] time 1.444 (1.580) data 0.001 (0.152) loss 2.3994 (2.0734) loss_global 2.1992 (1.8836) loss_local_ood 0.2860 (0.2711) acc 50.0000 (55.0000) lr 1.9048e-03 eta 0:34:09
+u_ood:  0.900826096534729
+u_id:  0.9800530076026917
+u_ood:  0.9147946834564209
+u_id:  0.9871521592140198
+u_ood:  0.9059252738952637
+u_id:  0.9890012741088867
+u_ood:  0.8974318504333496
+u_id:  0.984670877456665
+u_ood:  0.9168801307678223
+u_id:  0.9749568700790405
+epoch [9/50] batch [10/31] time 1.349 (1.468) data 0.000 (0.076) loss 1.4312 (2.0611) loss_global 1.2529 (1.8761) loss_local_ood 0.2547 (0.2643) acc 75.0000 (57.5000) lr 1.9048e-03 eta 0:31:36
+u_ood:  0.9026257395744324
+u_id:  0.9847840070724487
+u_ood:  0.9112157821655273
+u_id:  0.9818037748336792
+u_ood:  0.8988720178604126
+u_id:  0.9853159785270691
+u_ood:  0.9071069955825806
+u_id:  0.9750046133995056
+u_ood:  0.9122997522354126
+u_id:  0.9787893891334534
+epoch [9/50] batch [15/31] time 1.430 (1.438) data 0.001 (0.051) loss 1.4331 (1.9089) loss_global 1.2461 (1.7237) loss_local_ood 0.2672 (0.2646) acc 71.8750 (59.1667) lr 1.9048e-03 eta 0:30:50
+u_ood:  0.8986288905143738
+u_id:  0.9865607023239136
+u_ood:  0.900377094745636
+u_id:  0.9778321385383606
+u_ood:  0.9107123613357544
+u_id:  0.982058584690094
+u_ood:  0.9224903583526611
+u_id:  0.9852027297019958
+u_ood:  0.9118878841400146
+u_id:  0.9786590337753296
+epoch [9/50] batch [20/31] time 1.415 (1.427) data 0.000 (0.038) loss 1.5319 (1.8127) loss_global 1.3652 (1.6279) loss_local_ood 0.2381 (0.2640) acc 56.2500 (60.4688) lr 1.9048e-03 eta 0:30:29
+u_ood:  0.9063176512718201
+u_id:  0.9879943132400513
+u_ood:  0.9136999249458313
+u_id:  0.9867889285087585
+u_ood:  0.9137336015701294
+u_id:  0.9838923215866089
+u_ood:  0.910823404788971
+u_id:  0.9833036661148071
+u_ood:  0.9150304794311523
+u_id:  0.9899654388427734
+epoch [9/50] batch [25/31] time 1.456 (1.421) data 0.000 (0.031) loss 3.1010 (1.8759) loss_global 2.9238 (1.6909) loss_local_ood 0.2531 (0.2644) acc 46.8750 (59.6250) lr 1.9048e-03 eta 0:30:14
+u_ood:  0.9039828181266785
+u_id:  0.9862352013587952
+u_ood:  0.9130584001541138
+u_id:  0.9831252694129944
+u_ood:  0.9060240983963013
+u_id:  0.9877272844314575
+u_ood:  0.9183861613273621
+u_id:  0.9830927848815918
+u_ood:  0.9184131026268005
+u_id:  0.9860716462135315
+epoch [9/50] batch [30/31] time 1.516 (1.428) data 0.000 (0.026) loss 1.7174 (1.8503) loss_global 1.5244 (1.6660) loss_local_ood 0.2757 (0.2633) acc 59.3750 (59.3750) lr 1.9048e-03 eta 0:30:15
+u_ood:  0.9135918021202087
+u_id:  0.9855798482894897
+u_ood:  0.9058772325515747
+u_id:  0.9785254597663879
+u_ood:  0.904525876045227
+u_id:  0.9810076355934143
+u_ood:  0.9270232915878296
+u_id:  0.9867160320281982
+u_ood:  0.9131313562393188
+u_id:  0.9844634532928467
+u_ood:  0.9106031060218811
+u_id:  0.984761118888855
+epoch [10/50] batch [5/31] time 1.331 (1.522) data 0.001 (0.165) loss 2.2119 (1.7867) loss_global 2.0293 (1.6105) loss_local_ood 0.2609 (0.2517) acc 43.7500 (56.8750) lr 1.8763e-03 eta 0:32:07
+u_ood:  0.9163997769355774
+u_id:  0.982727587223053
+u_ood:  0.9253715872764587
+u_id:  0.9796203970909119
+u_ood:  0.9200537204742432
+u_id:  0.9779644012451172
+u_ood:  0.9116033911705017
+u_id:  0.9852170348167419
+u_ood:  0.9190671443939209
+u_id:  0.9864778518676758
+epoch [10/50] batch [10/31] time 1.299 (1.459) data 0.000 (0.083) loss 2.2633 (1.7963) loss_global 2.0879 (1.6179) loss_local_ood 0.2506 (0.2549) acc 59.3750 (60.3125) lr 1.8763e-03 eta 0:30:39
+u_ood:  0.9234084486961365
+u_id:  0.9815945625305176
+u_ood:  0.9308435916900635
+u_id:  0.984803318977356
+u_ood:  0.9206252098083496
+u_id:  0.9868821501731873
+u_ood:  0.9300869703292847
+u_id:  0.9900887608528137
+u_ood:  0.9218266606330872
+u_id:  0.9819014668464661
+epoch [10/50] batch [15/31] time 1.444 (1.437) data 0.001 (0.055) loss 2.3595 (1.8423) loss_global 2.1777 (1.6646) loss_local_ood 0.2597 (0.2537) acc 46.8750 (58.9583) lr 1.8763e-03 eta 0:30:04
+u_ood:  0.923976719379425
+u_id:  0.9800746440887451
+u_ood:  0.928098201751709
+u_id:  0.9832821488380432
+u_ood:  0.9186854958534241
+u_id:  0.9876536726951599
+u_ood:  0.9063853025436401
+u_id:  0.9839155077934265
+u_ood:  0.917046308517456
+u_id:  0.9835315942764282
+epoch [10/50] batch [20/31] time 1.245 (1.417) data 0.001 (0.042) loss 1.5254 (1.8022) loss_global 1.3613 (1.6251) loss_local_ood 0.2344 (0.2530) acc 65.6250 (59.5312) lr 1.8763e-03 eta 0:29:33
+u_ood:  0.9157002568244934
+u_id:  0.9835044145584106
+u_ood:  0.9082704782485962
+u_id:  0.9840721487998962
+u_ood:  0.924913763999939
+u_id:  0.9792469143867493
+u_ood:  0.9132769107818604
+u_id:  0.9848294854164124
+u_ood:  0.9225702285766602
+u_id:  0.9856615662574768
+epoch [10/50] batch [25/31] time 1.450 (1.419) data 0.000 (0.033) loss 1.6968 (1.8347) loss_global 1.5117 (1.6571) loss_local_ood 0.2644 (0.2538) acc 65.6250 (59.3750) lr 1.8763e-03 eta 0:29:28
+u_ood:  0.9171338677406311
+u_id:  0.9883536100387573
+u_ood:  0.9154345393180847
+u_id:  0.9853330254554749
+u_ood:  0.9173851013183594
+u_id:  0.9893346428871155
+u_ood:  0.9191716909408569
+u_id:  0.9882736206054688
+u_ood:  0.9263119697570801
+u_id:  0.9879961609840393
+epoch [10/50] batch [30/31] time 1.339 (1.407) data 0.000 (0.028) loss 2.0554 (1.8838) loss_global 1.8838 (1.7071) loss_local_ood 0.2452 (0.2523) acc 59.3750 (58.4375) lr 1.8763e-03 eta 0:29:06
+u_ood:  0.9162037968635559
+u_id:  0.9813286066055298
+u_ood:  0.9272567629814148
+u_id:  0.9851462244987488
+u_ood:  0.9291500449180603
+u_id:  0.9801511764526367
+u_ood:  0.9325835704803467
+u_id:  0.9880406260490417
+u_ood:  0.9180575013160706
+u_id:  0.9865044951438904
+u_ood:  0.9051059484481812
+u_id:  0.9874036312103271
+epoch [11/50] batch [5/31] time 1.407 (1.591) data 0.000 (0.176) loss 1.7488 (2.2187) loss_global 1.5635 (2.0510) loss_local_ood 0.2647 (0.2397) acc 56.2500 (55.0000) lr 1.8443e-03 eta 0:32:44
+u_ood:  0.9066535234451294
+u_id:  0.9835925102233887
+u_ood:  0.9064996242523193
+u_id:  0.9831539988517761
+u_ood:  0.9027633666992188
+u_id:  0.979830801486969
+u_ood:  0.9018388390541077
+u_id:  0.9868239164352417
+u_ood:  0.8901097774505615
+u_id:  0.9840659499168396
+epoch [11/50] batch [10/31] time 1.416 (1.504) data 0.000 (0.088) loss 1.7594 (1.9919) loss_global 1.5674 (1.8158) loss_local_ood 0.2742 (0.2516) acc 59.3750 (58.1250) lr 1.8443e-03 eta 0:30:50
+u_ood:  0.9078207015991211
+u_id:  0.9818583726882935
+u_ood:  0.8993932008743286
+u_id:  0.9867890477180481
+u_ood:  0.8978502750396729
+u_id:  0.985475480556488
+u_ood:  0.90495765209198
+u_id:  0.9819486737251282
+u_ood:  0.9006777405738831
+u_id:  0.9868091344833374
+epoch [11/50] batch [15/31] time 1.416 (1.464) data 0.000 (0.059) loss 1.6964 (1.8825) loss_global 1.5195 (1.7050) loss_local_ood 0.2526 (0.2536) acc 62.5000 (59.1667) lr 1.8443e-03 eta 0:29:53
+u_ood:  0.9174020886421204
+u_id:  0.985645592212677
+u_ood:  0.9166622161865234
+u_id:  0.9841721653938293
+u_ood:  0.9234649538993835
+u_id:  0.9839358329772949
+u_ood:  0.9201140403747559
+u_id:  0.9848277568817139
+u_ood:  0.9130566716194153
+u_id:  0.989240825176239
+epoch [11/50] batch [20/31] time 1.374 (1.452) data 0.000 (0.044) loss 2.4767 (1.9032) loss_global 2.3027 (1.7266) loss_local_ood 0.2485 (0.2524) acc 50.0000 (59.5312) lr 1.8443e-03 eta 0:29:31
+u_ood:  0.927240252494812
+u_id:  0.9854139089584351
+u_ood:  0.9317174553871155
+u_id:  0.9850283861160278
+u_ood:  0.924920916557312
+u_id:  0.975200355052948
+u_ood:  0.9255086779594421
+u_id:  0.9834963083267212
+u_ood:  0.9197767972946167
+u_id:  0.9831872582435608
+epoch [11/50] batch [25/31] time 1.490 (1.440) data 0.000 (0.036) loss 2.0065 (1.8722) loss_global 1.8281 (1.6949) loss_local_ood 0.2548 (0.2532) acc 53.1250 (60.2500) lr 1.8443e-03 eta 0:29:09
+u_ood:  0.9170228838920593
+u_id:  0.986287534236908
+u_ood:  0.9202253818511963
+u_id:  0.9871217608451843
+u_ood:  0.9044352769851685
+u_id:  0.9876270890235901
+u_ood:  0.9125033617019653
+u_id:  0.9829409718513489
+u_ood:  0.9126420617103577
+u_id:  0.9856507182121277
+epoch [11/50] batch [30/31] time 1.389 (1.431) data 0.000 (0.030) loss 1.8500 (1.8902) loss_global 1.6758 (1.7129) loss_local_ood 0.2490 (0.2532) acc 59.3750 (58.9583) lr 1.8443e-03 eta 0:28:51
+u_ood:  0.9030859470367432
+u_id:  0.9744197130203247
+u_ood:  0.9182043075561523
+u_id:  0.9832956194877625
+u_ood:  0.9114091396331787
+u_id:  0.9828799366950989
+u_ood:  0.9150068759918213
+u_id:  0.979895830154419
+u_ood:  0.9191188216209412
+u_id:  0.98642897605896
+u_ood:  0.9090288281440735
+u_id:  0.9890763759613037
+epoch [12/50] batch [5/31] time 1.337 (1.526) data 0.000 (0.132) loss 2.0209 (1.6565) loss_global 1.8398 (1.4795) loss_local_ood 0.2586 (0.2529) acc 56.2500 (63.1250) lr 1.8090e-03 eta 0:30:37
+u_ood:  0.9160913228988647
+u_id:  0.9854352474212646
+u_ood:  0.9275364279747009
+u_id:  0.9910866618156433
+u_ood:  0.9275174736976624
+u_id:  0.9813660383224487
+u_ood:  0.9227577447891235
+u_id:  0.9865641593933105
+u_ood:  0.9177443981170654
+u_id:  0.9774873852729797
+epoch [12/50] batch [10/31] time 1.476 (1.471) data 0.001 (0.066) loss 1.5134 (1.7784) loss_global 1.3457 (1.6062) loss_local_ood 0.2396 (0.2460) acc 59.3750 (60.0000) lr 1.8090e-03 eta 0:29:23
+u_ood:  0.9285732507705688
+u_id:  0.9790730476379395
+u_ood:  0.9215218424797058
+u_id:  0.9748784899711609
+u_ood:  0.9132916927337646
+u_id:  0.9883429408073425
+u_ood:  0.9140817523002625
+u_id:  0.9843675494194031
+u_ood:  0.9139254093170166
+u_id:  0.9858899116516113
+epoch [12/50] batch [15/31] time 1.412 (1.434) data 0.000 (0.044) loss 2.3638 (1.7960) loss_global 2.1934 (1.6262) loss_local_ood 0.2435 (0.2426) acc 50.0000 (60.0000) lr 1.8090e-03 eta 0:28:32
+u_ood:  0.9215638041496277
+u_id:  0.9821037650108337
+u_ood:  0.9129790663719177
+u_id:  0.9859448671340942
+u_ood:  0.9167516827583313
+u_id:  0.9833791851997375
+u_ood:  0.9253062605857849
+u_id:  0.9886537194252014
+u_ood:  0.9164676666259766
+u_id:  0.9865503311157227
+epoch [12/50] batch [20/31] time 1.378 (1.419) data 0.000 (0.033) loss 2.2444 (1.8439) loss_global 2.0742 (1.6758) loss_local_ood 0.2432 (0.2402) acc 46.8750 (59.6875) lr 1.8090e-03 eta 0:28:06
+u_ood:  0.9124072194099426
+u_id:  0.9816012382507324
+u_ood:  0.9110726714134216
+u_id:  0.9809007048606873
+u_ood:  0.9151354432106018
+u_id:  0.9813498258590698
+u_ood:  0.9131476283073425
+u_id:  0.9873544573783875
+u_ood:  0.9199624061584473
+u_id:  0.9884281754493713
+epoch [12/50] batch [25/31] time 1.335 (1.412) data 0.001 (0.027) loss 1.7088 (1.8030) loss_global 1.5498 (1.6341) loss_local_ood 0.2272 (0.2412) acc 65.6250 (60.8750) lr 1.8090e-03 eta 0:27:51
+u_ood:  0.9211029410362244
+u_id:  0.9887939095497131
+u_ood:  0.9256954789161682
+u_id:  0.9872302412986755
+u_ood:  0.9133247137069702
+u_id:  0.9880967140197754
+u_ood:  0.9143145084381104
+u_id:  0.98236083984375
+u_ood:  0.9159815907478333
+u_id:  0.9881457090377808
+epoch [12/50] batch [30/31] time 1.387 (1.404) data 0.000 (0.022) loss 2.0495 (1.8270) loss_global 1.8770 (1.6578) loss_local_ood 0.2465 (0.2417) acc 53.1250 (60.2083) lr 1.8090e-03 eta 0:27:35
+u_ood:  0.9030914902687073
+u_id:  0.9772365093231201
+u_ood:  0.9127747416496277
+u_id:  0.9872362017631531
+u_ood:  0.9184350967407227
+u_id:  0.9861867427825928
+u_ood:  0.9168331623077393
+u_id:  0.9868768453598022
+u_ood:  0.9011834263801575
+u_id:  0.9850875735282898
+u_ood:  0.9163755178451538
+u_id:  0.9832557439804077
+epoch [13/50] batch [5/31] time 1.413 (1.534) data 0.001 (0.140) loss 1.6938 (1.9192) loss_global 1.5391 (1.7508) loss_local_ood 0.2211 (0.2405) acc 59.3750 (58.7500) lr 1.7705e-03 eta 0:29:59
+u_ood:  0.9212113618850708
+u_id:  0.9829997420310974
+u_ood:  0.9058552384376526
+u_id:  0.9849742650985718
+u_ood:  0.9082011580467224
+u_id:  0.9881914258003235
+u_ood:  0.9254353642463684
+u_id:  0.9851077198982239
+u_ood:  0.9318400025367737
+u_id:  0.9800357222557068
+epoch [13/50] batch [10/31] time 1.327 (1.453) data 0.001 (0.070) loss 2.1280 (1.8854) loss_global 1.9619 (1.7165) loss_local_ood 0.2373 (0.2412) acc 56.2500 (57.8125) lr 1.7705e-03 eta 0:28:16
+u_ood:  0.9211222529411316
+u_id:  0.979649007320404
+u_ood:  0.9209141731262207
+u_id:  0.9885091185569763
+u_ood:  0.9209001064300537
+u_id:  0.9862723350524902
+u_ood:  0.9274250864982605
+u_id:  0.9836508631706238
+u_ood:  0.9285450577735901
+u_id:  0.9898556470870972
+epoch [13/50] batch [15/31] time 1.415 (1.435) data 0.001 (0.047) loss 1.9167 (1.8164) loss_global 1.7510 (1.6471) loss_local_ood 0.2368 (0.2418) acc 59.3750 (60.4167) lr 1.7705e-03 eta 0:27:48
+u_ood:  0.9340462684631348
+u_id:  0.9839215278625488
+u_ood:  0.9254758954048157
+u_id:  0.9814143776893616
+u_ood:  0.9320672154426575
+u_id:  0.9856923818588257
+u_ood:  0.9120500683784485
+u_id:  0.9786708950996399
+u_ood:  0.9221121072769165
+u_id:  0.9785269498825073
+epoch [13/50] batch [20/31] time 1.285 (1.417) data 0.000 (0.035) loss 1.3942 (1.7998) loss_global 1.2266 (1.6300) loss_local_ood 0.2395 (0.2425) acc 62.5000 (60.9375) lr 1.7705e-03 eta 0:27:20
+u_ood:  0.9167660474777222
+u_id:  0.9885787963867188
+u_ood:  0.9185935258865356
+u_id:  0.9870542883872986
+u_ood:  0.9136231541633606
+u_id:  0.9861341118812561
+u_ood:  0.9158225655555725
+u_id:  0.9798427224159241
+u_ood:  0.9198556542396545
+u_id:  0.9804321527481079
+epoch [13/50] batch [25/31] time 1.288 (1.401) data 0.000 (0.028) loss 2.0330 (1.8172) loss_global 1.8594 (1.6475) loss_local_ood 0.2481 (0.2425) acc 56.2500 (60.1250) lr 1.7705e-03 eta 0:26:55
+u_ood:  0.919802725315094
+u_id:  0.9851582646369934
+u_ood:  0.9190416932106018
+u_id:  0.9822139143943787
+u_ood:  0.900973916053772
+u_id:  0.9760878086090088
+u_ood:  0.9239726066589355
+u_id:  0.9843910932540894
+u_ood:  0.906964898109436
+u_id:  0.9790326356887817
+epoch [13/50] batch [30/31] time 1.384 (1.404) data 0.000 (0.024) loss 1.9123 (1.7850) loss_global 1.7363 (1.6150) loss_local_ood 0.2514 (0.2429) acc 59.3750 (61.6667) lr 1.7705e-03 eta 0:26:51
+u_ood:  0.90386962890625
+u_id:  0.9882045984268188
+u_ood:  0.9153430461883545
+u_id:  0.9843515157699585
+u_ood:  0.915861964225769
+u_id:  0.9861859083175659
+u_ood:  0.9274313449859619
+u_id:  0.9879878759384155
+u_ood:  0.9164151549339294
+u_id:  0.9806817770004272
+u_ood:  0.9210600852966309
+u_id:  0.9842250347137451
+epoch [14/50] batch [5/31] time 1.339 (1.512) data 0.001 (0.149) loss 1.7298 (1.8295) loss_global 1.5742 (1.6691) loss_local_ood 0.2223 (0.2291) acc 62.5000 (56.8750) lr 1.7290e-03 eta 0:28:47
+u_ood:  0.9094780683517456
+u_id:  0.9886356592178345
+u_ood:  0.9069135785102844
+u_id:  0.9842733144760132
+u_ood:  0.9176532626152039
+u_id:  0.9841997623443604
+u_ood:  0.9126948714256287
+u_id:  0.9865801930427551
+u_ood:  0.9171090722084045
+u_id:  0.9801439642906189
+epoch [14/50] batch [10/31] time 1.376 (1.461) data 0.000 (0.075) loss 1.7478 (1.8432) loss_global 1.5732 (1.6788) loss_local_ood 0.2494 (0.2349) acc 65.6250 (60.0000) lr 1.7290e-03 eta 0:27:40
+u_ood:  0.9234814643859863
+u_id:  0.9885424375534058
+u_ood:  0.9202924966812134
+u_id:  0.9814183115959167
+u_ood:  0.9149720072746277
+u_id:  0.9819844365119934
+u_ood:  0.9173730611801147
+u_id:  0.9853566288948059
+u_ood:  0.9166612029075623
+u_id:  0.9839133620262146
+epoch [14/50] batch [15/31] time 1.306 (1.415) data 0.001 (0.050) loss 1.9767 (1.9144) loss_global 1.8184 (1.7502) loss_local_ood 0.2263 (0.2346) acc 56.2500 (59.5833) lr 1.7290e-03 eta 0:26:41
+u_ood:  0.926345944404602
+u_id:  0.9821033477783203
+u_ood:  0.9242299795150757
+u_id:  0.9835222959518433
+u_ood:  0.9256060123443604
+u_id:  0.9856753945350647
+u_ood:  0.9233382344245911
+u_id:  0.986362636089325
+u_ood:  0.9178383350372314
+u_id:  0.9799847602844238
+epoch [14/50] batch [20/31] time 1.316 (1.403) data 0.000 (0.038) loss 2.1580 (1.8623) loss_global 1.9971 (1.6988) loss_local_ood 0.2299 (0.2336) acc 46.8750 (59.5312) lr 1.7290e-03 eta 0:26:21
+u_ood:  0.9148055911064148
+u_id:  0.9874746203422546
+u_ood:  0.9270943403244019
+u_id:  0.9868052005767822
+u_ood:  0.9166575074195862
+u_id:  0.980164647102356
+u_ood:  0.9240226149559021
+u_id:  0.9893231987953186
+u_ood:  0.9270415306091309
+u_id:  0.9864748120307922
+epoch [14/50] batch [25/31] time 1.334 (1.400) data 0.001 (0.030) loss 2.5041 (1.8588) loss_global 2.3418 (1.6947) loss_local_ood 0.2319 (0.2344) acc 40.6250 (59.7500) lr 1.7290e-03 eta 0:26:11
+u_ood:  0.9188050031661987
+u_id:  0.9831128716468811
+u_ood:  0.9330108165740967
+u_id:  0.9869264960289001
+u_ood:  0.9265547394752502
+u_id:  0.9852471351623535
+u_ood:  0.9178369045257568
+u_id:  0.9852559566497803
+u_ood:  0.9207497239112854
+u_id:  0.9760137796401978
+epoch [14/50] batch [30/31] time 1.367 (1.397) data 0.000 (0.025) loss 1.5787 (1.8301) loss_global 1.4189 (1.6661) loss_local_ood 0.2282 (0.2342) acc 62.5000 (60.3125) lr 1.7290e-03 eta 0:26:00
+u_ood:  0.9264683127403259
+u_id:  0.9859206080436707
+u_ood:  0.905881941318512
+u_id:  0.9913378953933716
+u_ood:  0.9224783182144165
+u_id:  0.9851034283638
+u_ood:  0.9118647575378418
+u_id:  0.9803500175476074
+u_ood:  0.9124416708946228
+u_id:  0.9879431128501892
+u_ood:  0.9278611540794373
+u_id:  0.9886119961738586
+epoch [15/50] batch [5/31] time 1.412 (1.517) data 0.000 (0.148) loss 2.1667 (1.7772) loss_global 2.0039 (1.6104) loss_local_ood 0.2326 (0.2384) acc 53.1250 (63.1250) lr 1.6845e-03 eta 0:28:04
+u_ood:  0.9078285098075867
+u_id:  0.987437903881073
+u_ood:  0.9079112410545349
+u_id:  0.9872822165489197
+u_ood:  0.9105480909347534
+u_id:  0.9858237504959106
+u_ood:  0.9199828505516052
+u_id:  0.9791995882987976
+u_ood:  0.9021528959274292
+u_id:  0.9770892262458801
+epoch [15/50] batch [10/31] time 1.349 (1.456) data 0.000 (0.074) loss 1.8182 (1.8618) loss_global 1.6514 (1.6927) loss_local_ood 0.2383 (0.2416) acc 56.2500 (59.6875) lr 1.6845e-03 eta 0:26:50
+u_ood:  0.9079862236976624
+u_id:  0.979882538318634
+u_ood:  0.9139231443405151
+u_id:  0.9831674695014954
+u_ood:  0.9222885370254517
+u_id:  0.9839926362037659
+u_ood:  0.9170609712600708
+u_id:  0.9729809761047363
+u_ood:  0.9242308139801025
+u_id:  0.9849980473518372
+epoch [15/50] batch [15/31] time 1.326 (1.431) data 0.001 (0.050) loss 1.9052 (1.7613) loss_global 1.7441 (1.5941) loss_local_ood 0.2300 (0.2388) acc 68.7500 (62.0833) lr 1.6845e-03 eta 0:26:15
+u_ood:  0.9290193319320679
+u_id:  0.9876784682273865
+u_ood:  0.9216022491455078
+u_id:  0.9833774566650391
+u_ood:  0.9304938912391663
+u_id:  0.9893383979797363
+u_ood:  0.9178646206855774
+u_id:  0.9838753938674927
+u_ood:  0.9308791160583496
+u_id:  0.9866043925285339
+epoch [15/50] batch [20/31] time 1.434 (1.421) data 0.000 (0.037) loss 2.0709 (1.7846) loss_global 1.9023 (1.6176) loss_local_ood 0.2408 (0.2385) acc 65.6250 (62.3438) lr 1.6845e-03 eta 0:25:57
+u_ood:  0.9266286492347717
+u_id:  0.9893219470977783
+u_ood:  0.9297831654548645
+u_id:  0.9819460511207581
+u_ood:  0.9202935099601746
+u_id:  0.9866697788238525
+u_ood:  0.9197444915771484
+u_id:  0.9867238402366638
+u_ood:  0.9201709628105164
+u_id:  0.9868203997612
+epoch [15/50] batch [25/31] time 1.406 (1.419) data 0.000 (0.030) loss 1.9055 (1.8245) loss_global 1.7412 (1.6570) loss_local_ood 0.2346 (0.2393) acc 62.5000 (61.2500) lr 1.6845e-03 eta 0:25:47
+u_ood:  0.9016332030296326
+u_id:  0.9799010753631592
+u_ood:  0.91192227602005
+u_id:  0.9881373047828674
+u_ood:  0.9176318049430847
+u_id:  0.9852898716926575
+u_ood:  0.9303339123725891
+u_id:  0.9850381016731262
+u_ood:  0.9182892441749573
+u_id:  0.9841679930686951
+epoch [15/50] batch [30/31] time 1.375 (1.410) data 0.000 (0.025) loss 1.6241 (1.8001) loss_global 1.4502 (1.6325) loss_local_ood 0.2485 (0.2394) acc 71.8750 (61.8750) lr 1.6845e-03 eta 0:25:31
+u_ood:  0.9225229024887085
+u_id:  0.9880018830299377
+u_ood:  0.922815203666687
+u_id:  0.969205379486084
+u_ood:  0.9077608585357666
+u_id:  0.9825206398963928
+u_ood:  0.9181258082389832
+u_id:  0.9835134148597717
+u_ood:  0.9204375147819519
+u_id:  0.9838248491287231
+u_ood:  0.9223613142967224
+u_id:  0.9837534427642822
+epoch [16/50] batch [5/31] time 1.319 (1.536) data 0.000 (0.128) loss 2.0511 (1.6753) loss_global 1.8711 (1.5068) loss_local_ood 0.2571 (0.2406) acc 71.8750 (66.2500) lr 1.6374e-03 eta 0:27:38
+u_ood:  0.9291356205940247
+u_id:  0.9885891675949097
+u_ood:  0.9252720475196838
+u_id:  0.9900347590446472
+u_ood:  0.9235595464706421
+u_id:  0.9858130812644958
+u_ood:  0.9298521280288696
+u_id:  0.9803674221038818
+u_ood:  0.9177555441856384
+u_id:  0.9878729581832886
+epoch [16/50] batch [10/31] time 1.474 (1.490) data 0.002 (0.064) loss 1.8472 (1.7002) loss_global 1.6758 (1.5337) loss_local_ood 0.2449 (0.2378) acc 62.5000 (65.0000) lr 1.6374e-03 eta 0:26:41
+u_ood:  0.9351863265037537
+u_id:  0.9854162335395813
+u_ood:  0.9152353405952454
+u_id:  0.9835056662559509
+u_ood:  0.9097393155097961
+u_id:  0.9850668907165527
+u_ood:  0.9193112850189209
+u_id:  0.9768708944320679
+u_ood:  0.9159460067749023
+u_id:  0.9782633185386658
+epoch [16/50] batch [15/31] time 1.395 (1.449) data 0.000 (0.043) loss 1.7404 (1.6954) loss_global 1.5674 (1.5265) loss_local_ood 0.2472 (0.2412) acc 62.5000 (64.5833) lr 1.6374e-03 eta 0:25:50
+u_ood:  0.9223592877388
+u_id:  0.990092933177948
+u_ood:  0.9201667308807373
+u_id:  0.9887776970863342
+u_ood:  0.9140449166297913
+u_id:  0.9835482239723206
+u_ood:  0.9165039658546448
+u_id:  0.9885548949241638
+u_ood:  0.9091345071792603
+u_id:  0.9892550706863403
+epoch [16/50] batch [20/31] time 1.283 (1.428) data 0.000 (0.032) loss 1.7583 (1.7519) loss_global 1.5791 (1.5824) loss_local_ood 0.2560 (0.2421) acc 62.5000 (63.2812) lr 1.6374e-03 eta 0:25:20
+u_ood:  0.9116514325141907
+u_id:  0.9780438542366028
+u_ood:  0.9232314825057983
+u_id:  0.986167848110199
+u_ood:  0.9288443326950073
+u_id:  0.9887933135032654
+u_ood:  0.9222764372825623
+u_id:  0.9739034175872803
+u_ood:  0.9292397499084473
+u_id:  0.9835975766181946
+epoch [16/50] batch [25/31] time 1.408 (1.421) data 0.000 (0.026) loss 1.6288 (1.7504) loss_global 1.4707 (1.5818) loss_local_ood 0.2259 (0.2408) acc 59.3750 (63.3750) lr 1.6374e-03 eta 0:25:05
+u_ood:  0.9177562594413757
+u_id:  0.9837899804115295
+u_ood:  0.9150705337524414
+u_id:  0.9867848753929138
+u_ood:  0.9262382984161377
+u_id:  0.9773923754692078
+u_ood:  0.9307278394699097
+u_id:  0.9859258532524109
+u_ood:  0.922214686870575
+u_id:  0.987976610660553
+epoch [16/50] batch [30/31] time 1.241 (1.409) data 0.000 (0.022) loss 2.0652 (1.7406) loss_global 1.9062 (1.5741) loss_local_ood 0.2271 (0.2379) acc 65.6250 (63.0208) lr 1.6374e-03 eta 0:24:46
+u_ood:  0.9280128479003906
+u_id:  0.9865192770957947
+u_ood:  0.9241032004356384
+u_id:  0.9912083148956299
+u_ood:  0.933503270149231
+u_id:  0.98710036277771
+u_ood:  0.9139351844787598
+u_id:  0.9881067276000977
+u_ood:  0.9122879505157471
+u_id:  0.9761042594909668
+u_ood:  0.9274979829788208
+u_id:  0.9889601469039917
+epoch [17/50] batch [5/31] time 1.333 (1.538) data 0.001 (0.147) loss 1.5459 (1.8483) loss_global 1.3936 (1.6938) loss_local_ood 0.2176 (0.2207) acc 71.8750 (56.8750) lr 1.5878e-03 eta 0:26:53
+u_ood:  0.9234707355499268
+u_id:  0.9882545471191406
+u_ood:  0.9072872996330261
+u_id:  0.9846216440200806
+u_ood:  0.9186726808547974
+u_id:  0.9847950339317322
+u_ood:  0.934960126876831
+u_id:  0.988789439201355
+u_ood:  0.918833315372467
+u_id:  0.9865725040435791
+epoch [17/50] batch [10/31] time 1.414 (1.443) data 0.001 (0.074) loss 1.7479 (1.8506) loss_global 1.5811 (1.6925) loss_local_ood 0.2384 (0.2259) acc 56.2500 (58.1250) lr 1.5878e-03 eta 0:25:06
+u_ood:  0.917391836643219
+u_id:  0.9809242486953735
+u_ood:  0.9244258403778076
+u_id:  0.9829020500183105
+u_ood:  0.9238471388816833
+u_id:  0.9815776944160461
+u_ood:  0.9184432625770569
+u_id:  0.9848963022232056
+u_ood:  0.909267783164978
+u_id:  0.9828208684921265
+epoch [17/50] batch [15/31] time 1.324 (1.417) data 0.000 (0.050) loss 1.5441 (1.8121) loss_global 1.3926 (1.6532) loss_local_ood 0.2164 (0.2270) acc 65.6250 (59.5833) lr 1.5878e-03 eta 0:24:32
+u_ood:  0.9222116470336914
+u_id:  0.988171398639679
+u_ood:  0.9075295925140381
+u_id:  0.9880062937736511
+u_ood:  0.9237356781959534
+u_id:  0.9897671341896057
+u_ood:  0.9195897579193115
+u_id:  0.9753515720367432
+u_ood:  0.9152690172195435
+u_id:  0.9834028482437134
+epoch [17/50] batch [20/31] time 1.366 (1.414) data 0.000 (0.037) loss 1.2366 (1.7967) loss_global 1.0654 (1.6368) loss_local_ood 0.2446 (0.2284) acc 75.0000 (61.4062) lr 1.5878e-03 eta 0:24:21
+u_ood:  0.9327781200408936
+u_id:  0.988310694694519
+u_ood:  0.9223505854606628
+u_id:  0.9823212623596191
+u_ood:  0.9207250475883484
+u_id:  0.9835811853408813
+u_ood:  0.9269329905509949
+u_id:  0.9804259538650513
+u_ood:  0.9187109470367432
+u_id:  0.9758993983268738
+epoch [17/50] batch [25/31] time 1.290 (1.398) data 0.000 (0.030) loss 1.6043 (1.8008) loss_global 1.4551 (1.6418) loss_local_ood 0.2132 (0.2272) acc 62.5000 (62.0000) lr 1.5878e-03 eta 0:23:58
+u_ood:  0.9121519327163696
+u_id:  0.9857454299926758
+u_ood:  0.9193446636199951
+u_id:  0.9857021570205688
+u_ood:  0.9222318530082703
+u_id:  0.9788041710853577
+u_ood:  0.9190532565116882
+u_id:  0.982748806476593
+u_ood:  0.9078775644302368
+u_id:  0.989504337310791
+epoch [17/50] batch [30/31] time 1.451 (1.393) data 0.000 (0.025) loss 2.4316 (1.8311) loss_global 2.2617 (1.6710) loss_local_ood 0.2427 (0.2287) acc 40.6250 (61.5625) lr 1.5878e-03 eta 0:23:46
+u_ood:  0.9220430254936218
+u_id:  0.984402060508728
+u_ood:  0.9301040172576904
+u_id:  0.9801604151725769
+u_ood:  0.9223303198814392
+u_id:  0.9885269403457642
+u_ood:  0.9219383001327515
+u_id:  0.979816734790802
+u_ood:  0.9242175817489624
+u_id:  0.9855875968933105
+u_ood:  0.9316534996032715
+u_id:  0.982151985168457
+epoch [18/50] batch [5/31] time 1.440 (1.538) data 0.000 (0.130) loss 1.4947 (1.5231) loss_global 1.3398 (1.3615) loss_local_ood 0.2212 (0.2309) acc 65.6250 (64.3750) lr 1.5358e-03 eta 0:26:05
+u_ood:  0.9154901504516602
+u_id:  0.9840834736824036
+u_ood:  0.9333062767982483
+u_id:  0.9857472777366638
+u_ood:  0.9256303906440735
+u_id:  0.9854615926742554
+u_ood:  0.9303433299064636
+u_id:  0.9859119057655334
+u_ood:  0.9151301383972168
+u_id:  0.9869215488433838
+epoch [18/50] batch [10/31] time 1.305 (1.448) data 0.001 (0.065) loss 2.3817 (1.6770) loss_global 2.2207 (1.5146) loss_local_ood 0.2300 (0.2320) acc 53.1250 (61.8750) lr 1.5358e-03 eta 0:24:27
+u_ood:  0.934676468372345
+u_id:  0.9860418438911438
+u_ood:  0.9093047976493835
+u_id:  0.982508659362793
+u_ood:  0.9338083863258362
+u_id:  0.9866472482681274
+u_ood:  0.9305944442749023
+u_id:  0.9875284433364868
+u_ood:  0.9151817560195923
+u_id:  0.9884508848190308
+epoch [18/50] batch [15/31] time 1.328 (1.423) data 0.001 (0.044) loss 1.9032 (1.6591) loss_global 1.7334 (1.4961) loss_local_ood 0.2426 (0.2329) acc 65.6250 (63.5417) lr 1.5358e-03 eta 0:23:54
+u_ood:  0.9207955598831177
+u_id:  0.9870383739471436
+u_ood:  0.9251171350479126
+u_id:  0.9869982600212097
+u_ood:  0.9264940023422241
+u_id:  0.9750047922134399
+u_ood:  0.9295364022254944
+u_id:  0.9795736074447632
+u_ood:  0.9152151942253113
+u_id:  0.9815659523010254
+epoch [18/50] batch [20/31] time 1.380 (1.407) data 0.000 (0.033) loss 1.2965 (1.6725) loss_global 1.1299 (1.5098) loss_local_ood 0.2381 (0.2324) acc 68.7500 (62.9688) lr 1.5358e-03 eta 0:23:31
+u_ood:  0.9188101291656494
+u_id:  0.9831935167312622
+u_ood:  0.9138848185539246
+u_id:  0.9846776723861694
+u_ood:  0.9142094850540161
+u_id:  0.9835479855537415
+u_ood:  0.9231694340705872
+u_id:  0.9877826571464539
+u_ood:  0.9129396677017212
+u_id:  0.9856294989585876
+epoch [18/50] batch [25/31] time 1.359 (1.403) data 0.001 (0.026) loss 1.8601 (1.6683) loss_global 1.6973 (1.5071) loss_local_ood 0.2326 (0.2304) acc 53.1250 (62.2500) lr 1.5358e-03 eta 0:23:19
+u_ood:  0.9161262512207031
+u_id:  0.9807908535003662
+u_ood:  0.9289658665657043
+u_id:  0.9855620265007019
+u_ood:  0.9132242798805237
+u_id:  0.9821381568908691
+u_ood:  0.9082379937171936
+u_id:  0.9688994288444519
+u_ood:  0.9072977304458618
+u_id:  0.9876234531402588
+epoch [18/50] batch [30/31] time 1.300 (1.400) data 0.001 (0.022) loss 2.0310 (1.6904) loss_global 1.8701 (1.5294) loss_local_ood 0.2298 (0.2299) acc 59.3750 (62.6042) lr 1.5358e-03 eta 0:23:10
+u_ood:  0.9126670956611633
+u_id:  0.9901116490364075
+u_ood:  0.9073718190193176
+u_id:  0.9863376021385193
+u_ood:  0.9101765751838684
+u_id:  0.9831287264823914
+u_ood:  0.9091829061508179
+u_id:  0.981713593006134
+u_ood:  0.9364603757858276
+u_id:  0.9886131286621094
+u_ood:  0.9147430062294006
+u_id:  0.9806957840919495
+epoch [19/50] batch [5/31] time 1.311 (1.543) data 0.001 (0.148) loss 1.3292 (1.7363) loss_global 1.1729 (1.5770) loss_local_ood 0.2234 (0.2276) acc 53.1250 (59.3750) lr 1.4818e-03 eta 0:25:22
+u_ood:  0.916170597076416
+u_id:  0.9858587384223938
+u_ood:  0.9264837503433228
+u_id:  0.9856444597244263
+u_ood:  0.9253760576248169
+u_id:  0.98619544506073
+u_ood:  0.9168321490287781
+u_id:  0.9834915995597839
+u_ood:  0.9274893403053284
+u_id:  0.9846928119659424
+epoch [19/50] batch [10/31] time 1.392 (1.457) data 0.001 (0.074) loss 1.8034 (1.7108) loss_global 1.6504 (1.5528) loss_local_ood 0.2186 (0.2257) acc 56.2500 (60.3125) lr 1.4818e-03 eta 0:23:50
+u_ood:  0.9187184572219849
+u_id:  0.9835091233253479
+u_ood:  0.9151448011398315
+u_id:  0.979678750038147
+u_ood:  0.9276727437973022
+u_id:  0.9843217134475708
+u_ood:  0.9328848719596863
+u_id:  0.985668420791626
+u_ood:  0.9246084094047546
+u_id:  0.9802605509757996
+epoch [19/50] batch [15/31] time 1.329 (1.407) data 0.000 (0.050) loss 1.1082 (1.5791) loss_global 0.9448 (1.4208) loss_local_ood 0.2334 (0.2261) acc 68.7500 (63.7500) lr 1.4818e-03 eta 0:22:54
+u_ood:  0.9169580936431885
+u_id:  0.9885022640228271
+u_ood:  0.9218783378601074
+u_id:  0.9869159460067749
+u_ood:  0.9306980967521667
+u_id:  0.9893112778663635
+u_ood:  0.929656982421875
+u_id:  0.9790557026863098
+u_ood:  0.9312901496887207
+u_id:  0.9856164455413818
+epoch [19/50] batch [20/31] time 1.383 (1.408) data 0.001 (0.037) loss 1.6109 (1.6584) loss_global 1.4590 (1.5012) loss_local_ood 0.2170 (0.2246) acc 65.6250 (62.5000) lr 1.4818e-03 eta 0:22:48
+u_ood:  0.9347817301750183
+u_id:  0.9832421541213989
+u_ood:  0.9208194613456726
+u_id:  0.988050639629364
+u_ood:  0.9164807796478271
+u_id:  0.9833948612213135
+u_ood:  0.9232364892959595
+u_id:  0.9856612682342529
+u_ood:  0.9283339977264404
+u_id:  0.9888344407081604
+epoch [19/50] batch [25/31] time 1.314 (1.404) data 0.001 (0.030) loss 1.6820 (1.6806) loss_global 1.5273 (1.5237) loss_local_ood 0.2209 (0.2241) acc 59.3750 (61.8750) lr 1.4818e-03 eta 0:22:37
+u_ood:  0.9292673468589783
+u_id:  0.9807512760162354
+u_ood:  0.9244394898414612
+u_id:  0.9809355735778809
+u_ood:  0.921103835105896
+u_id:  0.9803701639175415
+u_ood:  0.9252158403396606
+u_id:  0.9899036884307861
+u_ood:  0.9215881824493408
+u_id:  0.9846764206886292
+epoch [19/50] batch [30/31] time 1.284 (1.395) data 0.000 (0.025) loss 1.8059 (1.6760) loss_global 1.6455 (1.5191) loss_local_ood 0.2291 (0.2241) acc 62.5000 (62.2917) lr 1.4818e-03 eta 0:22:22
+u_ood:  0.9268388748168945
+u_id:  0.9879641532897949
+u_ood:  0.9354532957077026
+u_id:  0.9807748794555664
+u_ood:  0.9243776798248291
+u_id:  0.9833072423934937
+u_ood:  0.9220058917999268
+u_id:  0.9835477471351624
+u_ood:  0.9203879237174988
+u_id:  0.9856379628181458
+u_ood:  0.9146609306335449
+u_id:  0.9846372008323669
+epoch [20/50] batch [5/31] time 1.396 (1.520) data 0.000 (0.134) loss 1.7989 (1.5910) loss_global 1.6357 (1.4367) loss_local_ood 0.2330 (0.2204) acc 53.1250 (65.0000) lr 1.4258e-03 eta 0:24:13
+u_ood:  0.9065092206001282
+u_id:  0.9859272241592407
+u_ood:  0.9293189644813538
+u_id:  0.9851287603378296
+u_ood:  0.923125147819519
+u_id:  0.9814023375511169
+u_ood:  0.9243675470352173
+u_id:  0.9837364554405212
+u_ood:  0.9307705760002136
+u_id:  0.9895938634872437
+epoch [20/50] batch [10/31] time 1.394 (1.449) data 0.000 (0.067) loss 2.3922 (1.7669) loss_global 2.2363 (1.6135) loss_local_ood 0.2227 (0.2191) acc 40.6250 (60.9375) lr 1.4258e-03 eta 0:22:57
+u_ood:  0.9289097785949707
+u_id:  0.9877929091453552
+u_ood:  0.92304927110672
+u_id:  0.9864632487297058
+u_ood:  0.9197841286659241
+u_id:  0.9883617758750916
+u_ood:  0.9330008625984192
+u_id:  0.9804288148880005
+u_ood:  0.9296827912330627
+u_id:  0.978402316570282
+epoch [20/50] batch [15/31] time 1.412 (1.405) data 0.000 (0.045) loss 1.1271 (1.6902) loss_global 0.9731 (1.5359) loss_local_ood 0.2199 (0.2204) acc 71.8750 (62.7083) lr 1.4258e-03 eta 0:22:09
+u_ood:  0.9267382025718689
+u_id:  0.9885185360908508
+u_ood:  0.9285835027694702
+u_id:  0.9910978674888611
+u_ood:  0.929111659526825
+u_id:  0.9889281988143921
+u_ood:  0.927940309047699
+u_id:  0.986280083656311
+u_ood:  0.9324138164520264
+u_id:  0.9853029251098633
+epoch [20/50] batch [20/31] time 1.413 (1.403) data 0.000 (0.034) loss 1.7892 (1.7084) loss_global 1.6240 (1.5522) loss_local_ood 0.2359 (0.2231) acc 56.2500 (61.7188) lr 1.4258e-03 eta 0:21:59
+u_ood:  0.9276701807975769
+u_id:  0.9855368733406067
+u_ood:  0.9188113808631897
+u_id:  0.9914280772209167
+u_ood:  0.9216025471687317
+u_id:  0.9815673232078552
+u_ood:  0.928285539150238
+u_id:  0.9850791692733765
+u_ood:  0.9292606711387634
+u_id:  0.9889245629310608
+epoch [20/50] batch [25/31] time 1.390 (1.393) data 0.000 (0.027) loss 1.8066 (1.7587) loss_global 1.6445 (1.6016) loss_local_ood 0.2315 (0.2244) acc 59.3750 (61.1250) lr 1.4258e-03 eta 0:21:44
+u_ood:  0.9206871390342712
+u_id:  0.9746198058128357
+u_ood:  0.9252661466598511
+u_id:  0.9830742478370667
+u_ood:  0.9179735779762268
+u_id:  0.985637366771698
+u_ood:  0.9224335551261902
+u_id:  0.9805348515510559
+u_ood:  0.9217538237571716
+u_id:  0.9796267151832581
+epoch [20/50] batch [30/31] time 1.394 (1.391) data 0.000 (0.023) loss 1.3669 (1.7177) loss_global 1.2148 (1.5594) loss_local_ood 0.2172 (0.2261) acc 71.8750 (62.0833) lr 1.4258e-03 eta 0:21:34
+u_ood:  0.9190728664398193
+u_id:  0.9814292788505554
+u_ood:  0.9071373343467712
+u_id:  0.9878552556037903
+u_ood:  0.9179320931434631
+u_id:  0.9860963225364685
+u_ood:  0.9118275046348572
+u_id:  0.9843928217887878
+u_ood:  0.9234941601753235
+u_id:  0.9814428687095642
+u_ood:  0.9139131903648376
+u_id:  0.9870867729187012
+epoch [21/50] batch [5/31] time 1.459 (1.587) data 0.000 (0.160) loss 1.6845 (1.8701) loss_global 1.5215 (1.7006) loss_local_ood 0.2329 (0.2421) acc 59.3750 (61.2500) lr 1.3681e-03 eta 0:24:28
+u_ood:  0.918204128742218
+u_id:  0.9885826110839844
+u_ood:  0.9114272594451904
+u_id:  0.9808814525604248
+u_ood:  0.9214797616004944
+u_id:  0.9852574467658997
+u_ood:  0.925300121307373
+u_id:  0.9871359467506409
+u_ood:  0.9131250977516174
+u_id:  0.9765615463256836
+epoch [21/50] batch [10/31] time 1.352 (1.485) data 0.001 (0.080) loss 1.3777 (1.7108) loss_global 1.2158 (1.5437) loss_local_ood 0.2313 (0.2387) acc 75.0000 (63.4375) lr 1.3681e-03 eta 0:22:46
+u_ood:  0.92363041639328
+u_id:  0.9816622138023376
+u_ood:  0.9246870279312134
+u_id:  0.9890156388282776
+u_ood:  0.9223964214324951
+u_id:  0.9916561841964722
+u_ood:  0.9306229948997498
+u_id:  0.9848854541778564
+u_ood:  0.9307921528816223
+u_id:  0.9857073426246643
+epoch [21/50] batch [15/31] time 1.382 (1.450) data 0.000 (0.054) loss 1.1572 (1.6917) loss_global 0.9897 (1.5255) loss_local_ood 0.2392 (0.2374) acc 68.7500 (62.9167) lr 1.3681e-03 eta 0:22:07
+u_ood:  0.9301528930664062
+u_id:  0.9824842810630798
+u_ood:  0.936214029788971
+u_id:  0.9851382970809937
+u_ood:  0.9440138339996338
+u_id:  0.9879359006881714
+u_ood:  0.9313805103302002
+u_id:  0.9835751056671143
+u_ood:  0.9336689114570618
+u_id:  0.9884136319160461
+epoch [21/50] batch [20/31] time 1.449 (1.434) data 0.000 (0.040) loss 1.9224 (1.7197) loss_global 1.7559 (1.5534) loss_local_ood 0.2378 (0.2376) acc 65.6250 (62.8125) lr 1.3681e-03 eta 0:21:44
+u_ood:  0.9347643256187439
+u_id:  0.9886333346366882
+u_ood:  0.9363642334938049
+u_id:  0.983868420124054
+u_ood:  0.9328030943870544
+u_id:  0.9832573533058167
+u_ood:  0.9357205033302307
+u_id:  0.9808026552200317
+u_ood:  0.932361364364624
+u_id:  0.9835276007652283
+epoch [21/50] batch [25/31] time 1.342 (1.424) data 0.000 (0.032) loss 1.8088 (1.7093) loss_global 1.6504 (1.5455) loss_local_ood 0.2264 (0.2340) acc 68.7500 (63.5000) lr 1.3681e-03 eta 0:21:28
+u_ood:  0.9133222103118896
+u_id:  0.9761078953742981
+u_ood:  0.9271014928817749
+u_id:  0.989410400390625
+u_ood:  0.9296827912330627
+u_id:  0.9799755215644836
+u_ood:  0.9280924201011658
+u_id:  0.9845821261405945
+u_ood:  0.9225995540618896
+u_id:  0.9834460616111755
+epoch [21/50] batch [30/31] time 1.368 (1.414) data 0.002 (0.027) loss 1.3376 (1.6952) loss_global 1.1758 (1.5312) loss_local_ood 0.2311 (0.2344) acc 68.7500 (63.3333) lr 1.3681e-03 eta 0:21:12
+u_ood:  0.9236289858818054
+u_id:  0.9855307340621948
+u_ood:  0.9300472736358643
+u_id:  0.9843125939369202
+u_ood:  0.9272804260253906
+u_id:  0.9867649078369141
+u_ood:  0.9131531119346619
+u_id:  0.9861582517623901
+u_ood:  0.9160227179527283
+u_id:  0.9840271472930908
+u_ood:  0.9407336711883545
+u_id:  0.985113263130188
+epoch [22/50] batch [5/31] time 1.231 (1.456) data 0.000 (0.141) loss 1.4571 (1.4842) loss_global 1.3076 (1.3254) loss_local_ood 0.2136 (0.2269) acc 65.6250 (66.8750) lr 1.3090e-03 eta 0:21:41
+u_ood:  0.9316874146461487
+u_id:  0.9823393225669861
+u_ood:  0.9252504110336304
+u_id:  0.9849882125854492
+u_ood:  0.9282575845718384
+u_id:  0.9881368279457092
+u_ood:  0.9370147585868835
+u_id:  0.9832206964492798
+u_ood:  0.9282560348510742
+u_id:  0.9881362915039062
+epoch [22/50] batch [10/31] time 1.288 (1.420) data 0.000 (0.071) loss 1.7930 (1.5553) loss_global 1.6396 (1.3991) loss_local_ood 0.2190 (0.2232) acc 68.7500 (67.8125) lr 1.3090e-03 eta 0:21:02
+u_ood:  0.9186372756958008
+u_id:  0.9853734970092773
+u_ood:  0.9334414601325989
+u_id:  0.9876810312271118
+u_ood:  0.9231733083724976
+u_id:  0.9850596189498901
+u_ood:  0.9387667179107666
+u_id:  0.9870255589485168
+u_ood:  0.9335107803344727
+u_id:  0.9858301281929016
+epoch [22/50] batch [15/31] time 1.314 (1.389) data 0.001 (0.047) loss 2.0237 (1.6844) loss_global 1.8760 (1.5278) loss_local_ood 0.2110 (0.2237) acc 62.5000 (65.0000) lr 1.3090e-03 eta 0:20:28
+u_ood:  0.9195857048034668
+u_id:  0.9881014823913574
+u_ood:  0.9155950546264648
+u_id:  0.987576961517334
+u_ood:  0.9297733902931213
+u_id:  0.9877641797065735
+u_ood:  0.9230862259864807
+u_id:  0.9845646619796753
+u_ood:  0.9163747429847717
+u_id:  0.9813125729560852
+epoch [22/50] batch [20/31] time 1.279 (1.390) data 0.001 (0.036) loss 1.9747 (1.7373) loss_global 1.8086 (1.5796) loss_local_ood 0.2373 (0.2254) acc 53.1250 (62.8125) lr 1.3090e-03 eta 0:20:21
+u_ood:  0.9250332713127136
+u_id:  0.9835972189903259
+u_ood:  0.9262315630912781
+u_id:  0.987184464931488
+u_ood:  0.9268361926078796
+u_id:  0.9919108748435974
+u_ood:  0.9240738153457642
+u_id:  0.983260452747345
+u_ood:  0.9308643341064453
+u_id:  0.9804021716117859
+epoch [22/50] batch [25/31] time 1.322 (1.391) data 0.000 (0.029) loss 1.7294 (1.7910) loss_global 1.5742 (1.6333) loss_local_ood 0.2217 (0.2254) acc 65.6250 (62.6250) lr 1.3090e-03 eta 0:20:15
+u_ood:  0.9321885108947754
+u_id:  0.9822040796279907
+u_ood:  0.9209185838699341
+u_id:  0.9790216684341431
+u_ood:  0.9139211177825928
+u_id:  0.9795835614204407
+u_ood:  0.9188166856765747
+u_id:  0.98607337474823
+u_ood:  0.9192129969596863
+u_id:  0.9841327667236328
+epoch [22/50] batch [30/31] time 1.306 (1.392) data 0.000 (0.024) loss 2.0031 (1.7661) loss_global 1.8418 (1.6082) loss_local_ood 0.2305 (0.2257) acc 62.5000 (62.6042) lr 1.3090e-03 eta 0:20:09
+u_ood:  0.9258009195327759
+u_id:  0.9822556972503662
+u_ood:  0.9310477375984192
+u_id:  0.9915892481803894
+u_ood:  0.9302511811256409
+u_id:  0.9874509572982788
+u_ood:  0.925087034702301
+u_id:  0.9834082126617432
+u_ood:  0.9276615977287292
+u_id:  0.9881084561347961
+u_ood:  0.9236829876899719
+u_id:  0.9802035093307495
+epoch [23/50] batch [5/31] time 1.414 (1.512) data 0.000 (0.137) loss 1.4874 (1.6904) loss_global 1.3184 (1.5270) loss_local_ood 0.2415 (0.2335) acc 68.7500 (63.7500) lr 1.2487e-03 eta 0:21:44
+u_ood:  0.9336585998535156
+u_id:  0.9757023453712463
+u_ood:  0.9265657067298889
+u_id:  0.9884026646614075
+u_ood:  0.9221993088722229
+u_id:  0.9853127598762512
+u_ood:  0.9252902269363403
+u_id:  0.9823316335678101
+u_ood:  0.9249807596206665
+u_id:  0.9816678762435913
+epoch [23/50] batch [10/31] time 1.360 (1.450) data 0.000 (0.069) loss 1.2081 (1.5425) loss_global 1.0449 (1.3828) loss_local_ood 0.2332 (0.2282) acc 75.0000 (65.9375) lr 1.2487e-03 eta 0:20:43
+u_ood:  0.9208638072013855
+u_id:  0.9833099246025085
+u_ood:  0.9215013980865479
+u_id:  0.9848520159721375
+u_ood:  0.9312755465507507
+u_id:  0.985981822013855
+u_ood:  0.9228704571723938
+u_id:  0.9846152663230896
+u_ood:  0.9353652596473694
+u_id:  0.9816681742668152
+epoch [23/50] batch [15/31] time 1.419 (1.436) data 0.001 (0.046) loss 1.5632 (1.6017) loss_global 1.3945 (1.4394) loss_local_ood 0.2409 (0.2319) acc 62.5000 (63.5417) lr 1.2487e-03 eta 0:20:24
+u_ood:  0.9363000392913818
+u_id:  0.9911475777626038
+u_ood:  0.93523770570755
+u_id:  0.9832212924957275
+u_ood:  0.9282863140106201
+u_id:  0.9830403923988342
+u_ood:  0.9114195704460144
+u_id:  0.9814738631248474
+u_ood:  0.9189311265945435
+u_id:  0.9882800579071045
+epoch [23/50] batch [20/31] time 1.426 (1.422) data 0.000 (0.035) loss 2.8460 (1.7129) loss_global 2.6738 (1.5501) loss_local_ood 0.2460 (0.2326) acc 37.5000 (61.2500) lr 1.2487e-03 eta 0:20:05
+u_ood:  0.9322731494903564
+u_id:  0.9867349863052368
+u_ood:  0.9317059516906738
+u_id:  0.9832668900489807
+u_ood:  0.9276584982872009
+u_id:  0.9874447584152222
+u_ood:  0.9190833568572998
+u_id:  0.9907943606376648
+u_ood:  0.9296748638153076
+u_id:  0.9885637760162354
+epoch [23/50] batch [25/31] time 1.428 (1.409) data 0.000 (0.028) loss 1.6036 (1.7180) loss_global 1.4521 (1.5573) loss_local_ood 0.2164 (0.2296) acc 65.6250 (61.3750) lr 1.2487e-03 eta 0:19:48
+u_ood:  0.9235045313835144
+u_id:  0.9821383953094482
+u_ood:  0.9203586578369141
+u_id:  0.9841015934944153
+u_ood:  0.919642984867096
+u_id:  0.9756234884262085
+u_ood:  0.9233003854751587
+u_id:  0.9837686419487
+u_ood:  0.9120991826057434
+u_id:  0.9875519275665283
+epoch [23/50] batch [30/31] time 1.383 (1.404) data 0.000 (0.023) loss 2.2847 (1.7207) loss_global 2.1230 (1.5591) loss_local_ood 0.2309 (0.2308) acc 56.2500 (62.3958) lr 1.2487e-03 eta 0:19:36
+u_ood:  0.9149792194366455
+u_id:  0.981627881526947
+u_ood:  0.9273176193237305
+u_id:  0.987203061580658
+u_ood:  0.9303157925605774
+u_id:  0.9870343804359436
+u_ood:  0.922942042350769
+u_id:  0.983893632888794
+u_ood:  0.9233799576759338
+u_id:  0.9903593063354492
+u_ood:  0.9224457144737244
+u_id:  0.9816296100616455
+epoch [24/50] batch [5/31] time 1.408 (1.542) data 0.000 (0.134) loss 1.7316 (2.1071) loss_global 1.5693 (1.9527) loss_local_ood 0.2318 (0.2206) acc 71.8750 (55.0000) lr 1.1874e-03 eta 0:21:23
+u_ood:  0.910877525806427
+u_id:  0.9866423606872559
+u_ood:  0.9179197549819946
+u_id:  0.9852242469787598
+u_ood:  0.908081591129303
+u_id:  0.982910692691803
+u_ood:  0.9201038479804993
+u_id:  0.9793016910552979
+u_ood:  0.9297811985015869
+u_id:  0.9839735627174377
+epoch [24/50] batch [10/31] time 1.369 (1.475) data 0.001 (0.067) loss 1.6417 (1.9009) loss_global 1.4912 (1.7471) loss_local_ood 0.2150 (0.2198) acc 75.0000 (60.9375) lr 1.1874e-03 eta 0:20:19
+u_ood:  0.9025274515151978
+u_id:  0.9847485423088074
+u_ood:  0.9291660785675049
+u_id:  0.9851078391075134
+u_ood:  0.9175119400024414
+u_id:  0.9839972257614136
+u_ood:  0.9164322018623352
+u_id:  0.9821657538414001
+u_ood:  0.9236605167388916
+u_id:  0.9858931303024292
+epoch [24/50] batch [15/31] time 1.448 (1.463) data 0.001 (0.045) loss 1.8093 (1.8409) loss_global 1.6572 (1.6863) loss_local_ood 0.2173 (0.2210) acc 56.2500 (60.8333) lr 1.1874e-03 eta 0:20:02
+u_ood:  0.9350414276123047
+u_id:  0.9859311580657959
+u_ood:  0.9212422370910645
+u_id:  0.9835482239723206
+u_ood:  0.9230334162712097
+u_id:  0.9819812178611755
+u_ood:  0.9299368858337402
+u_id:  0.9785267114639282
+u_ood:  0.9160955548286438
+u_id:  0.9855397939682007
+epoch [24/50] batch [20/31] time 1.406 (1.444) data 0.000 (0.034) loss 1.8475 (1.7874) loss_global 1.6787 (1.6332) loss_local_ood 0.2411 (0.2204) acc 56.2500 (61.4062) lr 1.1874e-03 eta 0:19:40
+u_ood:  0.9313623309135437
+u_id:  0.9836498498916626
+u_ood:  0.9261836409568787
+u_id:  0.9885636568069458
+u_ood:  0.9325447082519531
+u_id:  0.9845779538154602
+u_ood:  0.9440143704414368
+u_id:  0.9815735220909119
+u_ood:  0.9269455671310425
+u_id:  0.9874441027641296
+epoch [24/50] batch [25/31] time 1.374 (1.424) data 0.000 (0.027) loss 1.9968 (1.7812) loss_global 1.8271 (1.6252) loss_local_ood 0.2423 (0.2228) acc 50.0000 (61.1250) lr 1.1874e-03 eta 0:19:16
+u_ood:  0.9260677695274353
+u_id:  0.9873765707015991
+u_ood:  0.9351761937141418
+u_id:  0.9858435988426208
+u_ood:  0.9269852042198181
+u_id:  0.9842876195907593
+u_ood:  0.9212959408760071
+u_id:  0.9840809106826782
+u_ood:  0.9283083081245422
+u_id:  0.9863083958625793
+epoch [24/50] batch [30/31] time 1.288 (1.410) data 0.000 (0.023) loss 2.3905 (1.7794) loss_global 2.2285 (1.6223) loss_local_ood 0.2313 (0.2244) acc 59.3750 (61.5625) lr 1.1874e-03 eta 0:18:57
+u_ood:  0.9352449178695679
+u_id:  0.989059329032898
+u_ood:  0.918878972530365
+u_id:  0.9815370440483093
+u_ood:  0.9285334348678589
+u_id:  0.9837387800216675
+u_ood:  0.915164053440094
+u_id:  0.9870079159736633
+u_ood:  0.9192996025085449
+u_id:  0.9875125288963318
+u_ood:  0.9285299777984619
+u_id:  0.9824109673500061
+epoch [25/50] batch [5/31] time 1.467 (1.566) data 0.001 (0.129) loss 1.6347 (1.8581) loss_global 1.4736 (1.6945) loss_local_ood 0.2301 (0.2336) acc 62.5000 (61.8750) lr 1.1253e-03 eta 0:20:54
+u_ood:  0.9075707197189331
+u_id:  0.9809945225715637
+u_ood:  0.9010736346244812
+u_id:  0.9859353303909302
+u_ood:  0.9040290713310242
+u_id:  0.970666766166687
+u_ood:  0.9015719890594482
+u_id:  0.9813061356544495
+u_ood:  0.9114769101142883
+u_id:  0.9866786599159241
+epoch [25/50] batch [10/31] time 1.344 (1.470) data 0.000 (0.065) loss 3.0569 (1.8526) loss_global 2.8848 (1.6841) loss_local_ood 0.2459 (0.2407) acc 50.0000 (63.7500) lr 1.1253e-03 eta 0:19:30
+u_ood:  0.8947310447692871
+u_id:  0.9872666001319885
+u_ood:  0.9163146615028381
+u_id:  0.9835367798805237
+u_ood:  0.9142993688583374
+u_id:  0.9826772809028625
+u_ood:  0.9166155457496643
+u_id:  0.9844037294387817
+u_ood:  0.913032054901123
+u_id:  0.9884921312332153
+epoch [25/50] batch [15/31] time 1.303 (1.432) data 0.000 (0.043) loss 1.6363 (1.8006) loss_global 1.4727 (1.6321) loss_local_ood 0.2338 (0.2408) acc 62.5000 (63.9583) lr 1.1253e-03 eta 0:18:52
+u_ood:  0.9187787771224976
+u_id:  0.987603485584259
+u_ood:  0.9282635450363159
+u_id:  0.9849461317062378
+u_ood:  0.9144244194030762
+u_id:  0.9806230068206787
+u_ood:  0.9246435761451721
+u_id:  0.9883487224578857
+u_ood:  0.9277564883232117
+u_id:  0.989389955997467
+epoch [25/50] batch [20/31] time 1.381 (1.414) data 0.000 (0.033) loss 1.6247 (1.7386) loss_global 1.4580 (1.5721) loss_local_ood 0.2382 (0.2379) acc 62.5000 (63.9062) lr 1.1253e-03 eta 0:18:31
+u_ood:  0.9281197190284729
+u_id:  0.9803992509841919
+u_ood:  0.9234015345573425
+u_id:  0.9853330254554749
+u_ood:  0.9296855926513672
+u_id:  0.9875385761260986
+u_ood:  0.9295943975448608
+u_id:  0.9846179485321045
+u_ood:  0.9266274571418762
+u_id:  0.9851105213165283
+epoch [25/50] batch [25/31] time 1.417 (1.417) data 0.000 (0.026) loss 1.3581 (1.6935) loss_global 1.1895 (1.5274) loss_local_ood 0.2410 (0.2373) acc 71.8750 (64.7500) lr 1.1253e-03 eta 0:18:26
+u_ood:  0.9342031478881836
+u_id:  0.984852135181427
+u_ood:  0.9341266751289368
+u_id:  0.9853541851043701
+u_ood:  0.932694137096405
+u_id:  0.9864585995674133
+u_ood:  0.9172736406326294
+u_id:  0.9786616563796997
+u_ood:  0.9364875555038452
+u_id:  0.9885390400886536
+epoch [25/50] batch [30/31] time 1.322 (1.410) data 0.001 (0.022) loss 1.7609 (1.6622) loss_global 1.6035 (1.4972) loss_local_ood 0.2248 (0.2357) acc 71.8750 (65.2083) lr 1.1253e-03 eta 0:18:13
+u_ood:  0.930096447467804
+u_id:  0.9909302592277527
+u_ood:  0.9339740872383118
+u_id:  0.9886742234230042
+u_ood:  0.9218605160713196
+u_id:  0.979418158531189
+u_ood:  0.9353352189064026
+u_id:  0.9821723103523254
+u_ood:  0.9288640022277832
+u_id:  0.983858048915863
+u_ood:  0.924031674861908
+u_id:  0.9875290393829346
+epoch [26/50] batch [5/31] time 1.425 (1.539) data 0.001 (0.132) loss 1.4080 (1.3986) loss_global 1.2500 (1.2420) loss_local_ood 0.2257 (0.2238) acc 68.7500 (67.5000) lr 1.0628e-03 eta 0:19:44
+u_ood:  0.932476282119751
+u_id:  0.9818199872970581
+u_ood:  0.9320692420005798
+u_id:  0.9854207634925842
+u_ood:  0.9305521845817566
+u_id:  0.9894281029701233
+u_ood:  0.9185460209846497
+u_id:  0.9854996204376221
+u_ood:  0.9287452101707458
+u_id:  0.9839688539505005
+epoch [26/50] batch [10/31] time 1.322 (1.464) data 0.000 (0.066) loss 1.3325 (1.5532) loss_global 1.1660 (1.3923) loss_local_ood 0.2378 (0.2299) acc 68.7500 (66.5625) lr 1.0628e-03 eta 0:18:40
+u_ood:  0.9337605834007263
+u_id:  0.9826562404632568
+u_ood:  0.9234204292297363
+u_id:  0.9787929654121399
+u_ood:  0.9324646592140198
+u_id:  0.983102023601532
+u_ood:  0.9294623732566833
+u_id:  0.9868018627166748
+u_ood:  0.9277623295783997
+u_id:  0.9882962107658386
+epoch [26/50] batch [15/31] time 1.430 (1.444) data 0.000 (0.044) loss 2.1871 (1.6431) loss_global 2.0254 (1.4827) loss_local_ood 0.2311 (0.2291) acc 62.5000 (65.6250) lr 1.0628e-03 eta 0:18:17
+u_ood:  0.9327089190483093
+u_id:  0.9873270392417908
+u_ood:  0.9230984449386597
+u_id:  0.9819943308830261
+u_ood:  0.9343615174293518
+u_id:  0.9850568175315857
+u_ood:  0.9273826479911804
+u_id:  0.9809926152229309
+u_ood:  0.9314989447593689
+u_id:  0.9772012233734131
+epoch [26/50] batch [20/31] time 1.253 (1.420) data 0.000 (0.033) loss 1.1841 (1.6490) loss_global 1.0068 (1.4885) loss_local_ood 0.2533 (0.2293) acc 78.1250 (65.3125) lr 1.0628e-03 eta 0:17:52
+u_ood:  0.9282628893852234
+u_id:  0.9922204613685608
+u_ood:  0.9345073699951172
+u_id:  0.9885774850845337
+u_ood:  0.920458197593689
+u_id:  0.987808346748352
+u_ood:  0.930539071559906
+u_id:  0.9849083423614502
+u_ood:  0.9298139810562134
+u_id:  0.9896520972251892
+epoch [26/50] batch [25/31] time 1.343 (1.420) data 0.000 (0.027) loss 1.3640 (1.6596) loss_global 1.2100 (1.4994) loss_local_ood 0.2200 (0.2289) acc 71.8750 (65.3750) lr 1.0628e-03 eta 0:17:45
+u_ood:  0.9220317602157593
+u_id:  0.9855948686599731
+u_ood:  0.9301541447639465
+u_id:  0.9889262914657593
+u_ood:  0.9239020943641663
+u_id:  0.985174834728241
+u_ood:  0.9450818300247192
+u_id:  0.9835754632949829
+u_ood:  0.934276819229126
+u_id:  0.9855363965034485
+epoch [26/50] batch [30/31] time 1.412 (1.416) data 0.000 (0.022) loss 1.8126 (1.6879) loss_global 1.6514 (1.5279) loss_local_ood 0.2304 (0.2286) acc 53.1250 (64.3750) lr 1.0628e-03 eta 0:17:34
+u_ood:  0.930929958820343
+u_id:  0.9858856201171875
+u_ood:  0.9452860951423645
+u_id:  0.9805912375450134
+u_ood:  0.9326696395874023
+u_id:  0.9841326475143433
+u_ood:  0.9322318434715271
+u_id:  0.9864507913589478
+u_ood:  0.9353847503662109
+u_id:  0.9859204888343811
+u_ood:  0.93250572681427
+u_id:  0.9854663610458374
+epoch [27/50] batch [5/31] time 1.264 (1.527) data 0.001 (0.172) loss 1.8908 (1.5787) loss_global 1.7285 (1.4182) loss_local_ood 0.2318 (0.2294) acc 56.2500 (63.1250) lr 1.0000e-03 eta 0:18:48
+u_ood:  0.9313940405845642
+u_id:  0.9847714304924011
+u_ood:  0.9313353300094604
+u_id:  0.9862246513366699
+u_ood:  0.9259395003318787
+u_id:  0.9845905303955078
+u_ood:  0.9352123737335205
+u_id:  0.9858508706092834
+u_ood:  0.9249160885810852
+u_id:  0.9816815257072449
+epoch [27/50] batch [10/31] time 1.320 (1.443) data 0.000 (0.086) loss 1.6215 (1.6214) loss_global 1.4600 (1.4640) loss_local_ood 0.2308 (0.2250) acc 68.7500 (62.8125) lr 1.0000e-03 eta 0:17:38
+u_ood:  0.9365462064743042
+u_id:  0.9799379706382751
+u_ood:  0.9297720789909363
+u_id:  0.9882382750511169
+u_ood:  0.9216729998588562
+u_id:  0.986552894115448
+u_ood:  0.9351639747619629
+u_id:  0.9867616891860962
+u_ood:  0.9290192127227783
+u_id:  0.9827532768249512
+epoch [27/50] batch [15/31] time 1.392 (1.427) data 0.001 (0.058) loss 1.1598 (1.6574) loss_global 1.0068 (1.5014) loss_local_ood 0.2186 (0.2228) acc 81.2500 (63.1250) lr 1.0000e-03 eta 0:17:20
+u_ood:  0.9294953346252441
+u_id:  0.9881842136383057
+u_ood:  0.9237735867500305
+u_id:  0.9863013029098511
+u_ood:  0.9291805624961853
+u_id:  0.9887644052505493
+u_ood:  0.9352018237113953
+u_id:  0.9867244362831116
+u_ood:  0.9237052798271179
+u_id:  0.9892158508300781
+epoch [27/50] batch [20/31] time 1.436 (1.423) data 0.000 (0.043) loss 1.4507 (1.6382) loss_global 1.2881 (1.4823) loss_local_ood 0.2323 (0.2227) acc 68.7500 (64.3750) lr 1.0000e-03 eta 0:17:10
+u_ood:  0.9338346719741821
+u_id:  0.979671061038971
+u_ood:  0.9396442174911499
+u_id:  0.9890314936637878
+u_ood:  0.9306333661079407
+u_id:  0.9841290712356567
+u_ood:  0.9412469863891602
+u_id:  0.988775372505188
+u_ood:  0.9369785785675049
+u_id:  0.9870492815971375
+epoch [27/50] batch [25/31] time 1.423 (1.417) data 0.000 (0.035) loss 1.6563 (1.6720) loss_global 1.4932 (1.5169) loss_local_ood 0.2331 (0.2215) acc 65.6250 (63.3750) lr 1.0000e-03 eta 0:16:58
+u_ood:  0.9277328848838806
+u_id:  0.9865155220031738
+u_ood:  0.9257670044898987
+u_id:  0.9799470901489258
+u_ood:  0.9372443556785583
+u_id:  0.9834973812103271
+u_ood:  0.9387879967689514
+u_id:  0.982124388217926
+u_ood:  0.9310915470123291
+u_id:  0.9824545979499817
+epoch [27/50] batch [30/31] time 1.399 (1.403) data 0.001 (0.029) loss 2.0862 (1.6520) loss_global 1.9277 (1.4959) loss_local_ood 0.2264 (0.2230) acc 56.2500 (64.5833) lr 1.0000e-03 eta 0:16:41
+u_ood:  0.9292280673980713
+u_id:  0.9858751893043518
+u_ood:  0.932108998298645
+u_id:  0.985967218875885
+u_ood:  0.9406769275665283
+u_id:  0.9874211549758911
+u_ood:  0.9281501173973083
+u_id:  0.9798340201377869
+u_ood:  0.933717668056488
+u_id:  0.9862667322158813
+u_ood:  0.9293438792228699
+u_id:  0.9908229112625122
+epoch [28/50] batch [5/31] time 1.435 (1.532) data 0.001 (0.136) loss 1.9411 (1.5752) loss_global 1.7793 (1.4156) loss_local_ood 0.2312 (0.2280) acc 43.7500 (58.7500) lr 9.3721e-04 eta 0:18:04
+u_ood:  0.9261928200721741
+u_id:  0.9758831858634949
+u_ood:  0.934077262878418
+u_id:  0.9881237149238586
+u_ood:  0.9343059659004211
+u_id:  0.9785847067832947
+u_ood:  0.9288034439086914
+u_id:  0.9864961504936218
+u_ood:  0.9407152533531189
+u_id:  0.9786975979804993
+epoch [28/50] batch [10/31] time 1.339 (1.456) data 0.001 (0.068) loss 1.1456 (1.4540) loss_global 0.9995 (1.2949) loss_local_ood 0.2086 (0.2273) acc 78.1250 (64.3750) lr 9.3721e-04 eta 0:17:03
+u_ood:  0.9289323091506958
+u_id:  0.9856637716293335
+u_ood:  0.9267011284828186
+u_id:  0.977272629737854
+u_ood:  0.9308732748031616
+u_id:  0.9868122935295105
+u_ood:  0.9288756251335144
+u_id:  0.9853863716125488
+u_ood:  0.9266062378883362
+u_id:  0.9867326617240906
+epoch [28/50] batch [15/31] time 1.413 (1.424) data 0.000 (0.046) loss 1.1786 (1.4709) loss_global 1.0176 (1.3105) loss_local_ood 0.2301 (0.2291) acc 65.6250 (64.5833) lr 9.3721e-04 eta 0:16:33
+u_ood:  0.9286550283432007
+u_id:  0.9786803722381592
+u_ood:  0.9285990595817566
+u_id:  0.9845886826515198
+u_ood:  0.9311460256576538
+u_id:  0.983636200428009
+u_ood:  0.9228706359863281
+u_id:  0.9817777872085571
+u_ood:  0.9337614178657532
+u_id:  0.9796954393386841
+epoch [28/50] batch [20/31] time 1.423 (1.409) data 0.000 (0.034) loss 0.8838 (1.4380) loss_global 0.7393 (1.2782) loss_local_ood 0.2065 (0.2282) acc 78.1250 (66.7188) lr 9.3721e-04 eta 0:16:16
+u_ood:  0.928697943687439
+u_id:  0.9894882440567017
+u_ood:  0.9278598427772522
+u_id:  0.9813522696495056
+u_ood:  0.9279319643974304
+u_id:  0.989403486251831
+u_ood:  0.9300498366355896
+u_id:  0.9831855297088623
+u_ood:  0.9061259031295776
+u_id:  0.9841806888580322
+epoch [28/50] batch [25/31] time 1.421 (1.395) data 0.000 (0.028) loss 1.2075 (1.5021) loss_global 1.0371 (1.3417) loss_local_ood 0.2434 (0.2292) acc 59.3750 (65.6250) lr 9.3721e-04 eta 0:15:59
+u_ood:  0.9313491582870483
+u_id:  0.9856509566307068
+u_ood:  0.9130734801292419
+u_id:  0.9854224920272827
+u_ood:  0.917147696018219
+u_id:  0.9866303205490112
+u_ood:  0.9216962456703186
+u_id:  0.9839423298835754
+u_ood:  0.9304601550102234
+u_id:  0.9872920513153076
+epoch [28/50] batch [30/31] time 1.345 (1.390) data 0.000 (0.023) loss 1.9808 (1.5404) loss_global 1.8193 (1.3792) loss_local_ood 0.2307 (0.2303) acc 56.2500 (64.6875) lr 9.3721e-04 eta 0:15:49
+u_ood:  0.9330264925956726
+u_id:  0.9809768795967102
+u_ood:  0.9225961565971375
+u_id:  0.9840689301490784
+u_ood:  0.916135847568512
+u_id:  0.9753338098526001
+u_ood:  0.9360756278038025
+u_id:  0.982858419418335
+u_ood:  0.9146127700805664
+u_id:  0.9837111830711365
+u_ood:  0.9402108192443848
+u_id:  0.9875286817550659
+epoch [29/50] batch [5/31] time 1.469 (1.560) data 0.001 (0.143) loss 1.5425 (1.3726) loss_global 1.3906 (1.2143) loss_local_ood 0.2170 (0.2262) acc 68.7500 (67.5000) lr 8.7467e-04 eta 0:17:35
+u_ood:  0.9277594685554504
+u_id:  0.9791877865791321
+u_ood:  0.9304624795913696
+u_id:  0.9835436344146729
+u_ood:  0.9313370585441589
+u_id:  0.9880887866020203
+u_ood:  0.929589569568634
+u_id:  0.9874817132949829
+u_ood:  0.9274386167526245
+u_id:  0.9870152473449707
+epoch [29/50] batch [10/31] time 1.369 (1.468) data 0.000 (0.072) loss 2.0691 (1.5505) loss_global 1.9121 (1.3930) loss_local_ood 0.2242 (0.2251) acc 62.5000 (66.8750) lr 8.7467e-04 eta 0:16:26
+u_ood:  0.9285829067230225
+u_id:  0.9871522784233093
+u_ood:  0.9289219975471497
+u_id:  0.9852779507637024
+u_ood:  0.929770827293396
+u_id:  0.9851013422012329
+u_ood:  0.919707715511322
+u_id:  0.9876213669776917
+u_ood:  0.9412630796432495
+u_id:  0.9859840273857117
+epoch [29/50] batch [15/31] time 1.335 (1.444) data 0.001 (0.048) loss 1.5752 (1.5034) loss_global 1.4248 (1.3477) loss_local_ood 0.2148 (0.2225) acc 68.7500 (67.5000) lr 8.7467e-04 eta 0:16:03
+u_ood:  0.9342750310897827
+u_id:  0.9860230684280396
+u_ood:  0.9325839877128601
+u_id:  0.9880403876304626
+u_ood:  0.9286540150642395
+u_id:  0.9907083511352539
+u_ood:  0.9286247491836548
+u_id:  0.9841551780700684
+u_ood:  0.9355879426002502
+u_id:  0.9799664616584778
+epoch [29/50] batch [20/31] time 1.428 (1.434) data 0.001 (0.036) loss 1.5249 (1.5542) loss_global 1.3672 (1.3976) loss_local_ood 0.2252 (0.2238) acc 68.7500 (66.2500) lr 8.7467e-04 eta 0:15:49
+u_ood:  0.9410257935523987
+u_id:  0.9844096899032593
+u_ood:  0.9351779818534851
+u_id:  0.9820645451545715
+u_ood:  0.930368185043335
+u_id:  0.9885890483856201
+u_ood:  0.9245063066482544
+u_id:  0.9874629378318787
+u_ood:  0.9338628649711609
+u_id:  0.9846397638320923
+epoch [29/50] batch [25/31] time 1.397 (1.425) data 0.000 (0.029) loss 1.7622 (1.6298) loss_global 1.6025 (1.4734) loss_local_ood 0.2281 (0.2235) acc 62.5000 (64.2500) lr 8.7467e-04 eta 0:15:36
+u_ood:  0.9351189732551575
+u_id:  0.988575279712677
+u_ood:  0.9264877438545227
+u_id:  0.9793959856033325
+u_ood:  0.9319702386856079
+u_id:  0.9875966906547546
+u_ood:  0.921857476234436
+u_id:  0.9838485717773438
+u_ood:  0.9283711910247803
+u_id:  0.9718545079231262
+epoch [29/50] batch [30/31] time 1.417 (1.414) data 0.000 (0.024) loss 1.1896 (1.5790) loss_global 1.0371 (1.4220) loss_local_ood 0.2178 (0.2243) acc 78.1250 (65.1042) lr 8.7467e-04 eta 0:15:22
+u_ood:  0.9252700805664062
+u_id:  0.9885305762290955
+u_ood:  0.9153133630752563
+u_id:  0.9822078347206116
+u_ood:  0.9310319423675537
+u_id:  0.9838340878486633
+u_ood:  0.9337625503540039
+u_id:  0.982771098613739
+u_ood:  0.9328596591949463
+u_id:  0.9848238229751587
+u_ood:  0.9426243305206299
+u_id:  0.9805173277854919
+epoch [30/50] batch [5/31] time 1.370 (1.544) data 0.000 (0.137) loss 1.3442 (1.9055) loss_global 1.2070 (1.7477) loss_local_ood 0.1959 (0.2256) acc 75.0000 (64.3750) lr 8.1262e-04 eta 0:16:37
+u_ood:  0.9383570551872253
+u_id:  0.9890002608299255
+u_ood:  0.9317150712013245
+u_id:  0.9846722483634949
+u_ood:  0.9291225671768188
+u_id:  0.9817651510238647
+u_ood:  0.9306796193122864
+u_id:  0.988976776599884
+u_ood:  0.9157894849777222
+u_id:  0.9885959029197693
+epoch [30/50] batch [10/31] time 1.414 (1.471) data 0.001 (0.069) loss 1.8747 (1.8285) loss_global 1.7109 (1.6722) loss_local_ood 0.2340 (0.2233) acc 59.3750 (62.8125) lr 8.1262e-04 eta 0:15:42
+u_ood:  0.9144320487976074
+u_id:  0.9840256571769714
+u_ood:  0.9207947850227356
+u_id:  0.9892286062240601
+u_ood:  0.9130858182907104
+u_id:  0.985632061958313
+u_ood:  0.9256810545921326
+u_id:  0.9790157079696655
+u_ood:  0.9298861622810364
+u_id:  0.9874459505081177
+epoch [30/50] batch [15/31] time 1.339 (1.446) data 0.001 (0.046) loss 1.6159 (1.6830) loss_global 1.4453 (1.5236) loss_local_ood 0.2437 (0.2277) acc 71.8750 (64.1667) lr 8.1262e-04 eta 0:15:19
+u_ood:  0.927463948726654
+u_id:  0.9839974641799927
+u_ood:  0.9258527159690857
+u_id:  0.9850100874900818
+u_ood:  0.9291126728057861
+u_id:  0.9879488945007324
+u_ood:  0.9296254515647888
+u_id:  0.9884186387062073
+u_ood:  0.9312537312507629
+u_id:  0.9901261329650879
+epoch [30/50] batch [20/31] time 1.434 (1.439) data 0.001 (0.035) loss 1.8195 (1.6983) loss_global 1.6543 (1.5363) loss_local_ood 0.2360 (0.2314) acc 50.0000 (62.3438) lr 8.1262e-04 eta 0:15:07
+u_ood:  0.9336880445480347
+u_id:  0.98515784740448
+u_ood:  0.9295755624771118
+u_id:  0.9841082692146301
+u_ood:  0.9330868124961853
+u_id:  0.97291100025177
+u_ood:  0.9291130900382996
+u_id:  0.9799121022224426
+u_ood:  0.9348240494728088
+u_id:  0.9835012555122375
+epoch [30/50] batch [25/31] time 1.419 (1.428) data 0.000 (0.028) loss 1.5851 (1.7174) loss_global 1.4336 (1.5563) loss_local_ood 0.2164 (0.2302) acc 59.3750 (62.2500) lr 8.1262e-04 eta 0:14:53
+u_ood:  0.9305259585380554
+u_id:  0.9844115376472473
+u_ood:  0.923283040523529
+u_id:  0.9865938425064087
+u_ood:  0.930913507938385
+u_id:  0.985997200012207
+u_ood:  0.9238695502281189
+u_id:  0.9854359030723572
+u_ood:  0.9333835244178772
+u_id:  0.9871929883956909
+epoch [30/50] batch [30/31] time 1.410 (1.420) data 0.000 (0.023) loss 1.8304 (1.7449) loss_global 1.6650 (1.5831) loss_local_ood 0.2362 (0.2311) acc 68.7500 (62.3958) lr 8.1262e-04 eta 0:14:42
+u_ood:  0.9188843965530396
+u_id:  0.9863452315330505
+u_ood:  0.9205782413482666
+u_id:  0.9822041392326355
+u_ood:  0.913554847240448
+u_id:  0.9830892086029053
+u_ood:  0.9295807480812073
+u_id:  0.9867283701896667
+u_ood:  0.916421115398407
+u_id:  0.9885903000831604
+u_ood:  0.9197192788124084
+u_id:  0.9842867255210876
+epoch [31/50] batch [5/31] time 1.409 (1.531) data 0.000 (0.132) loss 1.4579 (1.5964) loss_global 1.2969 (1.4361) loss_local_ood 0.2300 (0.2290) acc 62.5000 (63.1250) lr 7.5131e-04 eta 0:15:41
+u_ood:  0.9196526408195496
+u_id:  0.9892064332962036
+u_ood:  0.9296481013298035
+u_id:  0.9844048619270325
+u_ood:  0.9237954616546631
+u_id:  0.9847174286842346
+u_ood:  0.9365392327308655
+u_id:  0.9858296513557434
+u_ood:  0.9297473430633545
+u_id:  0.9862680435180664
+epoch [31/50] batch [10/31] time 1.417 (1.453) data 0.001 (0.066) loss 1.8232 (1.6378) loss_global 1.6631 (1.4790) loss_local_ood 0.2287 (0.2268) acc 59.3750 (62.8125) lr 7.5131e-04 eta 0:14:46
+u_ood:  0.9332348108291626
+u_id:  0.9811230301856995
+u_ood:  0.9385943412780762
+u_id:  0.9893471002578735
+u_ood:  0.9149767160415649
+u_id:  0.9793843626976013
+u_ood:  0.9217609167098999
+u_id:  0.9771718382835388
+u_ood:  0.9266982674598694
+u_id:  0.9784189462661743
+epoch [31/50] batch [15/31] time 1.347 (1.434) data 0.000 (0.044) loss 1.7282 (1.6524) loss_global 1.5605 (1.4920) loss_local_ood 0.2395 (0.2292) acc 68.7500 (62.9167) lr 7.5131e-04 eta 0:14:27
+u_ood:  0.9277687668800354
+u_id:  0.9856054186820984
+u_ood:  0.929405927658081
+u_id:  0.9865474700927734
+u_ood:  0.9235751628875732
+u_id:  0.9897426962852478
+u_ood:  0.9277241826057434
+u_id:  0.9870545864105225
+u_ood:  0.9316332340240479
+u_id:  0.9866645336151123
+epoch [31/50] batch [20/31] time 1.332 (1.421) data 0.000 (0.033) loss 1.4341 (1.6258) loss_global 1.2783 (1.4648) loss_local_ood 0.2225 (0.2300) acc 68.7500 (62.9688) lr 7.5131e-04 eta 0:14:12
+u_ood:  0.9370357394218445
+u_id:  0.9842063188552856
+u_ood:  0.9242382049560547
+u_id:  0.9850372672080994
+u_ood:  0.9337794780731201
+u_id:  0.9889048337936401
+u_ood:  0.9377116560935974
+u_id:  0.98443603515625
+u_ood:  0.937982976436615
+u_id:  0.9876906871795654
+epoch [31/50] batch [25/31] time 1.418 (1.411) data 0.000 (0.027) loss 1.6085 (1.6560) loss_global 1.4580 (1.4956) loss_local_ood 0.2150 (0.2292) acc 62.5000 (62.7500) lr 7.5131e-04 eta 0:13:59
+u_ood:  0.9158415198326111
+u_id:  0.9870589375495911
+u_ood:  0.9300737977027893
+u_id:  0.9838812351226807
+u_ood:  0.9305527210235596
+u_id:  0.9853506088256836
+u_ood:  0.9318556189537048
+u_id:  0.97539222240448
+u_ood:  0.9311615228652954
+u_id:  0.9861568212509155
+epoch [31/50] batch [30/31] time 1.411 (1.411) data 0.000 (0.022) loss 1.2396 (1.6076) loss_global 1.0801 (1.4469) loss_local_ood 0.2278 (0.2297) acc 65.6250 (63.8542) lr 7.5131e-04 eta 0:13:52
+u_ood:  0.9250431060791016
+u_id:  0.9856696724891663
+u_ood:  0.9362620115280151
+u_id:  0.985877275466919
+u_ood:  0.9346480369567871
+u_id:  0.9834686517715454
+u_ood:  0.9277228116989136
+u_id:  0.9860765933990479
+u_ood:  0.9251110553741455
+u_id:  0.9840530157089233
+u_ood:  0.9387133121490479
+u_id:  0.9887868762016296
+epoch [32/50] batch [5/31] time 1.394 (1.600) data 0.000 (0.147) loss 2.0891 (1.8074) loss_global 1.9258 (1.6430) loss_local_ood 0.2333 (0.2349) acc 53.1250 (60.6250) lr 6.9098e-04 eta 0:15:34
+u_ood:  0.92978835105896
+u_id:  0.9782570600509644
+u_ood:  0.9248729944229126
+u_id:  0.9817147254943848
+u_ood:  0.9326404333114624
+u_id:  0.9789422750473022
+u_ood:  0.9200501441955566
+u_id:  0.9842633605003357
+u_ood:  0.925037145614624
+u_id:  0.9836006760597229
+epoch [32/50] batch [10/31] time 1.460 (1.520) data 0.001 (0.074) loss 1.6373 (1.6557) loss_global 1.4795 (1.4929) loss_local_ood 0.2255 (0.2326) acc 53.1250 (63.4375) lr 6.9098e-04 eta 0:14:40
+u_ood:  0.925641655921936
+u_id:  0.9834638237953186
+u_ood:  0.9281508326530457
+u_id:  0.9907327890396118
+u_ood:  0.9268558621406555
+u_id:  0.9879725575447083
+u_ood:  0.9240606427192688
+u_id:  0.9801432490348816
+u_ood:  0.9187906384468079
+u_id:  0.9838893413543701
+epoch [32/50] batch [15/31] time 1.286 (1.466) data 0.001 (0.049) loss 1.1423 (1.6194) loss_global 0.9766 (1.4564) loss_local_ood 0.2367 (0.2329) acc 78.1250 (64.7917) lr 6.9098e-04 eta 0:14:01
+u_ood:  0.9310787320137024
+u_id:  0.9840030074119568
+u_ood:  0.9267433881759644
+u_id:  0.9863234758377075
+u_ood:  0.9356181025505066
+u_id:  0.9855630397796631
+u_ood:  0.9296301603317261
+u_id:  0.9884501695632935
+u_ood:  0.9337043166160583
+u_id:  0.9893607497215271
+epoch [32/50] batch [20/31] time 1.390 (1.441) data 0.000 (0.037) loss 2.2203 (1.6384) loss_global 2.0527 (1.4751) loss_local_ood 0.2394 (0.2333) acc 56.2500 (64.8438) lr 6.9098e-04 eta 0:13:40
+u_ood:  0.9340304732322693
+u_id:  0.982721745967865
+u_ood:  0.9243147373199463
+u_id:  0.9871804118156433
+u_ood:  0.939407229423523
+u_id:  0.9875199794769287
+u_ood:  0.9253376722335815
+u_id:  0.978039562702179
+u_ood:  0.9342607855796814
+u_id:  0.9880625009536743
+epoch [32/50] batch [25/31] time 1.384 (1.426) data 0.000 (0.030) loss 1.9169 (1.6528) loss_global 1.7549 (1.4893) loss_local_ood 0.2314 (0.2336) acc 65.6250 (64.1250) lr 6.9098e-04 eta 0:13:24
+u_ood:  0.929720938205719
+u_id:  0.9869672656059265
+u_ood:  0.9325839877128601
+u_id:  0.9902633428573608
+u_ood:  0.9326518177986145
+u_id:  0.9902808666229248
+u_ood:  0.9316028952598572
+u_id:  0.9813792705535889
+u_ood:  0.9349037408828735
+u_id:  0.981857419013977
+epoch [32/50] batch [30/31] time 1.317 (1.419) data 0.000 (0.025) loss 1.2187 (1.6652) loss_global 1.0625 (1.5012) loss_local_ood 0.2231 (0.2342) acc 75.0000 (63.7500) lr 6.9098e-04 eta 0:13:13
+u_ood:  0.922202467918396
+u_id:  0.9846179485321045
+u_ood:  0.919413685798645
+u_id:  0.9847835898399353
+u_ood:  0.9332875609397888
+u_id:  0.9822385311126709
+u_ood:  0.930971086025238
+u_id:  0.9801428914070129
+u_ood:  0.9202103614807129
+u_id:  0.9852912425994873
+u_ood:  0.9298223257064819
+u_id:  0.986806333065033
+epoch [33/50] batch [5/31] time 1.376 (1.536) data 0.001 (0.129) loss 1.2524 (1.5205) loss_global 1.1016 (1.3645) loss_local_ood 0.2155 (0.2230) acc 71.8750 (68.1250) lr 6.3188e-04 eta 0:14:09
+u_ood:  0.9308798313140869
+u_id:  0.9872102737426758
+u_ood:  0.9270969033241272
+u_id:  0.9817742109298706
+u_ood:  0.936547577381134
+u_id:  0.9827216267585754
+u_ood:  0.9329909086227417
+u_id:  0.9892706871032715
+u_ood:  0.9303025603294373
+u_id:  0.9881286025047302
+epoch [33/50] batch [10/31] time 1.359 (1.442) data 0.000 (0.065) loss 2.1491 (1.7064) loss_global 1.9990 (1.5486) loss_local_ood 0.2144 (0.2254) acc 56.2500 (64.0625) lr 6.3188e-04 eta 0:13:10
+u_ood:  0.9223499894142151
+u_id:  0.9840133786201477
+u_ood:  0.9415605664253235
+u_id:  0.981316089630127
+u_ood:  0.9210039377212524
+u_id:  0.9802277684211731
+u_ood:  0.9311966896057129
+u_id:  0.9833335280418396
+u_ood:  0.9226755499839783
+u_id:  0.9843125939369202
+epoch [33/50] batch [15/31] time 1.354 (1.416) data 0.001 (0.043) loss 1.3110 (1.7092) loss_global 1.1445 (1.5499) loss_local_ood 0.2378 (0.2275) acc 71.8750 (62.5000) lr 6.3188e-04 eta 0:12:48
+u_ood:  0.9234375357627869
+u_id:  0.9868545532226562
+u_ood:  0.923549234867096
+u_id:  0.979072630405426
+u_ood:  0.9258087873458862
+u_id:  0.98569655418396
+u_ood:  0.9308647513389587
+u_id:  0.9865055680274963
+u_ood:  0.9248405694961548
+u_id:  0.9815747141838074
+epoch [33/50] batch [20/31] time 1.312 (1.404) data 0.001 (0.033) loss 1.3865 (1.6581) loss_global 1.2354 (1.4992) loss_local_ood 0.2159 (0.2271) acc 78.1250 (63.4375) lr 6.3188e-04 eta 0:12:35
+u_ood:  0.9241893291473389
+u_id:  0.9833837747573853
+u_ood:  0.9232125282287598
+u_id:  0.9863874912261963
+u_ood:  0.9271922707557678
+u_id:  0.9838560819625854
+u_ood:  0.9118768572807312
+u_id:  0.9874246716499329
+u_ood:  0.9260458946228027
+u_id:  0.9838892221450806
+epoch [33/50] batch [25/31] time 1.293 (1.396) data 0.000 (0.026) loss 1.9247 (1.6096) loss_global 1.7549 (1.4499) loss_local_ood 0.2426 (0.2281) acc 62.5000 (64.5000) lr 6.3188e-04 eta 0:12:24
+u_ood:  0.9289741516113281
+u_id:  0.9841806888580322
+u_ood:  0.9164643287658691
+u_id:  0.9842866063117981
+u_ood:  0.931771993637085
+u_id:  0.9871035218238831
+u_ood:  0.9163869619369507
+u_id:  0.9876201748847961
+u_ood:  0.9328212738037109
+u_id:  0.9852558374404907
+epoch [33/50] batch [30/31] time 1.421 (1.393) data 0.000 (0.022) loss 1.5660 (1.6130) loss_global 1.4121 (1.4530) loss_local_ood 0.2199 (0.2285) acc 75.0000 (65.0000) lr 6.3188e-04 eta 0:12:15
+u_ood:  0.9198065400123596
+u_id:  0.9754947423934937
+u_ood:  0.9379321336746216
+u_id:  0.984375536441803
+u_ood:  0.9293735027313232
+u_id:  0.9850113987922668
+u_ood:  0.9376260042190552
+u_id:  0.9861445426940918
+u_ood:  0.9390822052955627
+u_id:  0.9878056049346924
+u_ood:  0.9389365911483765
+u_id:  0.986567497253418
+epoch [34/50] batch [5/31] time 1.313 (1.515) data 0.001 (0.138) loss 2.0934 (1.6446) loss_global 1.9385 (1.4855) loss_local_ood 0.2214 (0.2273) acc 53.1250 (67.5000) lr 5.7422e-04 eta 0:13:10
+u_ood:  0.9203505516052246
+u_id:  0.9842011332511902
+u_ood:  0.9327762722969055
+u_id:  0.9839036464691162
+u_ood:  0.9307751059532166
+u_id:  0.985142171382904
+u_ood:  0.9302208423614502
+u_id:  0.9790260791778564
+u_ood:  0.9400086402893066
+u_id:  0.987979531288147
+epoch [34/50] batch [10/31] time 1.339 (1.436) data 0.000 (0.069) loss 1.7515 (1.6501) loss_global 1.5771 (1.4845) loss_local_ood 0.2490 (0.2366) acc 62.5000 (67.1875) lr 5.7422e-04 eta 0:12:22
+u_ood:  0.9276366233825684
+u_id:  0.9823808670043945
+u_ood:  0.9401296973228455
+u_id:  0.9866270422935486
+u_ood:  0.9288462996482849
+u_id:  0.9783163666725159
+u_ood:  0.9279481768608093
+u_id:  0.9862120151519775
+u_ood:  0.9306128025054932
+u_id:  0.9869807362556458
+epoch [34/50] batch [15/31] time 1.391 (1.424) data 0.001 (0.046) loss 1.8387 (1.6047) loss_global 1.6758 (1.4384) loss_local_ood 0.2328 (0.2376) acc 53.1250 (66.8750) lr 5.7422e-04 eta 0:12:09
+u_ood:  0.919463574886322
+u_id:  0.9810085296630859
+u_ood:  0.9312638640403748
+u_id:  0.9821159839630127
+u_ood:  0.9319803714752197
+u_id:  0.9825190305709839
+u_ood:  0.9262795448303223
+u_id:  0.9868733286857605
+u_ood:  0.9261178374290466
+u_id:  0.9834114909172058
+epoch [34/50] batch [20/31] time 1.341 (1.410) data 0.000 (0.035) loss 1.9484 (1.5889) loss_global 1.7754 (1.4229) loss_local_ood 0.2472 (0.2372) acc 59.3750 (66.7188) lr 5.7422e-04 eta 0:11:54
+u_ood:  0.9239535927772522
+u_id:  0.9886084794998169
+u_ood:  0.9286322593688965
+u_id:  0.9808109402656555
+u_ood:  0.9306856989860535
+u_id:  0.9861801266670227
+u_ood:  0.9194395542144775
+u_id:  0.980554461479187
+u_ood:  0.9302546977996826
+u_id:  0.9853923916816711
+epoch [34/50] batch [25/31] time 1.324 (1.407) data 0.000 (0.028) loss 1.2887 (1.5787) loss_global 1.1416 (1.4140) loss_local_ood 0.2101 (0.2353) acc 68.7500 (67.0000) lr 5.7422e-04 eta 0:11:46
+u_ood:  0.9264941811561584
+u_id:  0.9862885475158691
+u_ood:  0.9282479286193848
+u_id:  0.9871689081192017
+u_ood:  0.9215799570083618
+u_id:  0.9871363639831543
+u_ood:  0.937623918056488
+u_id:  0.9842193722724915
+u_ood:  0.9255865216255188
+u_id:  0.9803000688552856
+epoch [34/50] batch [30/31] time 1.336 (1.399) data 0.001 (0.023) loss 1.3546 (1.5781) loss_global 1.1865 (1.4133) loss_local_ood 0.2401 (0.2354) acc 71.8750 (67.0833) lr 5.7422e-04 eta 0:11:35
+u_ood:  0.9280673861503601
+u_id:  0.9832586050033569
+u_ood:  0.9266088008880615
+u_id:  0.9836506247520447
+u_ood:  0.9348800778388977
+u_id:  0.9888545274734497
+u_ood:  0.9201119542121887
+u_id:  0.9873507618904114
+u_ood:  0.9284508228302002
+u_id:  0.9757153391838074
+u_ood:  0.9282188415527344
+u_id:  0.9832773208618164
+epoch [35/50] batch [5/31] time 1.430 (1.520) data 0.000 (0.176) loss 1.5447 (1.5611) loss_global 1.3838 (1.4053) loss_local_ood 0.2299 (0.2226) acc 62.5000 (61.2500) lr 5.1825e-04 eta 0:12:26
+u_ood:  0.9297472238540649
+u_id:  0.9887005686759949
+u_ood:  0.9349657297134399
+u_id:  0.9863957166671753
+u_ood:  0.9211379289627075
+u_id:  0.9847525954246521
+u_ood:  0.9268928170204163
+u_id:  0.9888404011726379
+u_ood:  0.9272513389587402
+u_id:  0.9852973818778992
+epoch [35/50] batch [10/31] time 1.438 (1.468) data 0.001 (0.088) loss 1.5542 (1.7342) loss_global 1.3926 (1.5768) loss_local_ood 0.2309 (0.2249) acc 59.3750 (59.0625) lr 5.1825e-04 eta 0:11:53
+u_ood:  0.9293867945671082
+u_id:  0.984322726726532
+u_ood:  0.9279186129570007
+u_id:  0.9892351031303406
+u_ood:  0.9367634654045105
+u_id:  0.9817536473274231
+u_ood:  0.9276357293128967
+u_id:  0.9856862425804138
+u_ood:  0.9387157559394836
+u_id:  0.9842857718467712
+epoch [35/50] batch [15/31] time 1.312 (1.440) data 0.001 (0.059) loss 1.5262 (1.6836) loss_global 1.3652 (1.5247) loss_local_ood 0.2300 (0.2270) acc 71.8750 (61.0417) lr 5.1825e-04 eta 0:11:32
+u_ood:  0.9273052215576172
+u_id:  0.9851594567298889
+u_ood:  0.9334080219268799
+u_id:  0.9857967495918274
+u_ood:  0.9283692240715027
+u_id:  0.9767954349517822
+u_ood:  0.9354683756828308
+u_id:  0.984382688999176
+u_ood:  0.9293761849403381
+u_id:  0.9843800067901611
+epoch [35/50] batch [20/31] time 1.392 (1.414) data 0.000 (0.045) loss 1.5025 (1.6860) loss_global 1.3438 (1.5260) loss_local_ood 0.2269 (0.2285) acc 68.7500 (60.4688) lr 5.1825e-04 eta 0:11:13
+u_ood:  0.9346847534179688
+u_id:  0.9878677129745483
+u_ood:  0.931302547454834
+u_id:  0.9817880392074585
+u_ood:  0.9327695369720459
+u_id:  0.9845690727233887
+u_ood:  0.9386990666389465
+u_id:  0.9871265292167664
+u_ood:  0.9296305775642395
+u_id:  0.9765402674674988
+epoch [35/50] batch [25/31] time 1.376 (1.404) data 0.000 (0.036) loss 0.8720 (1.6986) loss_global 0.7056 (1.5388) loss_local_ood 0.2378 (0.2282) acc 93.7500 (61.3750) lr 5.1825e-04 eta 0:11:01
+u_ood:  0.9354626536369324
+u_id:  0.9854561686515808
+u_ood:  0.9299647808074951
+u_id:  0.9863388538360596
+u_ood:  0.9331790804862976
+u_id:  0.9817990660667419
+u_ood:  0.9259085059165955
+u_id:  0.9845188856124878
+u_ood:  0.932884156703949
+u_id:  0.9878415465354919
+epoch [35/50] batch [30/31] time 1.456 (1.404) data 0.000 (0.030) loss 1.9264 (1.6417) loss_global 1.7705 (1.4815) loss_local_ood 0.2227 (0.2288) acc 50.0000 (62.5000) lr 5.1825e-04 eta 0:10:54
+u_ood:  0.9285060167312622
+u_id:  0.9870783090591431
+u_ood:  0.9378060698509216
+u_id:  0.9881235957145691
+u_ood:  0.9294528961181641
+u_id:  0.9864360690116882
+u_ood:  0.9340844750404358
+u_id:  0.9864120483398438
+u_ood:  0.922379195690155
+u_id:  0.984331488609314
+u_ood:  0.932555615901947
+u_id:  0.9876911640167236
+epoch [36/50] batch [5/31] time 1.408 (1.533) data 0.000 (0.150) loss 1.9542 (1.8200) loss_global 1.8008 (1.6582) loss_local_ood 0.2192 (0.2311) acc 59.3750 (61.2500) lr 4.6417e-04 eta 0:11:45
+u_ood:  0.9375718235969543
+u_id:  0.9831541180610657
+u_ood:  0.9241303205490112
+u_id:  0.9829869270324707
+u_ood:  0.911841869354248
+u_id:  0.9829299449920654
+u_ood:  0.9375899434089661
+u_id:  0.9858113527297974
+u_ood:  0.9268316626548767
+u_id:  0.9802118539810181
+epoch [36/50] batch [10/31] time 1.388 (1.445) data 0.001 (0.076) loss 1.5996 (1.6739) loss_global 1.4355 (1.5122) loss_local_ood 0.2343 (0.2310) acc 65.6250 (62.8125) lr 4.6417e-04 eta 0:10:57
+u_ood:  0.9261997938156128
+u_id:  0.9869790077209473
+u_ood:  0.9241039156913757
+u_id:  0.9877810478210449
+u_ood:  0.9344962239265442
+u_id:  0.9837733507156372
+u_ood:  0.9266390800476074
+u_id:  0.9872897267341614
+u_ood:  0.9384604692459106
+u_id:  0.9837686419487
+epoch [36/50] batch [15/31] time 1.414 (1.430) data 0.000 (0.051) loss 1.1847 (1.5704) loss_global 1.0186 (1.4104) loss_local_ood 0.2374 (0.2286) acc 78.1250 (64.7917) lr 4.6417e-04 eta 0:10:43
+u_ood:  0.9284001588821411
+u_id:  0.9845173954963684
+u_ood:  0.9325671792030334
+u_id:  0.9834609031677246
+u_ood:  0.929919421672821
+u_id:  0.9865568280220032
+u_ood:  0.932036280632019
+u_id:  0.9836791157722473
+u_ood:  0.9304018020629883
+u_id:  0.9825237393379211
+epoch [36/50] batch [20/31] time 1.305 (1.413) data 0.000 (0.038) loss 1.5572 (1.5532) loss_global 1.3955 (1.3942) loss_local_ood 0.2310 (0.2272) acc 71.8750 (64.5312) lr 4.6417e-04 eta 0:10:28
+u_ood:  0.928899884223938
+u_id:  0.9822902083396912
+u_ood:  0.9232953190803528
+u_id:  0.9840224981307983
+u_ood:  0.9314819574356079
+u_id:  0.9886696338653564
+u_ood:  0.9293661117553711
+u_id:  0.9822599291801453
+u_ood:  0.9380480051040649
+u_id:  0.987528920173645
+epoch [36/50] batch [25/31] time 1.459 (1.411) data 0.001 (0.031) loss 1.4639 (1.5517) loss_global 1.3027 (1.3936) loss_local_ood 0.2303 (0.2258) acc 71.8750 (64.7500) lr 4.6417e-04 eta 0:10:20
+u_ood:  0.9280027151107788
+u_id:  0.983726441860199
+u_ood:  0.9272887110710144
+u_id:  0.9798551797866821
+u_ood:  0.9388200640678406
+u_id:  0.9867079257965088
+u_ood:  0.9390278458595276
+u_id:  0.9873687624931335
+u_ood:  0.9334290027618408
+u_id:  0.9857410192489624
+epoch [36/50] batch [30/31] time 1.406 (1.403) data 0.000 (0.025) loss 1.4632 (1.5788) loss_global 1.2949 (1.4194) loss_local_ood 0.2404 (0.2278) acc 68.7500 (64.5833) lr 4.6417e-04 eta 0:10:10
+u_ood:  0.9272388219833374
+u_id:  0.9837135076522827
+u_ood:  0.9298043251037598
+u_id:  0.9853121638298035
+u_ood:  0.9392786026000977
+u_id:  0.9882208108901978
+u_ood:  0.9233136177062988
+u_id:  0.9766982197761536
+u_ood:  0.931421160697937
+u_id:  0.98197340965271
+u_ood:  0.9237551689147949
+u_id:  0.9895774126052856
+epoch [37/50] batch [5/31] time 1.419 (1.523) data 0.000 (0.151) loss 2.0040 (1.5446) loss_global 1.8350 (1.3798) loss_local_ood 0.2416 (0.2354) acc 56.2500 (65.6250) lr 4.1221e-04 eta 0:10:53
+u_ood:  0.9278056025505066
+u_id:  0.9832708239555359
+u_ood:  0.9322972893714905
+u_id:  0.9918684959411621
+u_ood:  0.934248685836792
+u_id:  0.987667977809906
+u_ood:  0.9380833506584167
+u_id:  0.9871439337730408
+u_ood:  0.9334603548049927
+u_id:  0.9841193556785583
+epoch [37/50] batch [10/31] time 1.411 (1.460) data 0.000 (0.076) loss 1.7392 (1.6726) loss_global 1.5742 (1.5115) loss_local_ood 0.2357 (0.2302) acc 59.3750 (63.1250) lr 4.1221e-04 eta 0:10:19
+u_ood:  0.9369335770606995
+u_id:  0.9818082451820374
+u_ood:  0.9370516538619995
+u_id:  0.9861620664596558
+u_ood:  0.9346933960914612
+u_id:  0.9874797463417053
+u_ood:  0.9335025548934937
+u_id:  0.9876219630241394
+u_ood:  0.9237624406814575
+u_id:  0.9849136471748352
+epoch [37/50] batch [15/31] time 1.417 (1.435) data 0.001 (0.051) loss 1.4952 (1.6569) loss_global 1.3311 (1.4953) loss_local_ood 0.2345 (0.2307) acc 62.5000 (63.3333) lr 4.1221e-04 eta 0:10:01
+u_ood:  0.9290992617607117
+u_id:  0.9816164970397949
+u_ood:  0.926061749458313
+u_id:  0.9800736308097839
+u_ood:  0.9278547763824463
+u_id:  0.977933943271637
+u_ood:  0.9316107630729675
+u_id:  0.9894365072250366
+u_ood:  0.9175006747245789
+u_id:  0.9856966733932495
+epoch [37/50] batch [20/31] time 1.451 (1.419) data 0.000 (0.038) loss 1.1662 (1.6093) loss_global 1.0176 (1.4492) loss_local_ood 0.2123 (0.2287) acc 78.1250 (64.6875) lr 4.1221e-04 eta 0:09:47
+u_ood:  0.9372957944869995
+u_id:  0.9873157739639282
+u_ood:  0.9291959404945374
+u_id:  0.9891485571861267
+u_ood:  0.9235358238220215
+u_id:  0.9867645502090454
+u_ood:  0.9329980611801147
+u_id:  0.9800214171409607
+u_ood:  0.93227618932724
+u_id:  0.9829674959182739
+epoch [37/50] batch [25/31] time 1.348 (1.405) data 0.000 (0.031) loss 1.7026 (1.6052) loss_global 1.5420 (1.4452) loss_local_ood 0.2294 (0.2286) acc 59.3750 (64.1250) lr 4.1221e-04 eta 0:09:34
+u_ood:  0.9328458309173584
+u_id:  0.9867196679115295
+u_ood:  0.9346396923065186
+u_id:  0.9805700182914734
+u_ood:  0.924906313419342
+u_id:  0.9884576201438904
+u_ood:  0.9358280301094055
+u_id:  0.9854025840759277
+u_ood:  0.9357005953788757
+u_id:  0.9742186665534973
+epoch [37/50] batch [30/31] time 1.419 (1.402) data 0.000 (0.026) loss 1.5410 (1.6110) loss_global 1.3896 (1.4507) loss_local_ood 0.2162 (0.2290) acc 68.7500 (64.0625) lr 4.1221e-04 eta 0:09:26
+u_ood:  0.9347937107086182
+u_id:  0.9886990189552307
+u_ood:  0.9398542642593384
+u_id:  0.9886311888694763
+u_ood:  0.9219213128089905
+u_id:  0.9813621640205383
+u_ood:  0.9289235472679138
+u_id:  0.9796692728996277
+u_ood:  0.9381284117698669
+u_id:  0.9877337217330933
+u_ood:  0.9286942481994629
+u_id:  0.9869203567504883
+epoch [38/50] batch [5/31] time 1.404 (1.489) data 0.001 (0.127) loss 1.8926 (1.6287) loss_global 1.7197 (1.4639) loss_local_ood 0.2469 (0.2354) acc 56.2500 (65.0000) lr 3.6258e-04 eta 0:09:52
+u_ood:  0.9430635571479797
+u_id:  0.9855180978775024
+u_ood:  0.921066164970398
+u_id:  0.9882283806800842
+u_ood:  0.9279019832611084
+u_id:  0.9881656169891357
+u_ood:  0.9337040185928345
+u_id:  0.9886781573295593
+u_ood:  0.9301771521568298
+u_id:  0.9868230819702148
+epoch [38/50] batch [10/31] time 1.416 (1.449) data 0.000 (0.063) loss 1.7048 (1.6559) loss_global 1.5469 (1.4949) loss_local_ood 0.2256 (0.2300) acc 65.6250 (64.3750) lr 3.6258e-04 eta 0:09:29
+u_ood:  0.9318453669548035
+u_id:  0.984836995601654
+u_ood:  0.9364475011825562
+u_id:  0.9883953332901001
+u_ood:  0.9328700304031372
+u_id:  0.9795300364494324
+u_ood:  0.9364091753959656
+u_id:  0.9862815737724304
+u_ood:  0.9245876669883728
+u_id:  0.9809644818305969
+epoch [38/50] batch [15/31] time 1.272 (1.422) data 0.001 (0.043) loss 1.1814 (1.6710) loss_global 1.0234 (1.5083) loss_local_ood 0.2257 (0.2325) acc 75.0000 (63.5417) lr 3.6258e-04 eta 0:09:11
+u_ood:  0.9245858192443848
+u_id:  0.9814388155937195
+u_ood:  0.9403406977653503
+u_id:  0.982326328754425
+u_ood:  0.924747884273529
+u_id:  0.9824082255363464
+u_ood:  0.9279808402061462
+u_id:  0.9742411375045776
+u_ood:  0.930870532989502
+u_id:  0.985572874546051
+epoch [38/50] batch [20/31] time 1.402 (1.418) data 0.000 (0.032) loss 1.9646 (1.6631) loss_global 1.8008 (1.5006) loss_local_ood 0.2341 (0.2322) acc 59.3750 (64.5312) lr 3.6258e-04 eta 0:09:03
+u_ood:  0.9323638677597046
+u_id:  0.9855221509933472
+u_ood:  0.9357500672340393
+u_id:  0.9859185218811035
+u_ood:  0.9420108199119568
+u_id:  0.9852386713027954
+u_ood:  0.9358319640159607
+u_id:  0.9859312772750854
+u_ood:  0.9247618317604065
+u_id:  0.9874268770217896
+epoch [38/50] batch [25/31] time 1.352 (1.416) data 0.000 (0.026) loss 1.8132 (1.6383) loss_global 1.6396 (1.4756) loss_local_ood 0.2480 (0.2324) acc 56.2500 (64.3750) lr 3.6258e-04 eta 0:08:55
+u_ood:  0.9341967105865479
+u_id:  0.9887670874595642
+u_ood:  0.9225525259971619
+u_id:  0.9799205660820007
+u_ood:  0.9377669095993042
+u_id:  0.9837672710418701
+u_ood:  0.9329956769943237
+u_id:  0.9866443276405334
+u_ood:  0.9417621493339539
+u_id:  0.9871770143508911
+epoch [38/50] batch [30/31] time 1.378 (1.408) data 0.000 (0.021) loss 1.2260 (1.6451) loss_global 1.0615 (1.4818) loss_local_ood 0.2349 (0.2333) acc 78.1250 (64.1667) lr 3.6258e-04 eta 0:08:45
+u_ood:  0.9273011088371277
+u_id:  0.9802355766296387
+u_ood:  0.9308318495750427
+u_id:  0.9887577891349792
+u_ood:  0.9374804496765137
+u_id:  0.9850673675537109
+u_ood:  0.9235867857933044
+u_id:  0.9824768304824829
+u_ood:  0.9276400208473206
+u_id:  0.9868990182876587
+u_ood:  0.9253154397010803
+u_id:  0.9838982224464417
+epoch [39/50] batch [5/31] time 1.384 (1.559) data 0.000 (0.147) loss 1.8403 (1.6159) loss_global 1.6680 (1.4539) loss_local_ood 0.2462 (0.2314) acc 62.5000 (69.3750) lr 3.1545e-04 eta 0:09:32
+u_ood:  0.9194586277008057
+u_id:  0.9786087870597839
+u_ood:  0.9234493374824524
+u_id:  0.9837587475776672
+u_ood:  0.9373195767402649
+u_id:  0.9763070940971375
+u_ood:  0.9241931438446045
+u_id:  0.9887062311172485
+u_ood:  0.9295724034309387
+u_id:  0.9796750545501709
+epoch [39/50] batch [10/31] time 1.426 (1.457) data 0.001 (0.074) loss 0.9099 (1.4245) loss_global 0.7524 (1.2625) loss_local_ood 0.2250 (0.2313) acc 75.0000 (70.9375) lr 3.1545e-04 eta 0:08:47
+u_ood:  0.9192664623260498
+u_id:  0.983157217502594
+u_ood:  0.9219957590103149
+u_id:  0.9837596416473389
+u_ood:  0.9253943562507629
+u_id:  0.9872391819953918
+u_ood:  0.9236406683921814
+u_id:  0.9868639707565308
+u_ood:  0.9275227785110474
+u_id:  0.9811530113220215
+epoch [39/50] batch [15/31] time 1.476 (1.443) data 0.001 (0.049) loss 1.1939 (1.4487) loss_global 1.0371 (1.2879) loss_local_ood 0.2240 (0.2297) acc 68.7500 (69.3750) lr 3.1545e-04 eta 0:08:35
+u_ood:  0.9215806126594543
+u_id:  0.9861316680908203
+u_ood:  0.9237690567970276
+u_id:  0.9856514930725098
+u_ood:  0.9308522939682007
+u_id:  0.9861293435096741
+u_ood:  0.9257197976112366
+u_id:  0.9879027009010315
+u_ood:  0.9332134127616882
+u_id:  0.9808052778244019
+epoch [39/50] batch [20/31] time 1.417 (1.430) data 0.000 (0.037) loss 1.5429 (1.5445) loss_global 1.3711 (1.3824) loss_local_ood 0.2454 (0.2315) acc 65.6250 (67.6562) lr 3.1545e-04 eta 0:08:23
+u_ood:  0.9374575018882751
+u_id:  0.9827053546905518
+u_ood:  0.9266156554222107
+u_id:  0.9844543933868408
+u_ood:  0.9253687858581543
+u_id:  0.9830412864685059
+u_ood:  0.9198680520057678
+u_id:  0.9889638423919678
+u_ood:  0.9359335899353027
+u_id:  0.9842334389686584
+epoch [39/50] batch [25/31] time 1.353 (1.421) data 0.000 (0.030) loss 1.7053 (1.5717) loss_global 1.5420 (1.4107) loss_local_ood 0.2332 (0.2300) acc 65.6250 (66.8750) lr 3.1545e-04 eta 0:08:12
+u_ood:  0.9348204731941223
+u_id:  0.9903244972229004
+u_ood:  0.9276794195175171
+u_id:  0.9832155108451843
+u_ood:  0.9312024712562561
+u_id:  0.9841660261154175
+u_ood:  0.9319165945053101
+u_id:  0.9832520484924316
+u_ood:  0.9164301156997681
+u_id:  0.988594651222229
+epoch [39/50] batch [30/31] time 1.411 (1.409) data 0.000 (0.025) loss 1.8645 (1.5882) loss_global 1.7002 (1.4273) loss_local_ood 0.2348 (0.2298) acc 56.2500 (66.1458) lr 3.1545e-04 eta 0:08:02
+u_ood:  0.9382712244987488
+u_id:  0.9835053086280823
+u_ood:  0.9301023483276367
+u_id:  0.9843704104423523
+u_ood:  0.9394208192825317
+u_id:  0.9834315180778503
+u_ood:  0.933019757270813
+u_id:  0.9804254174232483
+u_ood:  0.9263827800750732
+u_id:  0.9814054369926453
+u_ood:  0.9248899221420288
+u_id:  0.9852891564369202
+epoch [40/50] batch [5/31] time 1.323 (1.525) data 0.000 (0.136) loss 2.2498 (1.7759) loss_global 2.0859 (1.6141) loss_local_ood 0.2342 (0.2312) acc 50.0000 (55.6250) lr 2.7103e-04 eta 0:08:32
+u_ood:  0.9143355488777161
+u_id:  0.9861052632331848
+u_ood:  0.9259135127067566
+u_id:  0.9849790930747986
+u_ood:  0.9427044987678528
+u_id:  0.9908838868141174
+u_ood:  0.9256739020347595
+u_id:  0.9791359305381775
+u_ood:  0.9282048940658569
+u_id:  0.9862646460533142
+epoch [40/50] batch [10/31] time 1.384 (1.441) data 0.001 (0.068) loss 2.0980 (1.7388) loss_global 1.9316 (1.5750) loss_local_ood 0.2376 (0.2340) acc 56.2500 (57.8125) lr 2.7103e-04 eta 0:07:57
+u_ood:  0.9196144342422485
+u_id:  0.9814283847808838
+u_ood:  0.925713062286377
+u_id:  0.9844571948051453
+u_ood:  0.9322721362113953
+u_id:  0.9881643056869507
+u_ood:  0.9373349547386169
+u_id:  0.9884704351425171
+u_ood:  0.9107653498649597
+u_id:  0.9824635982513428
+epoch [40/50] batch [15/31] time 1.409 (1.426) data 0.000 (0.046) loss 1.0838 (1.6995) loss_global 0.9185 (1.5345) loss_local_ood 0.2362 (0.2357) acc 71.8750 (59.1667) lr 2.7103e-04 eta 0:07:44
+u_ood:  0.9262241125106812
+u_id:  0.9832863807678223
+u_ood:  0.9220909476280212
+u_id:  0.9912611842155457
+u_ood:  0.9162113070487976
+u_id:  0.9873130917549133
+u_ood:  0.9244591593742371
+u_id:  0.9814991354942322
+u_ood:  0.9387114644050598
+u_id:  0.9847138524055481
+epoch [40/50] batch [20/31] time 1.323 (1.412) data 0.000 (0.034) loss 1.1097 (1.6361) loss_global 0.9492 (1.4711) loss_local_ood 0.2293 (0.2357) acc 78.1250 (61.4062) lr 2.7103e-04 eta 0:07:33
+u_ood:  0.9240201711654663
+u_id:  0.9877491593360901
+u_ood:  0.9234246015548706
+u_id:  0.985579252243042
+u_ood:  0.9311355948448181
+u_id:  0.9784201979637146
+u_ood:  0.9314497113227844
+u_id:  0.9827142357826233
+u_ood:  0.9331106543540955
+u_id:  0.9850961565971375
+epoch [40/50] batch [25/31] time 1.416 (1.409) data 0.000 (0.028) loss 2.0805 (1.6328) loss_global 1.9180 (1.4689) loss_local_ood 0.2321 (0.2341) acc 62.5000 (62.3750) lr 2.7103e-04 eta 0:07:25
+u_ood:  0.9333639740943909
+u_id:  0.9855254292488098
+u_ood:  0.939765989780426
+u_id:  0.9890283346176147
+u_ood:  0.9360610842704773
+u_id:  0.9848710894584656
+u_ood:  0.9292319416999817
+u_id:  0.9860773086547852
+u_ood:  0.9299216270446777
+u_id:  0.9874253869056702
+epoch [40/50] batch [30/31] time 1.265 (1.402) data 0.000 (0.023) loss 1.7292 (1.6590) loss_global 1.5518 (1.4948) loss_local_ood 0.2535 (0.2345) acc 53.1250 (61.2500) lr 2.7103e-04 eta 0:07:15
+u_ood:  0.9267918467521667
+u_id:  0.9826048016548157
+u_ood:  0.9320063591003418
+u_id:  0.9841648936271667
+u_ood:  0.9218631386756897
+u_id:  0.985158383846283
+u_ood:  0.9250636100769043
+u_id:  0.9888418912887573
+u_ood:  0.936317503452301
+u_id:  0.9830948710441589
+u_ood:  0.931532621383667
+u_id:  0.9860239028930664
+epoch [41/50] batch [5/31] time 1.439 (1.505) data 0.000 (0.135) loss 1.5849 (1.4752) loss_global 1.4209 (1.3141) loss_local_ood 0.2342 (0.2301) acc 75.0000 (71.2500) lr 2.2949e-04 eta 0:07:39
+u_ood:  0.9309989809989929
+u_id:  0.9814132452011108
+u_ood:  0.9339687824249268
+u_id:  0.9810856580734253
+u_ood:  0.9279943704605103
+u_id:  0.9808253645896912
+u_ood:  0.9210294485092163
+u_id:  0.9900027513504028
+u_ood:  0.9337003827095032
+u_id:  0.984924852848053
+epoch [41/50] batch [10/31] time 1.337 (1.451) data 0.001 (0.068) loss 1.5441 (1.5305) loss_global 1.3789 (1.3661) loss_local_ood 0.2360 (0.2348) acc 75.0000 (68.7500) lr 2.2949e-04 eta 0:07:15
+u_ood:  0.925357460975647
+u_id:  0.9846373200416565
+u_ood:  0.9376203417778015
+u_id:  0.9847179055213928
+u_ood:  0.9328574538230896
+u_id:  0.9808833003044128
+u_ood:  0.9390149116516113
+u_id:  0.9894515872001648
+u_ood:  0.9372128248214722
+u_id:  0.9811119437217712
+epoch [41/50] batch [15/31] time 1.268 (1.427) data 0.001 (0.045) loss 1.3721 (1.5524) loss_global 1.2217 (1.3901) loss_local_ood 0.2149 (0.2318) acc 65.6250 (67.5000) lr 2.2949e-04 eta 0:07:00
+u_ood:  0.9316713809967041
+u_id:  0.9834085702896118
+u_ood:  0.9283565282821655
+u_id:  0.986711859703064
+u_ood:  0.9284894466400146
+u_id:  0.9856675863265991
+u_ood:  0.9253307580947876
+u_id:  0.982668399810791
+u_ood:  0.9218542575836182
+u_id:  0.9893122315406799
+epoch [41/50] batch [20/31] time 1.406 (1.417) data 0.000 (0.034) loss 1.5510 (1.5540) loss_global 1.3750 (1.3906) loss_local_ood 0.2514 (0.2333) acc 62.5000 (66.0938) lr 2.2949e-04 eta 0:06:51
+u_ood:  0.9395747780799866
+u_id:  0.9858821630477905
+u_ood:  0.9370462894439697
+u_id:  0.9871949553489685
+u_ood:  0.9234462380409241
+u_id:  0.9890374541282654
+u_ood:  0.9361937642097473
+u_id:  0.9909960627555847
+u_ood:  0.9342002272605896
+u_id:  0.982860803604126
+epoch [41/50] batch [25/31] time 1.423 (1.413) data 0.000 (0.027) loss 1.2256 (1.5988) loss_global 1.0703 (1.4359) loss_local_ood 0.2218 (0.2327) acc 81.2500 (65.1250) lr 2.2949e-04 eta 0:06:42
+u_ood:  0.9244045615196228
+u_id:  0.9845481514930725
+u_ood:  0.9204230904579163
+u_id:  0.9831489324569702
+u_ood:  0.9335046410560608
+u_id:  0.9799780249595642
+u_ood:  0.9339496493339539
+u_id:  0.9860621094703674
+u_ood:  0.9315252304077148
+u_id:  0.9836222529411316
+epoch [41/50] batch [30/31] time 1.248 (1.406) data 0.000 (0.023) loss 1.0629 (1.5524) loss_global 0.9033 (1.3892) loss_local_ood 0.2280 (0.2332) acc 68.7500 (66.2500) lr 2.2949e-04 eta 0:06:33
+u_ood:  0.9391430616378784
+u_id:  0.9877097606658936
+u_ood:  0.9231506586074829
+u_id:  0.9825092554092407
+u_ood:  0.9276586771011353
+u_id:  0.9873288869857788
+u_ood:  0.9267606139183044
+u_id:  0.9872259497642517
+u_ood:  0.934187650680542
+u_id:  0.981438159942627
+u_ood:  0.9279783964157104
+u_id:  0.9808408617973328
+epoch [42/50] batch [5/31] time 1.315 (1.532) data 0.001 (0.157) loss 1.2228 (1.4119) loss_global 1.0586 (1.2488) loss_local_ood 0.2346 (0.2330) acc 71.8750 (64.3750) lr 1.9098e-04 eta 0:06:59
+u_ood:  0.9424110651016235
+u_id:  0.9797729253768921
+u_ood:  0.9274148344993591
+u_id:  0.9874923229217529
+u_ood:  0.9396649599075317
+u_id:  0.9841476678848267
+u_ood:  0.9283002018928528
+u_id:  0.9825723171234131
+u_ood:  0.9332167506217957
+u_id:  0.98838871717453
+epoch [42/50] batch [10/31] time 1.427 (1.456) data 0.000 (0.079) loss 1.9106 (1.4934) loss_global 1.7520 (1.3333) loss_local_ood 0.2266 (0.2287) acc 62.5000 (66.8750) lr 1.9098e-04 eta 0:06:31
+u_ood:  0.9311317801475525
+u_id:  0.9842941164970398
+u_ood:  0.9283193945884705
+u_id:  0.9875730872154236
+u_ood:  0.9321852922439575
+u_id:  0.9823601245880127
+u_ood:  0.9275429248809814
+u_id:  0.9803633093833923
+u_ood:  0.9337196946144104
+u_id:  0.9879812598228455
+epoch [42/50] batch [15/31] time 1.415 (1.436) data 0.001 (0.053) loss 1.4930 (1.5076) loss_global 1.3389 (1.3469) loss_local_ood 0.2202 (0.2295) acc 65.6250 (66.2500) lr 1.9098e-04 eta 0:06:19
+u_ood:  0.940916895866394
+u_id:  0.984924852848053
+u_ood:  0.9300746917724609
+u_id:  0.9867419600486755
+u_ood:  0.9456850290298462
+u_id:  0.9888843297958374
+u_ood:  0.9280129671096802
+u_id:  0.9879183173179626
+u_ood:  0.9446092247962952
+u_id:  0.9820022583007812
+epoch [42/50] batch [20/31] time 1.252 (1.403) data 0.000 (0.040) loss 1.1180 (1.5155) loss_global 0.9678 (1.3543) loss_local_ood 0.2147 (0.2302) acc 78.1250 (66.2500) lr 1.9098e-04 eta 0:06:03
+u_ood:  0.9212813973426819
+u_id:  0.9854915738105774
+u_ood:  0.936138391494751
+u_id:  0.9804288148880005
+u_ood:  0.9396987557411194
+u_id:  0.9836469292640686
+u_ood:  0.9334297180175781
+u_id:  0.9892844557762146
+u_ood:  0.9249671101570129
+u_id:  0.986865222454071
+epoch [42/50] batch [25/31] time 1.408 (1.396) data 0.000 (0.032) loss 1.4940 (1.5419) loss_global 1.3330 (1.3798) loss_local_ood 0.2300 (0.2317) acc 62.5000 (66.5000) lr 1.9098e-04 eta 0:05:54
+u_ood:  0.9279329180717468
+u_id:  0.9881757497787476
+u_ood:  0.9375791549682617
+u_id:  0.9853755831718445
+u_ood:  0.9240888953208923
+u_id:  0.9830030798912048
+u_ood:  0.9317958950996399
+u_id:  0.9863505959510803
+u_ood:  0.9365090131759644
+u_id:  0.9879922866821289
+epoch [42/50] batch [30/31] time 1.391 (1.396) data 0.000 (0.027) loss 2.0424 (1.5702) loss_global 1.8848 (1.4083) loss_local_ood 0.2252 (0.2312) acc 56.2500 (66.0417) lr 1.9098e-04 eta 0:05:47
+u_ood:  0.9326967000961304
+u_id:  0.979662299156189
+u_ood:  0.9278178215026855
+u_id:  0.9843704104423523
+u_ood:  0.9398288726806641
+u_id:  0.9883753061294556
+u_ood:  0.9241265654563904
+u_id:  0.9853439927101135
+u_ood:  0.9350169897079468
+u_id:  0.9853597283363342
+u_ood:  0.9399195313453674
+u_id:  0.9812419414520264
+epoch [43/50] batch [5/31] time 1.452 (1.561) data 0.000 (0.163) loss 1.1398 (1.5928) loss_global 0.9741 (1.4298) loss_local_ood 0.2367 (0.2329) acc 78.1250 (69.3750) lr 1.5567e-04 eta 0:06:19
+u_ood:  0.9307774901390076
+u_id:  0.9851053953170776
+u_ood:  0.9288966059684753
+u_id:  0.9839611053466797
+u_ood:  0.9307417869567871
+u_id:  0.9892922639846802
+u_ood:  0.9272986650466919
+u_id:  0.987112820148468
+u_ood:  0.9303706884384155
+u_id:  0.9866331815719604
+epoch [43/50] batch [10/31] time 1.409 (1.475) data 0.001 (0.082) loss 1.4762 (1.6074) loss_global 1.3193 (1.4457) loss_local_ood 0.2241 (0.2311) acc 53.1250 (66.5625) lr 1.5567e-04 eta 0:05:51
+u_ood:  0.9365398287773132
+u_id:  0.9757592082023621
+u_ood:  0.9243584871292114
+u_id:  0.9840471148490906
+u_ood:  0.931242048740387
+u_id:  0.9833037853240967
+u_ood:  0.9165036678314209
+u_id:  0.984778106212616
+u_ood:  0.9343737959861755
+u_id:  0.9843451380729675
+epoch [43/50] batch [15/31] time 1.491 (1.451) data 0.001 (0.055) loss 1.4670 (1.5833) loss_global 1.3027 (1.4211) loss_local_ood 0.2346 (0.2317) acc 68.7500 (66.0417) lr 1.5567e-04 eta 0:05:38
+u_ood:  0.9235477447509766
+u_id:  0.9854223728179932
+u_ood:  0.9295545816421509
+u_id:  0.9845842719078064
+u_ood:  0.9285338521003723
+u_id:  0.9814938306808472
+u_ood:  0.9326477646827698
+u_id:  0.9882392883300781
+u_ood:  0.9191750884056091
+u_id:  0.9830009937286377
+epoch [43/50] batch [20/31] time 1.415 (1.429) data 0.000 (0.041) loss 1.4043 (1.5374) loss_global 1.2305 (1.3751) loss_local_ood 0.2483 (0.2318) acc 53.1250 (66.8750) lr 1.5567e-04 eta 0:05:25
+u_ood:  0.927514910697937
+u_id:  0.9858915209770203
+u_ood:  0.9302000403404236
+u_id:  0.9812042117118835
+u_ood:  0.9320879578590393
+u_id:  0.9827238917350769
+u_ood:  0.9385772347450256
+u_id:  0.9839057326316833
+u_ood:  0.9350818395614624
+u_id:  0.9800399541854858
+epoch [43/50] batch [25/31] time 1.385 (1.416) data 0.000 (0.033) loss 1.0525 (1.5195) loss_global 0.8877 (1.3571) loss_local_ood 0.2355 (0.2320) acc 75.0000 (67.0000) lr 1.5567e-04 eta 0:05:15
+u_ood:  0.9290339350700378
+u_id:  0.9873075485229492
+u_ood:  0.9371024966239929
+u_id:  0.9888467192649841
+u_ood:  0.930041491985321
+u_id:  0.9873670339584351
+u_ood:  0.9304531216621399
+u_id:  0.9892071485519409
+u_ood:  0.9287602305412292
+u_id:  0.9834411144256592
+epoch [43/50] batch [30/31] time 1.388 (1.413) data 0.000 (0.028) loss 1.5412 (1.5665) loss_global 1.3818 (1.4036) loss_local_ood 0.2277 (0.2327) acc 65.6250 (65.2083) lr 1.5567e-04 eta 0:05:08
+u_ood:  0.9339036345481873
+u_id:  0.9854797720909119
+u_ood:  0.9471450448036194
+u_id:  0.9811505079269409
+u_ood:  0.9255712032318115
+u_id:  0.9897476434707642
+u_ood:  0.9389960169792175
+u_id:  0.9874401092529297
+u_ood:  0.9288102388381958
+u_id:  0.9894571900367737
+u_ood:  0.9384398460388184
+u_id:  0.9918951392173767
+epoch [44/50] batch [5/31] time 1.423 (1.528) data 0.000 (0.154) loss 2.7367 (2.0398) loss_global 2.5801 (1.8799) loss_local_ood 0.2238 (0.2285) acc 53.1250 (60.6250) lr 1.2369e-04 eta 0:05:24
+u_ood:  0.9342249631881714
+u_id:  0.982445478439331
+u_ood:  0.9142777323722839
+u_id:  0.9847159385681152
+u_ood:  0.9294112920761108
+u_id:  0.9862384796142578
+u_ood:  0.9280233383178711
+u_id:  0.9856195449829102
+u_ood:  0.9328953623771667
+u_id:  0.988640308380127
+epoch [44/50] batch [10/31] time 1.372 (1.437) data 0.001 (0.077) loss 1.5394 (1.7665) loss_global 1.3730 (1.6042) loss_local_ood 0.2376 (0.2319) acc 68.7500 (63.7500) lr 1.2369e-04 eta 0:04:57
+u_ood:  0.9342299699783325
+u_id:  0.984853982925415
+u_ood:  0.9329937100410461
+u_id:  0.9896215200424194
+u_ood:  0.9366070628166199
+u_id:  0.9821271300315857
+u_ood:  0.9321257472038269
+u_id:  0.9810607433319092
+u_ood:  0.9303444623947144
+u_id:  0.9877745509147644
+epoch [44/50] batch [15/31] time 1.420 (1.417) data 0.001 (0.052) loss 1.5823 (1.7132) loss_global 1.4121 (1.5506) loss_local_ood 0.2432 (0.2323) acc 56.2500 (65.0000) lr 1.2369e-04 eta 0:04:46
+u_ood:  0.9365198612213135
+u_id:  0.9898534417152405
+u_ood:  0.9397519826889038
+u_id:  0.9820488095283508
+u_ood:  0.9342916011810303
+u_id:  0.9845713376998901
+u_ood:  0.9225322604179382
+u_id:  0.9826876521110535
+u_ood:  0.9452292323112488
+u_id:  0.9834718704223633
+epoch [44/50] batch [20/31] time 1.408 (1.413) data 0.000 (0.039) loss 1.0776 (1.6703) loss_global 0.9077 (1.5081) loss_local_ood 0.2426 (0.2317) acc 68.7500 (65.9375) lr 1.2369e-04 eta 0:04:38
+u_ood:  0.9425258040428162
+u_id:  0.983877420425415
+u_ood:  0.9359623789787292
+u_id:  0.9801227450370789
+u_ood:  0.9352223873138428
+u_id:  0.9779965281486511
+u_ood:  0.9341554045677185
+u_id:  0.9868196845054626
+u_ood:  0.9392016530036926
+u_id:  0.9837195873260498
+epoch [44/50] batch [25/31] time 1.460 (1.408) data 0.000 (0.031) loss 1.7797 (1.7138) loss_global 1.6357 (1.5525) loss_local_ood 0.2057 (0.2304) acc 59.3750 (64.8750) lr 1.2369e-04 eta 0:04:30
+u_ood:  0.9333525896072388
+u_id:  0.9909073114395142
+u_ood:  0.9357733130455017
+u_id:  0.9801082015037537
+u_ood:  0.9423704147338867
+u_id:  0.9884621500968933
+u_ood:  0.9171156287193298
+u_id:  0.9823136925697327
+u_ood:  0.928356409072876
+u_id:  0.9879137873649597
+epoch [44/50] batch [30/31] time 1.302 (1.394) data 0.000 (0.026) loss 1.1894 (1.6691) loss_global 1.0225 (1.5067) loss_local_ood 0.2384 (0.2320) acc 68.7500 (65.3125) lr 1.2369e-04 eta 0:04:20
+u_ood:  0.9359861016273499
+u_id:  0.9885351061820984
+u_ood:  0.9298255443572998
+u_id:  0.9866633415222168
+u_ood:  0.9367389678955078
+u_id:  0.9884936213493347
+u_ood:  0.9428874850273132
+u_id:  0.9794800281524658
+u_ood:  0.9283151030540466
+u_id:  0.9848579168319702
+u_ood:  0.915624737739563
+u_id:  0.9754471182823181
+epoch [45/50] batch [5/31] time 1.426 (1.522) data 0.001 (0.146) loss 1.3069 (1.5083) loss_global 1.1367 (1.3408) loss_local_ood 0.2432 (0.2392) acc 68.7500 (67.5000) lr 9.5173e-05 eta 0:04:35
+u_ood:  0.9380452036857605
+u_id:  0.9891055226325989
+u_ood:  0.9163205027580261
+u_id:  0.9871711134910583
+u_ood:  0.9346548914909363
+u_id:  0.9819007515907288
+u_ood:  0.9235191345214844
+u_id:  0.9846578240394592
+u_ood:  0.9220923781394958
+u_id:  0.984701931476593
+epoch [45/50] batch [10/31] time 1.311 (1.444) data 0.000 (0.073) loss 1.7559 (1.6594) loss_global 1.5840 (1.4924) loss_local_ood 0.2456 (0.2385) acc 68.7500 (63.7500) lr 9.5173e-05 eta 0:04:14
+u_ood:  0.928135335445404
+u_id:  0.9869024753570557
+u_ood:  0.9308391809463501
+u_id:  0.9853405356407166
+u_ood:  0.9286448955535889
+u_id:  0.9822935461997986
+u_ood:  0.9272288680076599
+u_id:  0.9887604713439941
+u_ood:  0.9400138854980469
+u_id:  0.9866573214530945
+epoch [45/50] batch [15/31] time 1.382 (1.430) data 0.001 (0.049) loss 1.6671 (1.6185) loss_global 1.5176 (1.4539) loss_local_ood 0.2136 (0.2351) acc 62.5000 (64.5833) lr 9.5173e-05 eta 0:04:04
+u_ood:  0.932314932346344
+u_id:  0.9867439270019531
+u_ood:  0.9369586706161499
+u_id:  0.9859346151351929
+u_ood:  0.9324479699134827
+u_id:  0.9923598170280457
+u_ood:  0.9303889274597168
+u_id:  0.9819596409797668
+u_ood:  0.9266278147697449
+u_id:  0.9827142357826233
+epoch [45/50] batch [20/31] time 1.330 (1.415) data 0.000 (0.037) loss 1.4036 (1.6969) loss_global 1.2432 (1.5343) loss_local_ood 0.2292 (0.2323) acc 65.6250 (62.8125) lr 9.5173e-05 eta 0:03:54
+u_ood:  0.9293451905250549
+u_id:  0.9837814569473267
+u_ood:  0.9244790077209473
+u_id:  0.9866037368774414
+u_ood:  0.9319684505462646
+u_id:  0.9800804853439331
+u_ood:  0.9323470592498779
+u_id:  0.9887633323669434
+u_ood:  0.9300931692123413
+u_id:  0.9867777824401855
+epoch [45/50] batch [25/31] time 1.319 (1.413) data 0.000 (0.030) loss 1.4316 (1.6803) loss_global 1.2686 (1.5179) loss_local_ood 0.2330 (0.2320) acc 75.0000 (63.0000) lr 9.5173e-05 eta 0:03:47
+u_ood:  0.9281898140907288
+u_id:  0.9843444228172302
+u_ood:  0.9320573806762695
+u_id:  0.984968364238739
+u_ood:  0.9366405606269836
+u_id:  0.9878722429275513
+u_ood:  0.9321035742759705
+u_id:  0.9804396033287048
+u_ood:  0.9245644211769104
+u_id:  0.9752898216247559
+epoch [45/50] batch [30/31] time 1.436 (1.413) data 0.000 (0.025) loss 1.1263 (1.6192) loss_global 0.9536 (1.4561) loss_local_ood 0.2467 (0.2330) acc 68.7500 (63.9583) lr 9.5173e-05 eta 0:03:40
+u_ood:  0.9266436100006104
+u_id:  0.9873462319374084
+u_ood:  0.9283291697502136
+u_id:  0.9776983857154846
+u_ood:  0.9363647699356079
+u_id:  0.9833283424377441
+u_ood:  0.9324988126754761
+u_id:  0.9864140152931213
+u_ood:  0.929763913154602
+u_id:  0.9895167946815491
+u_ood:  0.9407777786254883
+u_id:  0.9864948987960815
+epoch [46/50] batch [5/31] time 1.413 (1.511) data 0.000 (0.133) loss 1.3290 (1.7958) loss_global 1.1768 (1.6363) loss_local_ood 0.2175 (0.2278) acc 68.7500 (62.5000) lr 7.0224e-05 eta 0:03:46
+u_ood:  0.929442286491394
+u_id:  0.9893447756767273
+u_ood:  0.9272814393043518
+u_id:  0.9892148375511169
+u_ood:  0.9312120079994202
+u_id:  0.9838443398475647
+u_ood:  0.9313620924949646
+u_id:  0.9836320877075195
+u_ood:  0.9362232685089111
+u_id:  0.9850569367408752
+epoch [46/50] batch [10/31] time 1.352 (1.457) data 0.001 (0.067) loss 1.8452 (1.5969) loss_global 1.6914 (1.4365) loss_local_ood 0.2197 (0.2291) acc 68.7500 (68.7500) lr 7.0224e-05 eta 0:03:31
+u_ood:  0.9320388436317444
+u_id:  0.9907230734825134
+u_ood:  0.9346968531608582
+u_id:  0.978227972984314
+u_ood:  0.9349980354309082
+u_id:  0.9812719225883484
+u_ood:  0.9295304417610168
+u_id:  0.9829786419868469
+u_ood:  0.9256171584129333
+u_id:  0.9843107461929321
+epoch [46/50] batch [15/31] time 1.335 (1.430) data 0.000 (0.045) loss 1.4347 (1.6332) loss_global 1.2686 (1.4732) loss_local_ood 0.2373 (0.2285) acc 65.6250 (67.2917) lr 7.0224e-05 eta 0:03:20
+u_ood:  0.9287315607070923
+u_id:  0.9872363209724426
+u_ood:  0.9346082210540771
+u_id:  0.9847367405891418
+u_ood:  0.9352020621299744
+u_id:  0.9868581295013428
+u_ood:  0.9290261268615723
+u_id:  0.9851704239845276
+u_ood:  0.9335262179374695
+u_id:  0.9821963310241699
+epoch [46/50] batch [20/31] time 1.427 (1.417) data 0.000 (0.034) loss 1.9627 (1.6569) loss_global 1.8047 (1.4970) loss_local_ood 0.2257 (0.2283) acc 65.6250 (65.4688) lr 7.0224e-05 eta 0:03:11
+u_ood:  0.9275251626968384
+u_id:  0.9878244400024414
+u_ood:  0.9263345003128052
+u_id:  0.9845582842826843
+u_ood:  0.9279188513755798
+u_id:  0.9874119758605957
+u_ood:  0.9328858256340027
+u_id:  0.982999861240387
+u_ood:  0.9373322129249573
+u_id:  0.9742528200149536
+epoch [46/50] batch [25/31] time 1.333 (1.415) data 0.000 (0.027) loss 1.4110 (1.6168) loss_global 1.2500 (1.4559) loss_local_ood 0.2300 (0.2298) acc 62.5000 (66.0000) lr 7.0224e-05 eta 0:03:03
+u_ood:  0.9200049638748169
+u_id:  0.9861719012260437
+u_ood:  0.924850344657898
+u_id:  0.9829769134521484
+u_ood:  0.9303377270698547
+u_id:  0.9796056151390076
+u_ood:  0.9423640370368958
+u_id:  0.984809935092926
+u_ood:  0.9397295713424683
+u_id:  0.9859625697135925
+epoch [46/50] batch [30/31] time 1.407 (1.411) data 0.000 (0.023) loss 1.6226 (1.5735) loss_global 1.4668 (1.4133) loss_local_ood 0.2225 (0.2288) acc 53.1250 (66.1458) lr 7.0224e-05 eta 0:02:56
+u_ood:  0.9385468363761902
+u_id:  0.9834723472595215
+u_ood:  0.9377292394638062
+u_id:  0.9837601184844971
+u_ood:  0.9278369545936584
+u_id:  0.9810205698013306
+u_ood:  0.9315879940986633
+u_id:  0.9861013293266296
+u_ood:  0.9356099963188171
+u_id:  0.9802023768424988
+u_ood:  0.9317783117294312
+u_id:  0.9894717335700989
+epoch [47/50] batch [5/31] time 1.420 (1.538) data 0.000 (0.143) loss 1.8188 (1.6677) loss_global 1.6572 (1.5092) loss_local_ood 0.2309 (0.2265) acc 56.2500 (62.5000) lr 4.8943e-05 eta 0:03:03
+u_ood:  0.9414607286453247
+u_id:  0.986504316329956
+u_ood:  0.9231972694396973
+u_id:  0.9909741282463074
+u_ood:  0.9275782704353333
+u_id:  0.9813504219055176
+u_ood:  0.9433032274246216
+u_id:  0.9816595911979675
+u_ood:  0.938467264175415
+u_id:  0.9898453950881958
+epoch [47/50] batch [10/31] time 1.349 (1.466) data 0.000 (0.072) loss 2.3268 (1.7348) loss_global 2.1602 (1.5749) loss_local_ood 0.2380 (0.2285) acc 40.6250 (59.6875) lr 4.8943e-05 eta 0:02:47
+u_ood:  0.9270716905593872
+u_id:  0.9869499802589417
+u_ood:  0.9368720650672913
+u_id:  0.9853093028068542
+u_ood:  0.926947832107544
+u_id:  0.9858104586601257
+u_ood:  0.9341827630996704
+u_id:  0.9911409020423889
+u_ood:  0.9296602606773376
+u_id:  0.9849734306335449
+epoch [47/50] batch [15/31] time 1.508 (1.442) data 0.001 (0.048) loss 1.4476 (1.7195) loss_global 1.2861 (1.5577) loss_local_ood 0.2306 (0.2311) acc 62.5000 (59.7917) lr 4.8943e-05 eta 0:02:37
+u_ood:  0.9303187727928162
+u_id:  0.9831031560897827
+u_ood:  0.9358385801315308
+u_id:  0.9844319224357605
+u_ood:  0.9288911819458008
+u_id:  0.9825066328048706
+u_ood:  0.9255507588386536
+u_id:  0.9822219014167786
+u_ood:  0.9263951182365417
+u_id:  0.9878660440444946
+epoch [47/50] batch [20/31] time 1.418 (1.426) data 0.000 (0.036) loss 2.0752 (1.6618) loss_global 1.9238 (1.4991) loss_local_ood 0.2163 (0.2323) acc 56.2500 (62.1875) lr 4.8943e-05 eta 0:02:28
+u_ood:  0.9188233017921448
+u_id:  0.9863219261169434
+u_ood:  0.933405876159668
+u_id:  0.986929178237915
+u_ood:  0.9262568354606628
+u_id:  0.9826858043670654
+u_ood:  0.9415230751037598
+u_id:  0.9873959422111511
+u_ood:  0.9271543622016907
+u_id:  0.9879580140113831
+epoch [47/50] batch [25/31] time 1.420 (1.418) data 0.000 (0.029) loss 1.9386 (1.6737) loss_global 1.7705 (1.5109) loss_local_ood 0.2402 (0.2326) acc 46.8750 (62.7500) lr 4.8943e-05 eta 0:02:20
+u_ood:  0.9316065907478333
+u_id:  0.9819138646125793
+u_ood:  0.9370867013931274
+u_id:  0.98269122838974
+u_ood:  0.9388076663017273
+u_id:  0.9826931953430176
+u_ood:  0.9278277158737183
+u_id:  0.9862840175628662
+u_ood:  0.937955915927887
+u_id:  0.9846178293228149
+epoch [47/50] batch [30/31] time 1.305 (1.410) data 0.000 (0.024) loss 1.5265 (1.6326) loss_global 1.3760 (1.4716) loss_local_ood 0.2150 (0.2299) acc 62.5000 (63.9583) lr 4.8943e-05 eta 0:02:12
+u_ood:  0.9270656108856201
+u_id:  0.9787096977233887
+u_ood:  0.9253709316253662
+u_id:  0.9773830771446228
+u_ood:  0.931660532951355
+u_id:  0.9901053309440613
+u_ood:  0.9239216446876526
+u_id:  0.9859175086021423
+u_ood:  0.9323967695236206
+u_id:  0.9866828918457031
+u_ood:  0.9371894001960754
+u_id:  0.9844719767570496
+epoch [48/50] batch [5/31] time 1.433 (1.521) data 0.000 (0.147) loss 1.3829 (1.4864) loss_global 1.2256 (1.3225) loss_local_ood 0.2247 (0.2341) acc 71.8750 (69.3750) lr 3.1417e-05 eta 0:02:13
+u_ood:  0.9300662875175476
+u_id:  0.9799211621284485
+u_ood:  0.9291693568229675
+u_id:  0.9776124358177185
+u_ood:  0.9318918585777283
+u_id:  0.9804432988166809
+u_ood:  0.9298614263534546
+u_id:  0.9825814962387085
+u_ood:  0.9313293099403381
+u_id:  0.9883058071136475
+epoch [48/50] batch [10/31] time 1.372 (1.455) data 0.000 (0.074) loss 1.7123 (1.4438) loss_global 1.5527 (1.2819) loss_local_ood 0.2279 (0.2313) acc 65.6250 (68.4375) lr 3.1417e-05 eta 0:02:00
+u_ood:  0.9404368996620178
+u_id:  0.988704264163971
+u_ood:  0.9264037013053894
+u_id:  0.9857703447341919
+u_ood:  0.9329721331596375
+u_id:  0.9856919646263123
+u_ood:  0.9296916723251343
+u_id:  0.9811315536499023
+u_ood:  0.9228954911231995
+u_id:  0.9869322180747986
+epoch [48/50] batch [15/31] time 1.467 (1.437) data 0.001 (0.049) loss 2.1209 (1.5403) loss_global 1.9639 (1.3782) loss_local_ood 0.2244 (0.2316) acc 50.0000 (66.6667) lr 3.1417e-05 eta 0:01:52
+u_ood:  0.9257279634475708
+u_id:  0.9833969473838806
+u_ood:  0.936004102230072
+u_id:  0.9886389970779419
+u_ood:  0.9382879734039307
+u_id:  0.9825937151908875
+u_ood:  0.9326361417770386
+u_id:  0.9876447319984436
+u_ood:  0.9370562434196472
+u_id:  0.9857385158538818
+epoch [48/50] batch [20/31] time 1.350 (1.423) data 0.001 (0.037) loss 1.3988 (1.5715) loss_global 1.2422 (1.4115) loss_local_ood 0.2238 (0.2285) acc 65.6250 (65.9375) lr 3.1417e-05 eta 0:01:43
+u_ood:  0.9268300533294678
+u_id:  0.990103006362915
+u_ood:  0.9420827031135559
+u_id:  0.9851049780845642
+u_ood:  0.9196798801422119
+u_id:  0.9880068302154541
+u_ood:  0.9283349514007568
+u_id:  0.9880048632621765
+u_ood:  0.9385936260223389
+u_id:  0.9853641390800476
+epoch [48/50] batch [25/31] time 1.421 (1.410) data 0.000 (0.030) loss 1.4429 (1.5820) loss_global 1.2930 (1.4224) loss_local_ood 0.2142 (0.2279) acc 62.5000 (65.5000) lr 3.1417e-05 eta 0:01:35
+u_ood:  0.9375129342079163
+u_id:  0.9847315549850464
+u_ood:  0.9344792366027832
+u_id:  0.9824375510215759
+u_ood:  0.9240044951438904
+u_id:  0.9838312864303589
+u_ood:  0.9435175657272339
+u_id:  0.9837915897369385
+u_ood:  0.9313242435455322
+u_id:  0.9815776944160461
+epoch [48/50] batch [30/31] time 1.341 (1.405) data 0.000 (0.025) loss 1.7497 (1.5882) loss_global 1.5801 (1.4278) loss_local_ood 0.2423 (0.2290) acc 53.1250 (64.7917) lr 3.1417e-05 eta 0:01:28
+u_ood:  0.9212850332260132
+u_id:  0.9782243371009827
+u_ood:  0.9185025095939636
+u_id:  0.9807727336883545
+u_ood:  0.9476331472396851
+u_id:  0.9783242344856262
+u_ood:  0.9318219423294067
+u_id:  0.9894285798072815
+u_ood:  0.9264426231384277
+u_id:  0.9819145798683167
+u_ood:  0.9340804815292358
+u_id:  0.9876368045806885
+epoch [49/50] batch [5/31] time 1.317 (1.515) data 0.000 (0.132) loss 1.1864 (1.3594) loss_global 1.0332 (1.2001) loss_local_ood 0.2189 (0.2276) acc 78.1250 (72.5000) lr 1.7713e-05 eta 0:01:26
+u_ood:  0.9227323532104492
+u_id:  0.9878283739089966
+u_ood:  0.943783700466156
+u_id:  0.9840091466903687
+u_ood:  0.9303950071334839
+u_id:  0.9839833974838257
+u_ood:  0.9299719333648682
+u_id:  0.9893587827682495
+u_ood:  0.9359155297279358
+u_id:  0.9811869859695435
+epoch [49/50] batch [10/31] time 1.332 (1.413) data 0.001 (0.066) loss 1.3199 (1.5473) loss_global 1.1650 (1.3885) loss_local_ood 0.2213 (0.2268) acc 68.7500 (66.5625) lr 1.7713e-05 eta 0:01:13
+u_ood:  0.9124502539634705
+u_id:  0.9859722852706909
+u_ood:  0.9311102628707886
+u_id:  0.9860703349113464
+u_ood:  0.9355015754699707
+u_id:  0.987466037273407
+u_ood:  0.9320057034492493
+u_id:  0.9806382656097412
+u_ood:  0.9425646662712097
+u_id:  0.9797773957252502
+epoch [49/50] batch [15/31] time 1.317 (1.398) data 0.000 (0.044) loss 1.1308 (1.5564) loss_global 0.9771 (1.3956) loss_local_ood 0.2197 (0.2298) acc 87.5000 (67.0833) lr 1.7713e-05 eta 0:01:05
+u_ood:  0.9340112209320068
+u_id:  0.9859808683395386
+u_ood:  0.9335423707962036
+u_id:  0.9765375852584839
+u_ood:  0.9264768958091736
+u_id:  0.980506181716919
+u_ood:  0.9295359253883362
+u_id:  0.9856958985328674
+u_ood:  0.9240416288375854
+u_id:  0.9795824289321899
+epoch [49/50] batch [20/31] time 1.420 (1.394) data 0.001 (0.033) loss 0.8197 (1.5171) loss_global 0.6450 (1.3565) loss_local_ood 0.2496 (0.2295) acc 71.8750 (68.4375) lr 1.7713e-05 eta 0:00:58
+u_ood:  0.9315107464790344
+u_id:  0.9873300790786743
+u_ood:  0.9331626892089844
+u_id:  0.9885678291320801
+u_ood:  0.9226313829421997
+u_id:  0.9880630373954773
+u_ood:  0.9355041980743408
+u_id:  0.981553316116333
+u_ood:  0.9277365803718567
+u_id:  0.9870752692222595
+epoch [49/50] batch [25/31] time 1.294 (1.389) data 0.000 (0.027) loss 1.7358 (1.5665) loss_global 1.5879 (1.4063) loss_local_ood 0.2112 (0.2289) acc 71.8750 (67.8750) lr 1.7713e-05 eta 0:00:51
+u_ood:  0.930401086807251
+u_id:  0.9901289343833923
+u_ood:  0.9283905029296875
+u_id:  0.9871341586112976
+u_ood:  0.9288754463195801
+u_id:  0.9834420084953308
+u_ood:  0.9321786165237427
+u_id:  0.9790332913398743
+u_ood:  0.9271436929702759
+u_id:  0.9909496903419495
+epoch [49/50] batch [30/31] time 1.313 (1.377) data 0.001 (0.022) loss 2.3842 (1.6397) loss_global 2.2207 (1.4794) loss_local_ood 0.2335 (0.2290) acc 46.8750 (66.2500) lr 1.7713e-05 eta 0:00:44
+u_ood:  0.9417844414710999
+u_id:  0.98294997215271
+u_ood:  0.9358679056167603
+u_id:  0.9836529493331909
+u_ood:  0.9375242590904236
+u_id:  0.9829778075218201
+u_ood:  0.9391287565231323
+u_id:  0.9849264621734619
+u_ood:  0.9300479888916016
+u_id:  0.9872549772262573
+u_ood:  0.9313523769378662
+u_id:  0.9859529733657837
+epoch [50/50] batch [5/31] time 1.384 (1.523) data 0.001 (0.156) loss 1.9384 (1.6852) loss_global 1.7686 (1.5214) loss_local_ood 0.2427 (0.2340) acc 56.2500 (60.6250) lr 7.8853e-06 eta 0:00:39
+u_ood:  0.9366983771324158
+u_id:  0.9848612546920776
+u_ood:  0.9247048497200012
+u_id:  0.9815309047698975
+u_ood:  0.9304835796356201
+u_id:  0.9873247146606445
+u_ood:  0.9265317320823669
+u_id:  0.98920738697052
+u_ood:  0.9305285811424255
+u_id:  0.9828640222549438
+epoch [50/50] batch [10/31] time 1.392 (1.473) data 0.000 (0.078) loss 1.8712 (1.7348) loss_global 1.7256 (1.5752) loss_local_ood 0.2080 (0.2279) acc 65.6250 (64.0625) lr 7.8853e-06 eta 0:00:30
+u_ood:  0.9381189346313477
+u_id:  0.9830588102340698
+u_ood:  0.9356404542922974
+u_id:  0.9822754859924316
+u_ood:  0.9326057434082031
+u_id:  0.9851760864257812
+u_ood:  0.9361255764961243
+u_id:  0.9815424084663391
+u_ood:  0.9312154650688171
+u_id:  0.9814675450325012
+epoch [50/50] batch [15/31] time 1.433 (1.435) data 0.000 (0.052) loss 1.4947 (1.6015) loss_global 1.3418 (1.4431) loss_local_ood 0.2185 (0.2262) acc 59.3750 (65.0000) lr 7.8853e-06 eta 0:00:22
+u_ood:  0.9311403632164001
+u_id:  0.9875494241714478
+u_ood:  0.9260143041610718
+u_id:  0.9741178154945374
+u_ood:  0.9318837523460388
+u_id:  0.9881908893585205
+u_ood:  0.917097270488739
+u_id:  0.9885158538818359
+u_ood:  0.933790385723114
+u_id:  0.9865603446960449
+epoch [50/50] batch [20/31] time 1.269 (1.412) data 0.001 (0.039) loss 2.4372 (1.6417) loss_global 2.2793 (1.4831) loss_local_ood 0.2255 (0.2267) acc 46.8750 (63.4375) lr 7.8853e-06 eta 0:00:15
+u_ood:  0.9366415143013
+u_id:  0.9850613474845886
+u_ood:  0.9320233464241028
+u_id:  0.9852480888366699
+u_ood:  0.9234625101089478
+u_id:  0.9862982630729675
+u_ood:  0.9332230687141418
+u_id:  0.9853286147117615
+u_ood:  0.9231039881706238
+u_id:  0.9863032698631287
+epoch [50/50] batch [25/31] time 1.349 (1.404) data 0.000 (0.032) loss 1.2848 (1.6288) loss_global 1.1250 (1.4692) loss_local_ood 0.2283 (0.2279) acc 68.7500 (63.6250) lr 7.8853e-06 eta 0:00:08
+u_ood:  0.9309880137443542
+u_id:  0.9863262176513672
+u_ood:  0.9285311102867126
+u_id:  0.9825946688652039
+u_ood:  0.9340612292289734
+u_id:  0.9837115406990051
+u_ood:  0.9391365647315979
+u_id:  0.9846921563148499
+u_ood:  0.9339303374290466
+u_id:  0.9837973713874817
+epoch [50/50] batch [30/31] time 1.423 (1.396) data 0.000 (0.026) loss 1.6126 (1.6347) loss_global 1.4502 (1.4755) loss_local_ood 0.2319 (0.2275) acc 68.7500 (64.0625) lr 7.8853e-06 eta 0:00:01
+u_ood:  0.9257707595825195
+u_id:  0.9836438298225403
+Checkpoint saved to output/imagenet/LoCoOp/vit_b16_ep50_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.7/lambda200/prompt_learner/model.pth.tar-50
+Finish training
+Deploy the last-epoch model
+Evaluate on the *test* set
+=> result
+* total: 50,000
+* correct: 34,473
+* accuracy: 68.9%
+* error: 31.1%
+* macro_f1: 68.2%
+Elapsed: 0:39:57

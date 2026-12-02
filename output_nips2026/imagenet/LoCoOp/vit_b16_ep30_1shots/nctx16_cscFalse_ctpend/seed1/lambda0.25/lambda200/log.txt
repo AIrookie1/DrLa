@@ -1,0 +1,572 @@
+***************
+** Arguments **
+***************
+backbone: 
+config_file: configs/trainers/LoCoOp/vit_b16_ep30.yaml
+dataset_config_file: configs/datasets/imagenet.yaml
+eval_only: False
+head: 
+lambda_value: 0.25
+load_epoch: None
+model_dir: 
+no_train: False
+opts: ['TRAINER.LOCOOP.N_CTX', '16', 'TRAINER.LOCOOP.CSC', 'False', 'TRAINER.LOCOOP.CLASS_TOKEN_POSITION', 'end', 'DATASET.NUM_SHOTS', '1']
+output_dir: output_nips2026/imagenet/LoCoOp/vit_b16_ep30_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.25/lambda200
+resume: 
+root: /mnt/nas-public-bing/pinxuanli11
+seed: 1
+topk: 200
+trainer: LoCoOp
+************
+** Config **
+************
+DATALOADER:
+  K_TRANSFORMS: 1
+  NUM_WORKERS: 8
+  RETURN_IMG0: False
+  TEST:
+    BATCH_SIZE: 256
+    SAMPLER: SequentialSampler
+  TRAIN_U:
+    BATCH_SIZE: 32
+    N_DOMAIN: 0
+    N_INS: 16
+    SAME_AS_X: True
+    SAMPLER: RandomSampler
+  TRAIN_X:
+    BATCH_SIZE: 16
+    N_DOMAIN: 0
+    N_INS: 16
+    SAMPLER: RandomSampler
+DATASET:
+  ALL_AS_UNLABELED: False
+  CIFAR_C_LEVEL: 1
+  CIFAR_C_TYPE: 
+  NAME: ImageNet
+  NUM_LABELED: -1
+  NUM_SHOTS: 1
+  ROOT: /mnt/nas-public-bing/pinxuanli11
+  SOURCE_DOMAINS: ()
+  STL10_FOLD: -1
+  SUBSAMPLE_CLASSES: all
+  TARGET_DOMAINS: ()
+  VAL_PERCENT: 0.1
+INPUT:
+  COLORJITTER_B: 0.4
+  COLORJITTER_C: 0.4
+  COLORJITTER_H: 0.1
+  COLORJITTER_S: 0.4
+  CROP_PADDING: 4
+  CUTOUT_LEN: 16
+  CUTOUT_N: 1
+  GB_K: 21
+  GB_P: 0.5
+  GN_MEAN: 0.0
+  GN_STD: 0.15
+  INTERPOLATION: bicubic
+  NO_TRANSFORM: False
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073]
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711]
+  RANDAUGMENT_M: 10
+  RANDAUGMENT_N: 2
+  RGS_P: 0.2
+  RRCROP_SCALE: (0.08, 1.0)
+  SIZE: (224, 224)
+  TRANSFORMS: ('random_resized_crop', 'random_flip', 'normalize')
+MODEL:
+  BACKBONE:
+    NAME: ViT-B/16
+    PRETRAINED: True
+  HEAD:
+    ACTIVATION: relu
+    BN: True
+    DROPOUT: 0.0
+    HIDDEN_LAYERS: ()
+    NAME: 
+  INIT_WEIGHTS: 
+OPTIM:
+  ADAM_BETA1: 0.9
+  ADAM_BETA2: 0.999
+  BASE_LR_MULT: 0.1
+  GAMMA: 0.1
+  LR: 0.002
+  LR_SCHEDULER: cosine
+  MAX_EPOCH: 30
+  MOMENTUM: 0.9
+  NAME: sgd
+  NEW_LAYERS: ()
+  RMSPROP_ALPHA: 0.99
+  SGD_DAMPNING: 0
+  SGD_NESTEROV: False
+  STAGED_LR: False
+  STEPSIZE: (-1,)
+  WARMUP_CONS_LR: 1e-05
+  WARMUP_EPOCH: 1
+  WARMUP_MIN_LR: 1e-05
+  WARMUP_RECOUNT: True
+  WARMUP_TYPE: constant
+  WEIGHT_DECAY: 0.0005
+OUTPUT_DIR: output_nips2026/imagenet/LoCoOp/vit_b16_ep30_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.25/lambda200
+RESUME: 
+SEED: 1
+TEST:
+  COMPUTE_CMAT: False
+  EVALUATOR: Classification
+  FINAL_MODEL: last_step
+  NO_TEST: False
+  PER_CLASS_RESULT: False
+  SPLIT: test
+TRAIN:
+  CHECKPOINT_FREQ: 0
+  COUNT_ITER: train_x
+  PRINT_FREQ: 5
+TRAINER:
+  CDAC:
+    CLASS_LR_MULTI: 10
+    P_THRESH: 0.95
+    RAMPUP_COEF: 30
+    RAMPUP_ITRS: 1000
+    STRONG_TRANSFORMS: ()
+    TOPK_MATCH: 5
+  CROSSGRAD:
+    ALPHA_D: 0.5
+    ALPHA_F: 0.5
+    EPS_D: 1.0
+    EPS_F: 1.0
+  DAEL:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DAELDG:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 0.5
+  DDAIG:
+    ALPHA: 0.5
+    CLAMP: False
+    CLAMP_MAX: 1.0
+    CLAMP_MIN: -1.0
+    G_ARCH: 
+    LMDA: 0.3
+    WARMUP: 0
+  DOMAINMIX:
+    ALPHA: 1.0
+    BETA: 1.0
+    TYPE: crossdomain
+  ENTMIN:
+    LMDA: 0.001
+  FIXMATCH:
+    CONF_THRE: 0.95
+    STRONG_TRANSFORMS: ()
+    WEIGHT_U: 1.0
+  LOCOOP:
+    CLASS_TOKEN_POSITION: end
+    CSC: False
+    CTX_INIT: 
+    N_CTX: 16
+    PREC: fp16
+  M3SDA:
+    LMDA: 0.5
+    N_STEP_F: 4
+  MCD:
+    N_STEP_F: 4
+  MEANTEACHER:
+    EMA_ALPHA: 0.999
+    RAMPUP: 5
+    WEIGHT_U: 1.0
+  MIXMATCH:
+    MIXUP_BETA: 0.75
+    RAMPUP: 20000
+    TEMP: 2.0
+    WEIGHT_U: 100.0
+  MME:
+    LMDA: 0.1
+  NAME: LoCoOp
+  SE:
+    CONF_THRE: 0.95
+    EMA_ALPHA: 0.999
+    RAMPUP: 300
+USE_CUDA: True
+VERBOSE: True
+VERSION: 1
+lambda_value: 0.25
+topk: 200
+Collecting env info ...
+** System info **
+PyTorch version: 2.4.1+cu121
+Is debug build: False
+CUDA used to build PyTorch: 12.1
+ROCM used to build PyTorch: N/A
+
+OS: Ubuntu 22.04.2 LTS (x86_64)
+GCC version: (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Clang version: Could not collect
+CMake version: Could not collect
+Libc version: glibc-2.35
+
+Python version: 3.8.0 (default, Nov  6 2019, 21:49:08)  [GCC 7.3.0] (64-bit runtime)
+Python platform: Linux-5.15.0-171-generic-x86_64-with-glibc2.10
+Is CUDA available: True
+CUDA runtime version: Could not collect
+CUDA_MODULE_LOADING set to: LAZY
+GPU models and configuration: 
+GPU 0: NVIDIA GeForce RTX 3090
+GPU 1: NVIDIA GeForce RTX 3090
+GPU 2: NVIDIA GeForce RTX 3090
+GPU 3: NVIDIA GeForce RTX 3090
+
+Nvidia driver version: 535.288.01
+cuDNN version: Could not collect
+HIP runtime version: N/A
+MIOpen runtime version: N/A
+Is XNNPACK available: True
+
+CPU:
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  40
+On-line CPU(s) list:                     0,1,3,4,6,8,10-23,25,28-30,32-34,36-38
+Off-line CPU(s) list:                    2,5,7,9,24,26,27,31,35,39
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               2
+Stepping:                                7
+CPU max MHz:                             3200.0000
+CPU min MHz:                             1000.0000
+BogoMIPS:                                4800.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm mpx rdt_a avx512f avx512dq rdseed adx smap clflushopt clwb intel_pt avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts pku ospke avx512_vnni md_clear flush_l1d arch_capabilities ibpb_exit_to_user
+Virtualization:                          VT-x
+L1d cache:                               640 KiB (20 instances)
+L1i cache:                               640 KiB (20 instances)
+L2 cache:                                20 MiB (20 instances)
+L3 cache:                                27.5 MiB (2 instances)
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-9,20-29
+NUMA node1 CPU(s):                       10-19,30-39
+Vulnerability Gather data sampling:      Mitigation; Microcode
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: VMX disabled
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl and seccomp
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+Versions of relevant libraries:
+[pip3] flake8==3.9.2
+[pip3] geotorch==0.3.0
+[pip3] numpy==1.24.4
+[pip3] open_clip_torch==2.32.0
+[pip3] torch==2.4.1
+[pip3] torchaudio==2.4.1
+[pip3] torchdiffeq==0.2.5
+[pip3] torchvision==0.19.1
+[pip3] triton==3.0.0
+[conda] No relevant packages
+        Pillow (10.4.0)
+
+Loading trainer: LoCoOp
+Loading dataset: ImageNet
+Loading preprocessed few-shot data from /mnt/nas-public-bing/pinxuanli11/imagenet/split_fewshot/shot_1-seed_1.pkl
+Building transform_train
++ random resized crop (size=(224, 224), scale=(0.08, 1.0))
++ random flip
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+Building transform_test
++ resize the smaller edge to 224
++ 224x224 center crop
++ to torch tensor of range [0, 1]
++ normalization (mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])
+---------  --------
+Dataset    ImageNet
+# classes  1,000
+# train_x  1,000
+# val      50,000
+# test     50,000
+---------  --------
+Loading CLIP (backbone: ViT-B/16)
+Building custom CLIP
+Initializing a generic context
+Initial context: "X X X X X X X X X X X X X X X X"
+Number of context words (tokens): 16
+Turning off gradients in both the image and the text encoder
+Loading evaluator: Classification
+No checkpoint found, train from scratch
+Initialize tensorboard (log_dir=output_nips2026/imagenet/LoCoOp/vit_b16_ep30_1shots/nctx16_cscFalse_ctpend/seed1/lambda0.25/lambda200/tensorboard)
+u_ood:  tensor(0.3145, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.8268, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3175, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.8085, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3176, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.8017, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3164, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.7959, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3237, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.7590, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [5/62] time 0.760 (1.699) data 0.000 (0.793) loss 12.8312 (12.9689) loss_1 4.5430 (4.2812) loss_2 6.9814 (7.0399) loss_3 0.7590 (0.7984) acc 6.2500 (21.2500) lr 1.0000e-05 eta 0:52:31
+u_ood:  tensor(0.3248, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.7530, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3319, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.7411, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3366, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.7299, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3503, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6999, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3598, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6999, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [10/62] time 0.746 (1.222) data 0.001 (0.397) loss 11.6668 (12.3194) loss_1 3.9746 (4.0041) loss_2 6.9358 (6.9980) loss_3 0.6999 (0.7615) acc 31.2500 (29.3750) lr 1.0000e-05 eta 0:37:40
+u_ood:  tensor(0.3719, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6747, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.3911, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6476, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4064, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6264, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4100, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6244, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4167, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.6351, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [15/62] time 0.748 (1.064) data 0.000 (0.265) loss 9.8449 (11.6787) loss_1 2.8027 (3.7654) loss_2 6.9164 (6.9755) loss_3 0.6351 (0.7216) acc 50.0000 (31.6667) lr 1.0000e-05 eta 0:32:43
+u_ood:  tensor(0.4368, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5690, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4539, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5602, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4553, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5601, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4629, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5456, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4688, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5454, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [20/62] time 0.749 (0.985) data 0.000 (0.199) loss 8.2768 (10.9533) loss_1 2.1289 (3.4557) loss_2 6.9418 (6.9559) loss_3 0.5454 (0.6802) acc 50.0000 (34.0625) lr 1.0000e-05 eta 0:30:12
+u_ood:  tensor(0.4708, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5400, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4923, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5060, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4975, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4936, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5140, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4496, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5236, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4464, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [25/62] time 0.751 (0.938) data 0.001 (0.159) loss 7.8192 (10.4393) loss_1 2.6855 (3.3302) loss_2 6.6987 (6.9318) loss_3 0.4464 (0.6416) acc 37.5000 (35.7500) lr 1.0000e-05 eta 0:28:41
+u_ood:  tensor(0.5191, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4373, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5263, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4405, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5299, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4196, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5395, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.4027, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5572, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3327, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [30/62] time 0.749 (0.907) data 0.001 (0.133) loss 5.7541 (9.8783) loss_1 1.7695 (3.1648) loss_2 6.5732 (6.8928) loss_3 0.3327 (0.6024) acc 56.2500 (37.9167) lr 1.0000e-05 eta 0:27:39
+u_ood:  tensor(0.5618, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3593, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5657, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3574, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5549, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3791, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5742, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3412, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5762, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3383, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [35/62] time 0.753 (0.885) data 0.000 (0.114) loss 5.8950 (9.3483) loss_1 1.8467 (2.9917) loss_2 6.6544 (6.8569) loss_3 0.3383 (0.5671) acc 50.0000 (39.4643) lr 1.0000e-05 eta 0:26:54
+u_ood:  tensor(0.5832, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3147, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5838, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3246, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5866, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3247, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5829, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3318, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5840, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3383, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [40/62] time 0.752 (0.868) data 0.001 (0.100) loss 5.7606 (8.8904) loss_1 1.7031 (2.8368) loss_2 6.7469 (6.8309) loss_3 0.3383 (0.5370) acc 50.0000 (41.2500) lr 1.0000e-05 eta 0:26:19
+u_ood:  tensor(0.6018, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2961, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6011, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2976, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5963, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3150, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5976, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3065, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6119, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2764, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [45/62] time 0.751 (0.855) data 0.000 (0.089) loss 5.3371 (8.5045) loss_1 1.9170 (2.7184) loss_2 6.5634 (6.8082) loss_3 0.2764 (0.5105) acc 75.0000 (44.1667) lr 1.0000e-05 eta 0:25:52
+u_ood:  tensor(0.6243, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2327, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6093, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2832, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6184, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2748, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6163, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2764, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6240, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2585, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [50/62] time 0.753 (0.845) data 0.000 (0.080) loss 5.1547 (8.2064) loss_1 1.9209 (2.6685) loss_2 6.4870 (6.7811) loss_3 0.2585 (0.4860) acc 43.7500 (44.2500) lr 1.0000e-05 eta 0:25:30
+u_ood:  tensor(0.6231, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2402, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6240, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2562, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6189, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2615, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6311, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2244, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6262, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2473, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [55/62] time 0.753 (0.837) data 0.000 (0.073) loss 5.0454 (7.9409) loss_1 1.9219 (2.6236) loss_2 6.5085 (6.7575) loss_3 0.2473 (0.4642) acc 50.0000 (44.8864) lr 1.0000e-05 eta 0:25:11
+u_ood:  tensor(0.6359, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2072, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6311, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2586, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6383, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2244, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6206, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2309, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6353, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.1945, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [1/30] batch [60/62] time 0.756 (0.830) data 0.000 (0.067) loss 3.8474 (7.6604) loss_1 1.2568 (2.5461) loss_2 6.4541 (6.7365) loss_3 0.1945 (0.4441) acc 62.5000 (45.8333) lr 1.0000e-05 eta 0:24:54
+u_ood:  tensor(0.6309, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2264, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6261, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2322, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6394, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2040, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.5443, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5762, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.4981, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.5139, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6324, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.3900, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6351, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2734, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [5/62] time 0.752 (0.972) data 0.000 (0.213) loss 5.4363 (7.1898) loss_1 2.0371 (2.5902) loss_2 6.6565 (6.8492) loss_3 0.2734 (0.3915) acc 56.2500 (41.2500) lr 2.0000e-03 eta 0:29:02
+u_ood:  tensor(0.6330, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2628, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6323, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.2270, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6590, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.1512, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6644, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.1623, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6552, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.1440, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [10/62] time 0.754 (0.862) data 0.000 (0.107) loss 3.2036 (5.7760) loss_1 1.1152 (2.2065) loss_2 6.4816 (6.6490) loss_3 0.1440 (0.2905) acc 75.0000 (49.3750) lr 2.0000e-03 eta 0:25:41
+u_ood:  tensor(0.6636, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0983, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6688, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0978, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6695, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0813, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6808, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0548, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6834, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0325, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [15/62] time 0.755 (0.826) data 0.000 (0.071) loss 2.3824 (4.9169) loss_1 1.4326 (2.0844) loss_2 6.2430 (6.5295) loss_3 0.0325 (0.2180) acc 56.2500 (50.4167) lr 2.0000e-03 eta 0:24:33
+u_ood:  tensor(0.6935, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0081, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6969, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0058, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7009, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0048, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6969, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0145, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7071, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0109, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [20/62] time 0.753 (0.808) data 0.000 (0.054) loss 2.1924 (4.2198) loss_1 1.5859 (1.9303) loss_2 6.0651 (6.4349) loss_3 0.0000 (0.1646) acc 56.2500 (53.1250) lr 2.0000e-03 eta 0:23:57
+u_ood:  tensor(0.7045, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0086, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7007, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0021, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7030, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0090, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6990, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0191, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6972, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0147, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [25/62] time 0.754 (0.797) data 0.000 (0.043) loss 1.8342 (3.8402) loss_1 1.2109 (1.8850) loss_2 6.2324 (6.3839) loss_3 0.0000 (0.1317) acc 75.0000 (54.5000) lr 2.0000e-03 eta 0:23:33
+u_ood:  tensor(0.7023, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0105, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7021, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0150, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6981, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0193, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6977, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0111, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6934, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0033, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [30/62] time 0.771 (0.791) data 0.001 (0.036) loss 1.6704 (3.5462) loss_1 1.0420 (1.8141) loss_2 6.2845 (6.3477) loss_3 0.0000 (0.1097) acc 56.2500 (55.2083) lr 2.0000e-03 eta 0:23:18
+u_ood:  tensor(0.7053, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0212, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7029, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0296, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7008, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0134, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7006, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0127, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7026, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0251, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [35/62] time 0.756 (0.788) data 0.001 (0.031) loss 2.1844 (3.4606) loss_1 1.5762 (1.8888) loss_2 6.0828 (6.3133) loss_3 0.0000 (0.0941) acc 62.5000 (54.2857) lr 2.0000e-03 eta 0:23:08
+u_ood:  tensor(0.7060, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0374, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6953, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0081, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7060, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0245, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6931, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0256, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7045, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0318, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [40/62] time 0.756 (0.784) data 0.001 (0.027) loss 2.7911 (3.3401) loss_1 2.1914 (1.8822) loss_2 5.9972 (6.2848) loss_3 0.0000 (0.0829) acc 31.2500 (54.0625) lr 2.0000e-03 eta 0:22:57
+u_ood:  tensor(0.7003, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0303, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7010, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0306, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6910, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0031, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7071, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0340, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6924, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0210, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [45/62] time 0.754 (0.781) data 0.001 (0.024) loss 3.0916 (3.2339) loss_1 2.4707 (1.8695) loss_2 6.2087 (6.2643) loss_3 0.0000 (0.0738) acc 37.5000 (54.4444) lr 2.0000e-03 eta 0:22:48
+u_ood:  tensor(0.7067, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0544, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6991, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0374, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7030, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0139, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6915, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(0.0006, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6988, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0398, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [50/62] time 0.755 (0.778) data 0.000 (0.022) loss 2.3120 (3.1274) loss_1 1.6953 (1.8383) loss_2 6.1666 (6.2486) loss_3 0.0000 (0.0664) acc 62.5000 (55.2500) lr 2.0000e-03 eta 0:22:40
+u_ood:  tensor(0.6997, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0427, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.6985, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0222, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7061, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0263, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7025, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0487, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7054, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0574, device='cuda:0', grad_fn=<SubBackward0>)
+epoch [2/30] batch [55/62] time 0.790 (0.777) data 0.000 (0.020) loss 1.6160 (3.0265) loss_1 1.0029 (1.7987) loss_2 6.1308 (6.2384) loss_3 0.0000 (0.0604) acc 68.7500 (56.1364) lr 2.0000e-03 eta 0:22:33
+u_ood:  tensor(0.7033, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0434, device='cuda:0', grad_fn=<SubBackward0>)
+u_ood:  tensor(0.7024, device='cuda:0', grad_fn=<MeanBackward0>)
+tensor(-0.0395, device='cuda:0', grad_fn=<SubBackward0>)
