@@ -1,10 +1,11 @@
 ablation_study
-clip_w_local
-dassl
-datasets
+/data/
+/downloads/
 output
 output_neg
 output_pos
 output_tiao
 output0.2
 history
+__pycache__/
+.pytest_cache/
